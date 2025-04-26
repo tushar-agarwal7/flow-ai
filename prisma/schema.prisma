@@ -34,6 +34,34 @@ model User {
   analyticsEvents    AnalyticsEvent[]    // Added for analytics tracking
   activityLogs       ActivityLog[]       // Added relation to ActivityLog
   chatConversations  ChatConversation[]  // Added relation to ChatConversation
+  campaigns          Campaign[]          // Added relation to Campaign
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  tone        String
+  emailType   String   // "generic" or "personalized"
+  context     String   @db.Text
+  status      String   @default("draft") // "draft", "sending", "completed", "failed"
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  leads       Lead[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  email       String
+  name        String?
+  data        Json     // Additional context/info from CSV
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  status      String   @default("pending") // "pending", "sent", "failed"
+  sentAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Session {
