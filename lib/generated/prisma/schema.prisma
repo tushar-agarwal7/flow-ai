@@ -1,0 +1,212 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User and Auth Models
+model User {
+  id                String             @id @default(cuid())
+  name              String?
+  email             String             @unique
+  password          String? // Hashed
+  emailVerified     DateTime?
+  image             String?
+  role              UserRole           @default(USER)
+  companyId         String?
+  company           Company?           @relation(fields: [companyId], references: [id])
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  sessions          Session[]
+  contentItems      ContentItem[]
+  voiceAgents       VoiceAgent[]
+  chatMessages      ChatMessage[] // Added for chat history
+  analyticsEvents   AnalyticsEvent[] // Added for analytics tracking
+  activityLogs      ActivityLog[] // Added relation to ActivityLog
+  chatConversations ChatConversation[] // Added relation to ChatConversation
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+// Company Model
+model Company {
+  id                  String             @id @default(cuid())
+  name                String
+  website             String?
+  industry            String?
+  size                String?
+  fundingStage        String?
+  logo                String? // URL to logo image
+  primaryColor        String? // Brand color
+  missionStatement    String?            @db.Text
+  targetAudience      String?            @db.Text
+  description         String?            @db.Text
+  vectorStoreId       String? // Pinecone namespace
+  onboardingCompleted Boolean            @default(false)
+  users               User[]
+  contentItems        ContentItem[]
+  voiceAgents         VoiceAgent[]
+  documents           Document[] // Added relation to Document
+  activityLogs        ActivityLog[] // Added relation to ActivityLog
+  analyticsEvents     AnalyticsEvent[] // Added relation to AnalyticsEvent
+  chatConversations   ChatConversation[] // Added relation to ChatConversation
+  productImages       ProductImage[] // Added relation to ProductImage
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+}
+
+// Content Generation Models
+model ContentItem {
+  id          String    @id @default(cuid())
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  type        String // "blog", "social", "email", etc.
+  platform    String? // For social: "instagram", "twitter", etc.
+  title       String
+  content     String    @db.Text
+  rawContent  Json? // Editor JSON state
+  imageUrl    String? // Featured image URL
+  status      String // "draft", "published", "scheduled"
+  publishDate DateTime?
+  createdBy   String
+  user        User      @relation(fields: [createdBy], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Voice Agent Models
+model VoiceAgent {
+  id          String   @id @default(cuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name        String
+  phoneNumber String? // Assigned Twilio number
+  voiceId     String // Ultravox voice identifier
+  active      Boolean  @default(false)
+  scriptId    String?
+  script      Script?  @relation(fields: [scriptId], references: [id])
+  createdBy   String
+  user        User     @relation(fields: [createdBy], references: [id])
+  calls       Call[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Script {
+  id          String       @id @default(cuid())
+  name        String
+  greeting    String       @db.Text
+  faq         Json // Array of FAQ objects
+  fallback    String       @db.Text
+  voiceAgents VoiceAgent[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Call {
+  id            String     @id @default(cuid())
+  agentId       String
+  agent         VoiceAgent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  callerNumber  String
+  duration      Int? // Seconds
+  recordingUrl  String? // S3 URL
+  transcriptUrl String? // S3 URL
+  summary       String?    @db.Text
+  status        String // "completed", "missed", "failed"
+  createdAt     DateTime   @default(now())
+}
+
+// Product Image Models
+model ProductImage {
+  id            String   @id @default(cuid())
+  companyId     String
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  originalUrl   String // Original uploaded image
+  generatedUrls String[] // Array of generated image URLs
+  style         String // Style used for generation
+  background    String // Background type
+  status        String // "processing", "completed", "failed"
+  createdAt     DateTime @default(now())
+}
+
+// Document Context Models
+model Document {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  fileUrl   String // URL to the document file
+  fileType  String // PDF, DOCX, etc.
+  content   String?  @db.Text // Extracted text content
+  status    String // "uploaded", "processing", "indexed", "failed"
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId    String
+  company      Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  activityType String // "content_created", "image_generated", "chat_message", etc.
+  description  String
+  metadata     Json? // Additional data about the activity
+  createdAt    DateTime @default(now())
+}
+
+// Added Analytics Event tracking
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  eventType String // "page_view", "content_engagement", "conversion", etc.
+  eventData Json? // Event-specific data
+  createdAt DateTime @default(now())
+}
+
+// Added Chat models for the chat feature
+model ChatConversation {
+  id        String        @id @default(cuid())
+  title     String
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  role           String // "user" or "assistant"
+  content        String           @db.Text
+  createdAt      DateTime         @default(now())
+}
