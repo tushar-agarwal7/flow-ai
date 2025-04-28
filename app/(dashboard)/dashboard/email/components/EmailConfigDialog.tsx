@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { generateAndSendEmails } from "@/actions/GenerateEmails";
+import { generateAndSendEmails } from "@/actions/mailMarketing/GenerateEmails";
+import { toast } from "react-hot-toast";
+import { templates, Template } from "./EmailTemplates";
 
 interface EmailConfigDialogProps {
   isOpen: boolean;
@@ -17,26 +19,61 @@ interface EmailConfigDialogProps {
     data: Record<string, string>[];
     totalRows: number;
   };
+  onCampaignStart: (config: {
+    tone: string;
+    emailType: string;
+    context: string;
+    template: string;
+  }) => void;
 }
 
-export function EmailConfigDialog({ isOpen, onClose, csvData }: EmailConfigDialogProps) {
+export function EmailConfigDialog({
+  isOpen,
+  onClose,
+  csvData,
+  onCampaignStart,
+}: EmailConfigDialogProps) {
   const [tone, setTone] = useState("friendly");
   const [emailType, setEmailType] = useState("generic");
   const [context, setContext] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
+  const [selectedTone, setSelectedTone] = useState("friendly");
+  const [selectedEmailType, setSelectedEmailType] = useState("generic");
+  const [emailContext, setEmailContext] = useState("");
+
+  // Load selected template from localStorage on component mount
+  useEffect(() => {
+    const savedTemplate = localStorage.getItem('selectedEmailTemplate');
+    if (savedTemplate) {
+      setSelectedTemplate(savedTemplate);
+    }
+  }, []);
 
   const handleSubmit = async () => {
+    if (!selectedTemplate) {
+      toast.error("Please select an email template first");
+      return;
+    }
+
+    const template = templates.find((t: Template) => t.id === selectedTemplate);
+    if (!template) {
+      toast.error("Invalid template selected");
+      return;
+    }
+
     setIsLoading(true);
     try {
-      await generateAndSendEmails({
-        csvData,
+      await onCampaignStart({
         tone,
         emailType,
-        context
+        context,
+        template: template.preview
       });
       onClose();
     } catch (error) {
-      console.error("Failed to send emails:", error);
+      console.error("Failed to start campaign:", error);
+      toast.error("Failed to start campaign");
     } finally {
       setIsLoading(false);
     }
@@ -121,7 +158,7 @@ export function EmailConfigDialog({ isOpen, onClose, csvData }: EmailConfigDialo
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
           <Button onClick={handleSubmit} disabled={isLoading}>
-            {isLoading ? "Sending..." : "Start Campaign"}
+            {isLoading ? "Starting..." : "Start Campaign"}
           </Button>
         </DialogFooter>
       </DialogContent>

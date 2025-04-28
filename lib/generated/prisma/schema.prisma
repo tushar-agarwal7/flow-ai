@@ -38,30 +38,36 @@ model User {
 }
 
 model Campaign {
-  id        String   @id @default(cuid())
-  name      String
-  tone      String
-  emailType String // "generic" or "personalized"
-  context   String   @db.Text
-  status    String   @default("draft") // "draft", "sending", "completed", "failed"
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
-  leads     Lead[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  name        String
+  tone        String
+  emailType   String // "generic" or "personalized"
+  context     String   @db.Text
+  status      String   @default("draft") // "draft", "sending", "completed", "failed", "partial"
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  leads       Lead[]
+  stats       Json? // Store campaign statistics
+  totalEmails Int      @default(0)
+  successful  Int      @default(0)
+  failed      Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Lead {
-  id         String    @id @default(cuid())
-  email      String
-  name       String?
-  data       Json // Additional context/info from CSV
-  campaignId String
-  campaign   Campaign  @relation(fields: [campaignId], references: [id])
-  status     String    @default("pending") // "pending", "sent", "failed"
-  sentAt     DateTime?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  id           String    @id @default(cuid())
+  email        String
+  name         String?
+  data         Json // Additional context/info from CSV
+  campaignId   String
+  campaign     Campaign  @relation(fields: [campaignId], references: [id])
+  status       String    @default("pending") // "pending", "sent", "failed"
+  sentAt       DateTime?
+  emailContent String?   @db.Text // Store the generated email content
+  subject      String? // Store the email subject
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
 model Session {

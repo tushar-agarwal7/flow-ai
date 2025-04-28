@@ -3845,8 +3845,22 @@ export namespace Prisma {
 
   export type AggregateCampaign = {
     _count: CampaignCountAggregateOutputType | null
+    _avg: CampaignAvgAggregateOutputType | null
+    _sum: CampaignSumAggregateOutputType | null
     _min: CampaignMinAggregateOutputType | null
     _max: CampaignMaxAggregateOutputType | null
+  }
+
+  export type CampaignAvgAggregateOutputType = {
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
+  }
+
+  export type CampaignSumAggregateOutputType = {
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
   }
 
   export type CampaignMinAggregateOutputType = {
@@ -3857,6 +3871,9 @@ export namespace Prisma {
     context: string | null
     status: string | null
     userId: string | null
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3869,6 +3886,9 @@ export namespace Prisma {
     context: string | null
     status: string | null
     userId: string | null
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3881,11 +3901,27 @@ export namespace Prisma {
     context: number
     status: number
     userId: number
+    stats: number
+    totalEmails: number
+    successful: number
+    failed: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type CampaignAvgAggregateInputType = {
+    totalEmails?: true
+    successful?: true
+    failed?: true
+  }
+
+  export type CampaignSumAggregateInputType = {
+    totalEmails?: true
+    successful?: true
+    failed?: true
+  }
 
   export type CampaignMinAggregateInputType = {
     id?: true
@@ -3895,6 +3931,9 @@ export namespace Prisma {
     context?: true
     status?: true
     userId?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3907,6 +3946,9 @@ export namespace Prisma {
     context?: true
     status?: true
     userId?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3919,6 +3961,10 @@ export namespace Prisma {
     context?: true
     status?: true
     userId?: true
+    stats?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3962,6 +4008,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CampaignAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CampaignSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CampaignMinAggregateInputType
@@ -3992,6 +4050,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CampaignCountAggregateInputType | true
+    _avg?: CampaignAvgAggregateInputType
+    _sum?: CampaignSumAggregateInputType
     _min?: CampaignMinAggregateInputType
     _max?: CampaignMaxAggregateInputType
   }
@@ -4004,9 +4064,15 @@ export namespace Prisma {
     context: string
     status: string
     userId: string
+    stats: JsonValue | null
+    totalEmails: number
+    successful: number
+    failed: number
     createdAt: Date
     updatedAt: Date
     _count: CampaignCountAggregateOutputType | null
+    _avg: CampaignAvgAggregateOutputType | null
+    _sum: CampaignSumAggregateOutputType | null
     _min: CampaignMinAggregateOutputType | null
     _max: CampaignMaxAggregateOutputType | null
   }
@@ -4033,6 +4099,10 @@ export namespace Prisma {
     context?: boolean
     status?: boolean
     userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -4048,6 +4118,10 @@ export namespace Prisma {
     context?: boolean
     status?: boolean
     userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -4061,6 +4135,10 @@ export namespace Prisma {
     context?: boolean
     status?: boolean
     userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -4074,11 +4152,15 @@ export namespace Prisma {
     context?: boolean
     status?: boolean
     userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CampaignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "tone" | "emailType" | "context" | "status" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
+  export type CampaignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "tone" | "emailType" | "context" | "status" | "userId" | "stats" | "totalEmails" | "successful" | "failed" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
   export type CampaignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     leads?: boolean | Campaign$leadsArgs<ExtArgs>
@@ -4105,6 +4187,10 @@ export namespace Prisma {
       context: string
       status: string
       userId: string
+      stats: Prisma.JsonValue | null
+      totalEmails: number
+      successful: number
+      failed: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["campaign"]>
@@ -4539,6 +4625,10 @@ export namespace Prisma {
     readonly context: FieldRef<"Campaign", 'String'>
     readonly status: FieldRef<"Campaign", 'String'>
     readonly userId: FieldRef<"Campaign", 'String'>
+    readonly stats: FieldRef<"Campaign", 'Json'>
+    readonly totalEmails: FieldRef<"Campaign", 'Int'>
+    readonly successful: FieldRef<"Campaign", 'Int'>
+    readonly failed: FieldRef<"Campaign", 'Int'>
     readonly createdAt: FieldRef<"Campaign", 'DateTime'>
     readonly updatedAt: FieldRef<"Campaign", 'DateTime'>
   }
@@ -4996,6 +5086,8 @@ export namespace Prisma {
     campaignId: string | null
     status: string | null
     sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5007,6 +5099,8 @@ export namespace Prisma {
     campaignId: string | null
     status: string | null
     sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5019,6 +5113,8 @@ export namespace Prisma {
     campaignId: number
     status: number
     sentAt: number
+    emailContent: number
+    subject: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -5032,6 +5128,8 @@ export namespace Prisma {
     campaignId?: true
     status?: true
     sentAt?: true
+    emailContent?: true
+    subject?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5043,6 +5141,8 @@ export namespace Prisma {
     campaignId?: true
     status?: true
     sentAt?: true
+    emailContent?: true
+    subject?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5055,6 +5155,8 @@ export namespace Prisma {
     campaignId?: true
     status?: true
     sentAt?: true
+    emailContent?: true
+    subject?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -5140,6 +5242,8 @@ export namespace Prisma {
     campaignId: string
     status: string
     sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
     createdAt: Date
     updatedAt: Date
     _count: LeadCountAggregateOutputType | null
@@ -5169,6 +5273,8 @@ export namespace Prisma {
     campaignId?: boolean
     status?: boolean
     sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     campaign?: boolean | CampaignDefaultArgs<ExtArgs>
@@ -5182,6 +5288,8 @@ export namespace Prisma {
     campaignId?: boolean
     status?: boolean
     sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     campaign?: boolean | CampaignDefaultArgs<ExtArgs>
@@ -5195,6 +5303,8 @@ export namespace Prisma {
     campaignId?: boolean
     status?: boolean
     sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     campaign?: boolean | CampaignDefaultArgs<ExtArgs>
@@ -5208,11 +5318,13 @@ export namespace Prisma {
     campaignId?: boolean
     status?: boolean
     sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "data" | "campaignId" | "status" | "sentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "data" | "campaignId" | "status" | "sentAt" | "emailContent" | "subject" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     campaign?: boolean | CampaignDefaultArgs<ExtArgs>
   }
@@ -5236,6 +5348,8 @@ export namespace Prisma {
       campaignId: string
       status: string
       sentAt: Date | null
+      emailContent: string | null
+      subject: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["lead"]>
@@ -5669,6 +5783,8 @@ export namespace Prisma {
     readonly campaignId: FieldRef<"Lead", 'String'>
     readonly status: FieldRef<"Lead", 'String'>
     readonly sentAt: FieldRef<"Lead", 'DateTime'>
+    readonly emailContent: FieldRef<"Lead", 'String'>
+    readonly subject: FieldRef<"Lead", 'String'>
     readonly createdAt: FieldRef<"Lead", 'DateTime'>
     readonly updatedAt: FieldRef<"Lead", 'DateTime'>
   }
@@ -19714,6 +19830,10 @@ export namespace Prisma {
     context: 'context',
     status: 'status',
     userId: 'userId',
+    stats: 'stats',
+    totalEmails: 'totalEmails',
+    successful: 'successful',
+    failed: 'failed',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -19729,6 +19849,8 @@ export namespace Prisma {
     campaignId: 'campaignId',
     status: 'status',
     sentAt: 'sentAt',
+    emailContent: 'emailContent',
+    subject: 'subject',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -19915,19 +20037,19 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-  export const JsonNullValueInput: {
-    JsonNull: typeof JsonNull
-  };
-
-  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
   export const NullableJsonNullValueInput: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -20017,13 +20139,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -20034,6 +20149,13 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -20169,6 +20291,10 @@ export namespace Prisma {
     context?: StringFilter<"Campaign"> | string
     status?: StringFilter<"Campaign"> | string
     userId?: StringFilter<"Campaign"> | string
+    stats?: JsonNullableFilter<"Campaign">
+    totalEmails?: IntFilter<"Campaign"> | number
+    successful?: IntFilter<"Campaign"> | number
+    failed?: IntFilter<"Campaign"> | number
     createdAt?: DateTimeFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeFilter<"Campaign"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -20183,6 +20309,10 @@ export namespace Prisma {
     context?: SortOrder
     status?: SortOrder
     userId?: SortOrder
+    stats?: SortOrderInput | SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -20200,6 +20330,10 @@ export namespace Prisma {
     context?: StringFilter<"Campaign"> | string
     status?: StringFilter<"Campaign"> | string
     userId?: StringFilter<"Campaign"> | string
+    stats?: JsonNullableFilter<"Campaign">
+    totalEmails?: IntFilter<"Campaign"> | number
+    successful?: IntFilter<"Campaign"> | number
+    failed?: IntFilter<"Campaign"> | number
     createdAt?: DateTimeFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeFilter<"Campaign"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -20214,11 +20348,17 @@ export namespace Prisma {
     context?: SortOrder
     status?: SortOrder
     userId?: SortOrder
+    stats?: SortOrderInput | SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CampaignCountOrderByAggregateInput
+    _avg?: CampaignAvgOrderByAggregateInput
     _max?: CampaignMaxOrderByAggregateInput
     _min?: CampaignMinOrderByAggregateInput
+    _sum?: CampaignSumOrderByAggregateInput
   }
 
   export type CampaignScalarWhereWithAggregatesInput = {
@@ -20232,6 +20372,10 @@ export namespace Prisma {
     context?: StringWithAggregatesFilter<"Campaign"> | string
     status?: StringWithAggregatesFilter<"Campaign"> | string
     userId?: StringWithAggregatesFilter<"Campaign"> | string
+    stats?: JsonNullableWithAggregatesFilter<"Campaign">
+    totalEmails?: IntWithAggregatesFilter<"Campaign"> | number
+    successful?: IntWithAggregatesFilter<"Campaign"> | number
+    failed?: IntWithAggregatesFilter<"Campaign"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
   }
@@ -20247,6 +20391,8 @@ export namespace Prisma {
     campaignId?: StringFilter<"Lead"> | string
     status?: StringFilter<"Lead"> | string
     sentAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableFilter<"Lead"> | string | null
+    subject?: StringNullableFilter<"Lead"> | string | null
     createdAt?: DateTimeFilter<"Lead"> | Date | string
     updatedAt?: DateTimeFilter<"Lead"> | Date | string
     campaign?: XOR<CampaignScalarRelationFilter, CampaignWhereInput>
@@ -20260,6 +20406,8 @@ export namespace Prisma {
     campaignId?: SortOrder
     status?: SortOrder
     sentAt?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    subject?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     campaign?: CampaignOrderByWithRelationInput
@@ -20276,6 +20424,8 @@ export namespace Prisma {
     campaignId?: StringFilter<"Lead"> | string
     status?: StringFilter<"Lead"> | string
     sentAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableFilter<"Lead"> | string | null
+    subject?: StringNullableFilter<"Lead"> | string | null
     createdAt?: DateTimeFilter<"Lead"> | Date | string
     updatedAt?: DateTimeFilter<"Lead"> | Date | string
     campaign?: XOR<CampaignScalarRelationFilter, CampaignWhereInput>
@@ -20289,6 +20439,8 @@ export namespace Prisma {
     campaignId?: SortOrder
     status?: SortOrder
     sentAt?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    subject?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LeadCountOrderByAggregateInput
@@ -20307,6 +20459,8 @@ export namespace Prisma {
     campaignId?: StringWithAggregatesFilter<"Lead"> | string
     status?: StringWithAggregatesFilter<"Lead"> | string
     sentAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    subject?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Lead"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Lead"> | Date | string
   }
@@ -21345,6 +21499,10 @@ export namespace Prisma {
     emailType: string
     context: string
     status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutCampaignsInput
@@ -21359,6 +21517,10 @@ export namespace Prisma {
     context: string
     status?: string
     userId: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutCampaignInput
@@ -21371,6 +21533,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCampaignsNestedInput
@@ -21385,6 +21551,10 @@ export namespace Prisma {
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutCampaignNestedInput
@@ -21398,6 +21568,10 @@ export namespace Prisma {
     context: string
     status?: string
     userId: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21409,6 +21583,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21421,6 +21599,10 @@ export namespace Prisma {
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21432,6 +21614,8 @@ export namespace Prisma {
     data: JsonNullValueInput | InputJsonValue
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     campaign: CampaignCreateNestedOneWithoutLeadsInput
@@ -21445,6 +21629,8 @@ export namespace Prisma {
     campaignId: string
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21456,6 +21642,8 @@ export namespace Prisma {
     data?: JsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     campaign?: CampaignUpdateOneRequiredWithoutLeadsNestedInput
@@ -21469,6 +21657,8 @@ export namespace Prisma {
     campaignId?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21481,6 +21671,8 @@ export namespace Prisma {
     campaignId: string
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21492,6 +21684,8 @@ export namespace Prisma {
     data?: JsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21504,6 +21698,8 @@ export namespace Prisma {
     campaignId?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22741,6 +22937,40 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
 
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
@@ -22765,8 +22995,18 @@ export namespace Prisma {
     context?: SortOrder
     status?: SortOrder
     userId?: SortOrder
+    stats?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type CampaignAvgOrderByAggregateInput = {
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
   }
 
   export type CampaignMaxOrderByAggregateInput = {
@@ -22777,6 +23017,9 @@ export namespace Prisma {
     context?: SortOrder
     status?: SortOrder
     userId?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -22789,8 +23032,59 @@ export namespace Prisma {
     context?: SortOrder
     status?: SortOrder
     userId?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type CampaignSumOrderByAggregateInput = {
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -22829,6 +23123,8 @@ export namespace Prisma {
     campaignId?: SortOrder
     status?: SortOrder
     sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -22840,6 +23136,8 @@ export namespace Prisma {
     campaignId?: SortOrder
     status?: SortOrder
     sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -22851,6 +23149,8 @@ export namespace Prisma {
     campaignId?: SortOrder
     status?: SortOrder
     sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -22998,29 +23298,6 @@ export namespace Prisma {
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type CompanyScalarRelationFilter = {
     is?: CompanyWhereInput
@@ -23071,32 +23348,6 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type ScriptNullableScalarRelationFilter = {
@@ -23836,6 +24087,14 @@ export namespace Prisma {
     connectOrCreate?: LeadCreateOrConnectWithoutCampaignInput | LeadCreateOrConnectWithoutCampaignInput[]
     createMany?: LeadCreateManyCampaignInputEnvelope
     connect?: LeadWhereUniqueInput | LeadWhereUniqueInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type UserUpdateOneRequiredWithoutCampaignsNestedInput = {
@@ -24763,6 +25022,56 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -24798,29 +25107,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -25118,6 +25404,10 @@ export namespace Prisma {
     emailType: string
     context: string
     status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     leads?: LeadCreateNestedManyWithoutCampaignInput
@@ -25130,6 +25420,10 @@ export namespace Prisma {
     emailType: string
     context: string
     status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutCampaignInput
@@ -25439,6 +25733,10 @@ export namespace Prisma {
     context?: StringFilter<"Campaign"> | string
     status?: StringFilter<"Campaign"> | string
     userId?: StringFilter<"Campaign"> | string
+    stats?: JsonNullableFilter<"Campaign">
+    totalEmails?: IntFilter<"Campaign"> | number
+    successful?: IntFilter<"Campaign"> | number
+    failed?: IntFilter<"Campaign"> | number
     createdAt?: DateTimeFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeFilter<"Campaign"> | Date | string
   }
@@ -25495,6 +25793,8 @@ export namespace Prisma {
     data: JsonNullValueInput | InputJsonValue
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -25506,6 +25806,8 @@ export namespace Prisma {
     data: JsonNullValueInput | InputJsonValue
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -25598,6 +25900,8 @@ export namespace Prisma {
     campaignId?: StringFilter<"Lead"> | string
     status?: StringFilter<"Lead"> | string
     sentAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableFilter<"Lead"> | string | null
+    subject?: StringNullableFilter<"Lead"> | string | null
     createdAt?: DateTimeFilter<"Lead"> | Date | string
     updatedAt?: DateTimeFilter<"Lead"> | Date | string
   }
@@ -25609,6 +25913,10 @@ export namespace Prisma {
     emailType: string
     context: string
     status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutCampaignsInput
@@ -25622,6 +25930,10 @@ export namespace Prisma {
     context: string
     status?: string
     userId: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -25649,6 +25961,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCampaignsNestedInput
@@ -25662,6 +25978,10 @@ export namespace Prisma {
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -27996,6 +28316,10 @@ export namespace Prisma {
     emailType: string
     context: string
     status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28209,6 +28533,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUpdateManyWithoutCampaignNestedInput
@@ -28221,6 +28549,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutCampaignNestedInput
@@ -28233,6 +28565,10 @@ export namespace Prisma {
     emailType?: StringFieldUpdateOperationsInput | string
     context?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28244,6 +28580,8 @@ export namespace Prisma {
     data: JsonNullValueInput | InputJsonValue
     status?: string
     sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28255,6 +28593,8 @@ export namespace Prisma {
     data?: JsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28266,6 +28606,8 @@ export namespace Prisma {
     data?: JsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28277,6 +28619,8 @@ export namespace Prisma {
     data?: JsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
