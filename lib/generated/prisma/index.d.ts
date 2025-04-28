@@ -49,6 +49,11 @@ export type Script = $Result.DefaultSelection<Prisma.$ScriptPayload>
  */
 export type Call = $Result.DefaultSelection<Prisma.$CallPayload>
 /**
+ * Model ProductPhotographySession
+ * 
+ */
+export type ProductPhotographySession = $Result.DefaultSelection<Prisma.$ProductPhotographySessionPayload>
+/**
  * Model ProductImage
  * 
  */
@@ -290,6 +295,16 @@ export class PrismaClient<
     * ```
     */
   get call(): Prisma.CallDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productPhotographySession`: Exposes CRUD operations for the **ProductPhotographySession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductPhotographySessions
+    * const productPhotographySessions = await prisma.productPhotographySession.findMany()
+    * ```
+    */
+  get productPhotographySession(): Prisma.ProductPhotographySessionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.productImage`: Exposes CRUD operations for the **ProductImage** model.
@@ -797,6 +812,7 @@ export namespace Prisma {
     VoiceAgent: 'VoiceAgent',
     Script: 'Script',
     Call: 'Call',
+    ProductPhotographySession: 'ProductPhotographySession',
     ProductImage: 'ProductImage',
     Document: 'Document',
     ActivityLog: 'ActivityLog',
@@ -821,7 +837,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productImage" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage"
+      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1340,6 +1356,80 @@ export namespace Prisma {
           count: {
             args: Prisma.CallCountArgs<ExtArgs>
             result: $Utils.Optional<CallCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductPhotographySession: {
+        payload: Prisma.$ProductPhotographySessionPayload<ExtArgs>
+        fields: Prisma.ProductPhotographySessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductPhotographySessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductPhotographySessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          findMany: {
+            args: Prisma.ProductPhotographySessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          create: {
+            args: Prisma.ProductPhotographySessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          createMany: {
+            args: Prisma.ProductPhotographySessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductPhotographySessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          update: {
+            args: Prisma.ProductPhotographySessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductPhotographySessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductPhotographySessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductPhotographySessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductPhotographySessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductPhotographySession>
+          }
+          groupBy: {
+            args: Prisma.ProductPhotographySessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductPhotographySessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductPhotographySessionCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductPhotographySessionCountAggregateOutputType> | number
           }
         }
       }
@@ -1878,6 +1968,7 @@ export namespace Prisma {
     voiceAgent?: VoiceAgentOmit
     script?: ScriptOmit
     call?: CallOmit
+    productPhotographySession?: ProductPhotographySessionOmit
     productImage?: ProductImageOmit
     document?: DocumentOmit
     activityLog?: ActivityLogOmit
@@ -2071,6 +2162,7 @@ export namespace Prisma {
     analyticsEvents: number
     chatConversations: number
     productImages: number
+    photographySessions: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2082,6 +2174,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | CompanyCountOutputTypeCountAnalyticsEventsArgs
     chatConversations?: boolean | CompanyCountOutputTypeCountChatConversationsArgs
     productImages?: boolean | CompanyCountOutputTypeCountProductImagesArgs
+    photographySessions?: boolean | CompanyCountOutputTypeCountPhotographySessionsArgs
   }
 
   // Custom InputTypes
@@ -2151,6 +2244,13 @@ export namespace Prisma {
     where?: ProductImageWhereInput
   }
 
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountPhotographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPhotographySessionWhereInput
+  }
+
 
   /**
    * Count Type VoiceAgentCountOutputType
@@ -2211,6 +2311,37 @@ export namespace Prisma {
    */
   export type ScriptCountOutputTypeCountVoiceAgentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: VoiceAgentWhereInput
+  }
+
+
+  /**
+   * Count Type ProductPhotographySessionCountOutputType
+   */
+
+  export type ProductPhotographySessionCountOutputType = {
+    images: number
+  }
+
+  export type ProductPhotographySessionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    images?: boolean | ProductPhotographySessionCountOutputTypeCountImagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductPhotographySessionCountOutputType without action
+   */
+  export type ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySessionCountOutputType
+     */
+    select?: ProductPhotographySessionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySessionCountOutputType without action
+   */
+  export type ProductPhotographySessionCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductImageWhereInput
   }
 
 
@@ -4886,6 +5017,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | Company$analyticsEventsArgs<ExtArgs>
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
+    photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -4953,6 +5085,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | Company$analyticsEventsArgs<ExtArgs>
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
+    photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4969,6 +5102,7 @@ export namespace Prisma {
       analyticsEvents: Prisma.$AnalyticsEventPayload<ExtArgs>[]
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
       productImages: Prisma.$ProductImagePayload<ExtArgs>[]
+      photographySessions: Prisma.$ProductPhotographySessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5388,6 +5522,7 @@ export namespace Prisma {
     analyticsEvents<T extends Company$analyticsEventsArgs<ExtArgs> = {}>(args?: Subset<T, Company$analyticsEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chatConversations<T extends Company$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, Company$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productImages<T extends Company$productImagesArgs<ExtArgs> = {}>(args?: Subset<T, Company$productImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    photographySessions<T extends Company$photographySessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$photographySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6009,6 +6144,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductImageScalarFieldEnum | ProductImageScalarFieldEnum[]
+  }
+
+  /**
+   * Company.photographySessions
+   */
+  export type Company$photographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    where?: ProductPhotographySessionWhereInput
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
   }
 
   /**
@@ -10621,6 +10780,1120 @@ export namespace Prisma {
 
 
   /**
+   * Model ProductPhotographySession
+   */
+
+  export type AggregateProductPhotographySession = {
+    _count: ProductPhotographySessionCountAggregateOutputType | null
+    _min: ProductPhotographySessionMinAggregateOutputType | null
+    _max: ProductPhotographySessionMaxAggregateOutputType | null
+  }
+
+  export type ProductPhotographySessionMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    style: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPhotographySessionMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    style: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPhotographySessionCountAggregateOutputType = {
+    id: number
+    companyId: number
+    productType: number
+    style: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductPhotographySessionMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductPhotographySessionMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductPhotographySessionCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductPhotographySessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPhotographySession to aggregate.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductPhotographySessions
+    **/
+    _count?: true | ProductPhotographySessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductPhotographySessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductPhotographySessionMaxAggregateInputType
+  }
+
+  export type GetProductPhotographySessionAggregateType<T extends ProductPhotographySessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductPhotographySession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductPhotographySession[P]>
+      : GetScalarType<T[P], AggregateProductPhotographySession[P]>
+  }
+
+
+
+
+  export type ProductPhotographySessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPhotographySessionWhereInput
+    orderBy?: ProductPhotographySessionOrderByWithAggregationInput | ProductPhotographySessionOrderByWithAggregationInput[]
+    by: ProductPhotographySessionScalarFieldEnum[] | ProductPhotographySessionScalarFieldEnum
+    having?: ProductPhotographySessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductPhotographySessionCountAggregateInputType | true
+    _min?: ProductPhotographySessionMinAggregateInputType
+    _max?: ProductPhotographySessionMaxAggregateInputType
+  }
+
+  export type ProductPhotographySessionGroupByOutputType = {
+    id: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProductPhotographySessionCountAggregateOutputType | null
+    _min: ProductPhotographySessionMinAggregateOutputType | null
+    _max: ProductPhotographySessionMaxAggregateOutputType | null
+  }
+
+  type GetProductPhotographySessionGroupByPayload<T extends ProductPhotographySessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductPhotographySessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductPhotographySessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductPhotographySessionGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductPhotographySessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductPhotographySessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    images?: boolean | ProductPhotographySession$imagesArgs<ExtArgs>
+    _count?: boolean | ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductPhotographySessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "productType" | "style" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["productPhotographySession"]>
+  export type ProductPhotographySessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    images?: boolean | ProductPhotographySession$imagesArgs<ExtArgs>
+    _count?: boolean | ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProductPhotographySessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type ProductPhotographySessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductPhotographySessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductPhotographySession"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      images: Prisma.$ProductImagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      productType: string
+      style: string
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productPhotographySession"]>
+    composites: {}
+  }
+
+  type ProductPhotographySessionGetPayload<S extends boolean | null | undefined | ProductPhotographySessionDefaultArgs> = $Result.GetResult<Prisma.$ProductPhotographySessionPayload, S>
+
+  type ProductPhotographySessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductPhotographySessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductPhotographySessionCountAggregateInputType | true
+    }
+
+  export interface ProductPhotographySessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductPhotographySession'], meta: { name: 'ProductPhotographySession' } }
+    /**
+     * Find zero or one ProductPhotographySession that matches the filter.
+     * @param {ProductPhotographySessionFindUniqueArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductPhotographySessionFindUniqueArgs>(args: SelectSubset<T, ProductPhotographySessionFindUniqueArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductPhotographySession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductPhotographySessionFindUniqueOrThrowArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductPhotographySessionFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPhotographySession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindFirstArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductPhotographySessionFindFirstArgs>(args?: SelectSubset<T, ProductPhotographySessionFindFirstArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPhotographySession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindFirstOrThrowArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductPhotographySessionFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductPhotographySessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductPhotographySessions
+     * const productPhotographySessions = await prisma.productPhotographySession.findMany()
+     * 
+     * // Get first 10 ProductPhotographySessions
+     * const productPhotographySessions = await prisma.productPhotographySession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductPhotographySessionFindManyArgs>(args?: SelectSubset<T, ProductPhotographySessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductPhotographySession.
+     * @param {ProductPhotographySessionCreateArgs} args - Arguments to create a ProductPhotographySession.
+     * @example
+     * // Create one ProductPhotographySession
+     * const ProductPhotographySession = await prisma.productPhotographySession.create({
+     *   data: {
+     *     // ... data to create a ProductPhotographySession
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductPhotographySessionCreateArgs>(args: SelectSubset<T, ProductPhotographySessionCreateArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductPhotographySessions.
+     * @param {ProductPhotographySessionCreateManyArgs} args - Arguments to create many ProductPhotographySessions.
+     * @example
+     * // Create many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductPhotographySessionCreateManyArgs>(args?: SelectSubset<T, ProductPhotographySessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductPhotographySessions and returns the data saved in the database.
+     * @param {ProductPhotographySessionCreateManyAndReturnArgs} args - Arguments to create many ProductPhotographySessions.
+     * @example
+     * // Create many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductPhotographySessions and only return the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductPhotographySessionCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductPhotographySession.
+     * @param {ProductPhotographySessionDeleteArgs} args - Arguments to delete one ProductPhotographySession.
+     * @example
+     * // Delete one ProductPhotographySession
+     * const ProductPhotographySession = await prisma.productPhotographySession.delete({
+     *   where: {
+     *     // ... filter to delete one ProductPhotographySession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductPhotographySessionDeleteArgs>(args: SelectSubset<T, ProductPhotographySessionDeleteArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductPhotographySession.
+     * @param {ProductPhotographySessionUpdateArgs} args - Arguments to update one ProductPhotographySession.
+     * @example
+     * // Update one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductPhotographySessionUpdateArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductPhotographySessions.
+     * @param {ProductPhotographySessionDeleteManyArgs} args - Arguments to filter ProductPhotographySessions to delete.
+     * @example
+     * // Delete a few ProductPhotographySessions
+     * const { count } = await prisma.productPhotographySession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductPhotographySessionDeleteManyArgs>(args?: SelectSubset<T, ProductPhotographySessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPhotographySessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductPhotographySessionUpdateManyArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPhotographySessions and returns the data updated in the database.
+     * @param {ProductPhotographySessionUpdateManyAndReturnArgs} args - Arguments to update many ProductPhotographySessions.
+     * @example
+     * // Update many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductPhotographySessions and only return the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductPhotographySessionUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductPhotographySession.
+     * @param {ProductPhotographySessionUpsertArgs} args - Arguments to update or create a ProductPhotographySession.
+     * @example
+     * // Update or create a ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.upsert({
+     *   create: {
+     *     // ... data to create a ProductPhotographySession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductPhotographySession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductPhotographySessionUpsertArgs>(args: SelectSubset<T, ProductPhotographySessionUpsertArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductPhotographySessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionCountArgs} args - Arguments to filter ProductPhotographySessions to count.
+     * @example
+     * // Count the number of ProductPhotographySessions
+     * const count = await prisma.productPhotographySession.count({
+     *   where: {
+     *     // ... the filter for the ProductPhotographySessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductPhotographySessionCountArgs>(
+      args?: Subset<T, ProductPhotographySessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductPhotographySessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductPhotographySession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductPhotographySessionAggregateArgs>(args: Subset<T, ProductPhotographySessionAggregateArgs>): Prisma.PrismaPromise<GetProductPhotographySessionAggregateType<T>>
+
+    /**
+     * Group by ProductPhotographySession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductPhotographySessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductPhotographySessionGroupByArgs['orderBy'] }
+        : { orderBy?: ProductPhotographySessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductPhotographySessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductPhotographySessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductPhotographySession model
+   */
+  readonly fields: ProductPhotographySessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductPhotographySession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductPhotographySessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    images<T extends ProductPhotographySession$imagesArgs<ExtArgs> = {}>(args?: Subset<T, ProductPhotographySession$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductPhotographySession model
+   */
+  interface ProductPhotographySessionFieldRefs {
+    readonly id: FieldRef<"ProductPhotographySession", 'String'>
+    readonly companyId: FieldRef<"ProductPhotographySession", 'String'>
+    readonly productType: FieldRef<"ProductPhotographySession", 'String'>
+    readonly style: FieldRef<"ProductPhotographySession", 'String'>
+    readonly status: FieldRef<"ProductPhotographySession", 'String'>
+    readonly createdAt: FieldRef<"ProductPhotographySession", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductPhotographySession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductPhotographySession findUnique
+   */
+  export type ProductPhotographySessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession findUniqueOrThrow
+   */
+  export type ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession findFirst
+   */
+  export type ProductPhotographySessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPhotographySessions.
+     */
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession findFirstOrThrow
+   */
+  export type ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPhotographySessions.
+     */
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession findMany
+   */
+  export type ProductPhotographySessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySessions to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession create
+   */
+  export type ProductPhotographySessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductPhotographySession.
+     */
+    data: XOR<ProductPhotographySessionCreateInput, ProductPhotographySessionUncheckedCreateInput>
+  }
+
+  /**
+   * ProductPhotographySession createMany
+   */
+  export type ProductPhotographySessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductPhotographySessions.
+     */
+    data: ProductPhotographySessionCreateManyInput | ProductPhotographySessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductPhotographySession createManyAndReturn
+   */
+  export type ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductPhotographySessions.
+     */
+    data: ProductPhotographySessionCreateManyInput | ProductPhotographySessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySession update
+   */
+  export type ProductPhotographySessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductPhotographySession.
+     */
+    data: XOR<ProductPhotographySessionUpdateInput, ProductPhotographySessionUncheckedUpdateInput>
+    /**
+     * Choose, which ProductPhotographySession to update.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession updateMany
+   */
+  export type ProductPhotographySessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductPhotographySessions.
+     */
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPhotographySessions to update
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPhotographySession updateManyAndReturn
+   */
+  export type ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductPhotographySessions.
+     */
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPhotographySessions to update
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySession upsert
+   */
+  export type ProductPhotographySessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductPhotographySession to update in case it exists.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+    /**
+     * In case the ProductPhotographySession found by the `where` argument doesn't exist, create a new ProductPhotographySession with this data.
+     */
+    create: XOR<ProductPhotographySessionCreateInput, ProductPhotographySessionUncheckedCreateInput>
+    /**
+     * In case the ProductPhotographySession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductPhotographySessionUpdateInput, ProductPhotographySessionUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductPhotographySession delete
+   */
+  export type ProductPhotographySessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter which ProductPhotographySession to delete.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession deleteMany
+   */
+  export type ProductPhotographySessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPhotographySessions to delete
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPhotographySession.images
+   */
+  export type ProductPhotographySession$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductImage
+     */
+    select?: ProductImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductImage
+     */
+    omit?: ProductImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductImageInclude<ExtArgs> | null
+    where?: ProductImageWhereInput
+    orderBy?: ProductImageOrderByWithRelationInput | ProductImageOrderByWithRelationInput[]
+    cursor?: ProductImageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductImageScalarFieldEnum | ProductImageScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession without action
+   */
+  export type ProductPhotographySessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ProductImage
    */
 
@@ -10632,66 +11905,90 @@ export namespace Prisma {
 
   export type ProductImageMinAggregateOutputType = {
     id: string | null
+    sessionId: string | null
     companyId: string | null
     originalUrl: string | null
     style: string | null
     background: string | null
+    prompt: string | null
     status: string | null
+    isSelected: boolean | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type ProductImageMaxAggregateOutputType = {
     id: string | null
+    sessionId: string | null
     companyId: string | null
     originalUrl: string | null
     style: string | null
     background: string | null
+    prompt: string | null
     status: string | null
+    isSelected: boolean | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type ProductImageCountAggregateOutputType = {
     id: number
+    sessionId: number
     companyId: number
     originalUrl: number
     generatedUrls: number
     style: number
     background: number
+    prompt: number
     status: number
+    isSelected: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
 
   export type ProductImageMinAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type ProductImageMaxAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type ProductImageCountAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     generatedUrls?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -10769,13 +12066,17 @@ export namespace Prisma {
 
   export type ProductImageGroupByOutputType = {
     id: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls: string[]
     style: string
     background: string
+    prompt: string | null
     status: string
+    isSelected: boolean
     createdAt: Date
+    updatedAt: Date
     _count: ProductImageCountAggregateOutputType | null
     _min: ProductImageMinAggregateOutputType | null
     _max: ProductImageMaxAggregateOutputType | null
@@ -10797,76 +12098,103 @@ export namespace Prisma {
 
   export type ProductImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectScalar = {
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type ProductImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "originalUrl" | "generatedUrls" | "style" | "background" | "status" | "createdAt", ExtArgs["result"]["productImage"]>
+  export type ProductImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sessionId" | "companyId" | "originalUrl" | "generatedUrls" | "style" | "background" | "prompt" | "status" | "isSelected" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
   export type ProductImageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
   export type ProductImageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
   export type ProductImageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
 
   export type $ProductImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProductImage"
     objects: {
+      session: Prisma.$ProductPhotographySessionPayload<ExtArgs>
       company: Prisma.$CompanyPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      sessionId: string
       companyId: string
       originalUrl: string
       generatedUrls: string[]
       style: string
       background: string
+      prompt: string | null
       status: string
+      isSelected: boolean
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["productImage"]>
     composites: {}
   }
@@ -11261,6 +12589,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    session<T extends ProductPhotographySessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductPhotographySessionDefaultArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -11292,13 +12621,17 @@ export namespace Prisma {
    */
   interface ProductImageFieldRefs {
     readonly id: FieldRef<"ProductImage", 'String'>
+    readonly sessionId: FieldRef<"ProductImage", 'String'>
     readonly companyId: FieldRef<"ProductImage", 'String'>
     readonly originalUrl: FieldRef<"ProductImage", 'String'>
     readonly generatedUrls: FieldRef<"ProductImage", 'String[]'>
     readonly style: FieldRef<"ProductImage", 'String'>
     readonly background: FieldRef<"ProductImage", 'String'>
+    readonly prompt: FieldRef<"ProductImage", 'String'>
     readonly status: FieldRef<"ProductImage", 'String'>
+    readonly isSelected: FieldRef<"ProductImage", 'Boolean'>
     readonly createdAt: FieldRef<"ProductImage", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductImage", 'DateTime'>
   }
     
 
@@ -17304,15 +18637,32 @@ export namespace Prisma {
   export type CallScalarFieldEnum = (typeof CallScalarFieldEnum)[keyof typeof CallScalarFieldEnum]
 
 
+  export const ProductPhotographySessionScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    productType: 'productType',
+    style: 'style',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductPhotographySessionScalarFieldEnum = (typeof ProductPhotographySessionScalarFieldEnum)[keyof typeof ProductPhotographySessionScalarFieldEnum]
+
+
   export const ProductImageScalarFieldEnum: {
     id: 'id',
+    sessionId: 'sessionId',
     companyId: 'companyId',
     originalUrl: 'originalUrl',
     generatedUrls: 'generatedUrls',
     style: 'style',
     background: 'background',
+    prompt: 'prompt',
     status: 'status',
-    createdAt: 'createdAt'
+    isSelected: 'isSelected',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
@@ -17706,6 +19056,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
+    photographySessions?: ProductPhotographySessionListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -17732,6 +19083,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventOrderByRelationAggregateInput
     chatConversations?: ChatConversationOrderByRelationAggregateInput
     productImages?: ProductImageOrderByRelationAggregateInput
+    photographySessions?: ProductPhotographySessionOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -17761,6 +19113,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
+    photographySessions?: ProductPhotographySessionListRelationFilter
   }, "id">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -18134,30 +19487,108 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Call"> | Date | string
   }
 
+  export type ProductPhotographySessionWhereInput = {
+    AND?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    OR?: ProductPhotographySessionWhereInput[]
+    NOT?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    id?: StringFilter<"ProductPhotographySession"> | string
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    images?: ProductImageListRelationFilter
+  }
+
+  export type ProductPhotographySessionOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    images?: ProductImageOrderByRelationAggregateInput
+  }
+
+  export type ProductPhotographySessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    OR?: ProductPhotographySessionWhereInput[]
+    NOT?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    images?: ProductImageListRelationFilter
+  }, "id">
+
+  export type ProductPhotographySessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductPhotographySessionCountOrderByAggregateInput
+    _max?: ProductPhotographySessionMaxOrderByAggregateInput
+    _min?: ProductPhotographySessionMinOrderByAggregateInput
+  }
+
+  export type ProductPhotographySessionScalarWhereWithAggregatesInput = {
+    AND?: ProductPhotographySessionScalarWhereWithAggregatesInput | ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    OR?: ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    NOT?: ProductPhotographySessionScalarWhereWithAggregatesInput | ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    companyId?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    productType?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    style?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    status?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductPhotographySession"> | Date | string
+  }
+
   export type ProductImageWhereInput = {
     AND?: ProductImageWhereInput | ProductImageWhereInput[]
     OR?: ProductImageWhereInput[]
     NOT?: ProductImageWhereInput | ProductImageWhereInput[]
     id?: StringFilter<"ProductImage"> | string
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+    session?: XOR<ProductPhotographySessionScalarRelationFilter, ProductPhotographySessionWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }
 
   export type ProductImageOrderByWithRelationInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrderInput | SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
+    session?: ProductPhotographySessionOrderByWithRelationInput
     company?: CompanyOrderByWithRelationInput
   }
 
@@ -18166,25 +19597,34 @@ export namespace Prisma {
     AND?: ProductImageWhereInput | ProductImageWhereInput[]
     OR?: ProductImageWhereInput[]
     NOT?: ProductImageWhereInput | ProductImageWhereInput[]
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+    session?: XOR<ProductPhotographySessionScalarRelationFilter, ProductPhotographySessionWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }, "id">
 
   export type ProductImageOrderByWithAggregationInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrderInput | SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: ProductImageCountOrderByAggregateInput
     _max?: ProductImageMaxOrderByAggregateInput
     _min?: ProductImageMinOrderByAggregateInput
@@ -18195,13 +19635,17 @@ export namespace Prisma {
     OR?: ProductImageScalarWhereWithAggregatesInput[]
     NOT?: ProductImageScalarWhereWithAggregatesInput | ProductImageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ProductImage"> | string
+    sessionId?: StringWithAggregatesFilter<"ProductImage"> | string
     companyId?: StringWithAggregatesFilter<"ProductImage"> | string
     originalUrl?: StringWithAggregatesFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringWithAggregatesFilter<"ProductImage"> | string
     background?: StringWithAggregatesFilter<"ProductImage"> | string
+    prompt?: StringNullableWithAggregatesFilter<"ProductImage"> | string | null
     status?: StringWithAggregatesFilter<"ProductImage"> | string
+    isSelected?: BoolWithAggregatesFilter<"ProductImage"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
   }
 
   export type DocumentWhereInput = {
@@ -18724,6 +20168,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -18750,6 +20195,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -18776,6 +20222,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -18802,6 +20249,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -19217,26 +20665,107 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductPhotographySessionCreateInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutPhotographySessionsInput
+    images?: ProductImageCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput
+    images?: ProductImageUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionCreateManyInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductImageCreateInput = {
     id?: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductPhotographySessionCreateNestedOneWithoutImagesInput
     company: CompanyCreateNestedOneWithoutProductImagesInput
   }
 
   export type ProductImageUncheckedCreateInput = {
     id?: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageUpdateInput = {
@@ -19245,31 +20774,43 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput
     company?: CompanyUpdateOneRequiredWithoutProductImagesNestedInput
   }
 
   export type ProductImageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageCreateManyInput = {
     id?: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageUpdateManyMutationInput = {
@@ -19278,19 +20819,26 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentCreateInput = {
@@ -19925,6 +21473,12 @@ export namespace Prisma {
     none?: ProductImageWhereInput
   }
 
+  export type ProductPhotographySessionListRelationFilter = {
+    every?: ProductPhotographySessionWhereInput
+    some?: ProductPhotographySessionWhereInput
+    none?: ProductPhotographySessionWhereInput
+  }
+
   export type UserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -19934,6 +21488,10 @@ export namespace Prisma {
   }
 
   export type ProductImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductPhotographySessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -20306,6 +21864,36 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type ProductPhotographySessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPhotographySessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPhotographySessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -20314,35 +21902,52 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type ProductPhotographySessionScalarRelationFilter = {
+    is?: ProductPhotographySessionWhereInput
+    isNot?: ProductPhotographySessionWhereInput
+  }
+
   export type ProductImageCountOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ProductImageMaxOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ProductImageMinOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type DocumentCountOrderByAggregateInput = {
@@ -20895,6 +22500,13 @@ export namespace Prisma {
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
   }
 
+  export type ProductPhotographySessionCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -20949,6 +22561,13 @@ export namespace Prisma {
     connectOrCreate?: ProductImageCreateOrConnectWithoutCompanyInput | ProductImageCreateOrConnectWithoutCompanyInput[]
     createMany?: ProductImageCreateManyCompanyInputEnvelope
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -21067,6 +22686,20 @@ export namespace Prisma {
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
   }
 
+  export type ProductPhotographySessionUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    set?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    disconnect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    delete?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -21177,6 +22810,20 @@ export namespace Prisma {
     update?: ProductImageUpdateWithWhereUniqueWithoutCompanyInput | ProductImageUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ProductImageUpdateManyWithWhereWithoutCompanyInput | ProductImageUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    set?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    disconnect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    delete?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutContentItemsInput = {
@@ -21357,8 +23004,70 @@ export namespace Prisma {
     update?: XOR<XOR<VoiceAgentUpdateToOneWithWhereWithoutCallsInput, VoiceAgentUpdateWithoutCallsInput>, VoiceAgentUncheckedUpdateWithoutCallsInput>
   }
 
+  export type CompanyCreateNestedOneWithoutPhotographySessionsInput = {
+    create?: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPhotographySessionsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type ProductImageCreateNestedManyWithoutSessionInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type ProductImageUncheckedCreateNestedManyWithoutSessionInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput = {
+    create?: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPhotographySessionsInput
+    upsert?: CompanyUpsertWithoutPhotographySessionsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutPhotographySessionsInput, CompanyUpdateWithoutPhotographySessionsInput>, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+  }
+
+  export type ProductImageUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    upsert?: ProductImageUpsertWithWhereUniqueWithoutSessionInput | ProductImageUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    set?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    disconnect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    delete?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    update?: ProductImageUpdateWithWhereUniqueWithoutSessionInput | ProductImageUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: ProductImageUpdateManyWithWhereWithoutSessionInput | ProductImageUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
+  export type ProductImageUncheckedUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    upsert?: ProductImageUpsertWithWhereUniqueWithoutSessionInput | ProductImageUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    set?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    disconnect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    delete?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    update?: ProductImageUpdateWithWhereUniqueWithoutSessionInput | ProductImageUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: ProductImageUpdateManyWithWhereWithoutSessionInput | ProductImageUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
   export type ProductImageCreategeneratedUrlsInput = {
     set: string[]
+  }
+
+  export type ProductPhotographySessionCreateNestedOneWithoutImagesInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutImagesInput
+    connect?: ProductPhotographySessionWhereUniqueInput
   }
 
   export type CompanyCreateNestedOneWithoutProductImagesInput = {
@@ -21370,6 +23079,14 @@ export namespace Prisma {
   export type ProductImageUpdategeneratedUrlsInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutImagesInput
+    upsert?: ProductPhotographySessionUpsertWithoutImagesInput
+    connect?: ProductPhotographySessionWhereUniqueInput
+    update?: XOR<XOR<ProductPhotographySessionUpdateToOneWithWhereWithoutImagesInput, ProductPhotographySessionUpdateWithoutImagesInput>, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
   }
 
   export type CompanyUpdateOneRequiredWithoutProductImagesNestedInput = {
@@ -21810,6 +23527,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -21835,6 +23553,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -22082,6 +23801,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -22107,6 +23827,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -22649,18 +24370,26 @@ export namespace Prisma {
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductPhotographySessionCreateNestedOneWithoutImagesInput
   }
 
   export type ProductImageUncheckedCreateWithoutCompanyInput = {
     id?: string
+    sessionId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageCreateOrConnectWithoutCompanyInput = {
@@ -22670,6 +24399,36 @@ export namespace Prisma {
 
   export type ProductImageCreateManyCompanyInputEnvelope = {
     data: ProductImageCreateManyCompanyInput | ProductImageCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductPhotographySessionCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionCreateOrConnectWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    create: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionCreateManyCompanyInputEnvelope = {
+    data: ProductPhotographySessionCreateManyCompanyInput | ProductPhotographySessionCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -22836,13 +24595,46 @@ export namespace Prisma {
     OR?: ProductImageScalarWhereInput[]
     NOT?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
     id?: StringFilter<"ProductImage"> | string
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+  }
+
+  export type ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    update: XOR<ProductPhotographySessionUpdateWithoutCompanyInput, ProductPhotographySessionUncheckedUpdateWithoutCompanyInput>
+    create: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    data: XOR<ProductPhotographySessionUpdateWithoutCompanyInput, ProductPhotographySessionUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput = {
+    where: ProductPhotographySessionScalarWhereInput
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionScalarWhereInput = {
+    AND?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+    OR?: ProductPhotographySessionScalarWhereInput[]
+    NOT?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+    id?: StringFilter<"ProductPhotographySession"> | string
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
   }
 
   export type CompanyCreateWithoutContentItemsInput = {
@@ -22868,6 +24660,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutContentItemsInput = {
@@ -22893,6 +24686,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutContentItemsInput = {
@@ -22977,6 +24771,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutContentItemsInput = {
@@ -23002,6 +24797,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutContentItemsInput = {
@@ -23076,6 +24872,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVoiceAgentsInput = {
@@ -23101,6 +24898,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVoiceAgentsInput = {
@@ -23242,6 +25040,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -23267,6 +25066,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ScriptUpsertWithoutVoiceAgentsInput = {
@@ -23500,6 +25300,205 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CompanyCreateWithoutPhotographySessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutPhotographySessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutPhotographySessionsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+  }
+
+  export type ProductImageCreateWithoutSessionInput = {
+    id?: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutProductImagesInput
+  }
+
+  export type ProductImageUncheckedCreateWithoutSessionInput = {
+    id?: string
+    companyId: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductImageCreateOrConnectWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    create: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput>
+  }
+
+  export type ProductImageCreateManySessionInputEnvelope = {
+    data: ProductImageCreateManySessionInput | ProductImageCreateManySessionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyUpsertWithoutPhotographySessionsInput = {
+    update: XOR<CompanyUpdateWithoutPhotographySessionsInput, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+    create: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutPhotographySessionsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutPhotographySessionsInput, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+  }
+
+  export type CompanyUpdateWithoutPhotographySessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutPhotographySessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type ProductImageUpsertWithWhereUniqueWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    update: XOR<ProductImageUpdateWithoutSessionInput, ProductImageUncheckedUpdateWithoutSessionInput>
+    create: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput>
+  }
+
+  export type ProductImageUpdateWithWhereUniqueWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    data: XOR<ProductImageUpdateWithoutSessionInput, ProductImageUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type ProductImageUpdateManyWithWhereWithoutSessionInput = {
+    where: ProductImageScalarWhereInput
+    data: XOR<ProductImageUpdateManyMutationInput, ProductImageUncheckedUpdateManyWithoutSessionInput>
+  }
+
+  export type ProductPhotographySessionCreateWithoutImagesInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutPhotographySessionsInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateWithoutImagesInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionCreateOrConnectWithoutImagesInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    create: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+  }
+
   export type CompanyCreateWithoutProductImagesInput = {
     id?: string
     name: string
@@ -23523,6 +25522,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProductImagesInput = {
@@ -23548,11 +25548,43 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProductImagesInput = {
     where: CompanyWhereUniqueInput
     create: XOR<CompanyCreateWithoutProductImagesInput, CompanyUncheckedCreateWithoutProductImagesInput>
+  }
+
+  export type ProductPhotographySessionUpsertWithoutImagesInput = {
+    update: XOR<ProductPhotographySessionUpdateWithoutImagesInput, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
+    create: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    where?: ProductPhotographySessionWhereInput
+  }
+
+  export type ProductPhotographySessionUpdateToOneWithWhereWithoutImagesInput = {
+    where?: ProductPhotographySessionWhereInput
+    data: XOR<ProductPhotographySessionUpdateWithoutImagesInput, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type ProductPhotographySessionUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CompanyUpsertWithoutProductImagesInput = {
@@ -23589,6 +25621,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProductImagesInput = {
@@ -23614,6 +25647,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutDocumentsInput = {
@@ -23639,6 +25673,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -23664,6 +25699,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentsInput = {
@@ -23705,6 +25741,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -23730,6 +25767,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutActivityLogsInput = {
@@ -23798,6 +25836,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutActivityLogsInput = {
@@ -23823,6 +25862,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutActivityLogsInput = {
@@ -23913,6 +25953,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutActivityLogsInput = {
@@ -23938,6 +25979,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutAnalyticsEventsInput = {
@@ -24006,6 +26048,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -24031,6 +26074,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -24121,6 +26165,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -24146,6 +26191,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutChatConversationsInput = {
@@ -24214,6 +26260,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutChatConversationsInput = {
@@ -24239,6 +26286,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutChatConversationsInput = {
@@ -24355,6 +26403,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutChatConversationsInput = {
@@ -24380,6 +26429,7 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ChatMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -24886,12 +26936,25 @@ export namespace Prisma {
 
   export type ProductImageCreateManyCompanyInput = {
     id?: string
+    sessionId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionCreateManyCompanyInput = {
+    id?: string
+    productType: string
+    style: string
     status: string
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type UserUpdateWithoutCompanyInput = {
@@ -25140,28 +27203,69 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput
   }
 
   export type ProductImageUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPhotographySessionUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CallCreateManyAgentInput = {
@@ -25254,6 +27358,62 @@ export namespace Prisma {
     voiceId?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
     createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductImageCreateManySessionInput = {
+    id?: string
+    companyId: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductImageUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutProductImagesNestedInput
+  }
+
+  export type ProductImageUncheckedUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductImageUncheckedUpdateManyWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

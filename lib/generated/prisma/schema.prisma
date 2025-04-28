@@ -51,7 +51,7 @@ enum UserRole {
 
 // Company Model
 model Company {
-  id                  String             @id @default(cuid())
+  id                  String                      @id @default(cuid())
   name                String
   website             String?
   industry            String?
@@ -59,11 +59,11 @@ model Company {
   fundingStage        String?
   logo                String? // URL to logo image
   primaryColor        String? // Brand color
-  missionStatement    String?            @db.Text
-  targetAudience      String?            @db.Text
-  description         String?            @db.Text
+  missionStatement    String?                     @db.Text
+  targetAudience      String?                     @db.Text
+  description         String?                     @db.Text
   vectorStoreId       String? // Pinecone namespace
-  onboardingCompleted Boolean            @default(false)
+  onboardingCompleted Boolean                     @default(false)
   users               User[]
   contentItems        ContentItem[]
   voiceAgents         VoiceAgent[]
@@ -72,8 +72,9 @@ model Company {
   analyticsEvents     AnalyticsEvent[] // Added relation to AnalyticsEvent
   chatConversations   ChatConversation[] // Added relation to ChatConversation
   productImages       ProductImage[] // Added relation to ProductImage
-  createdAt           DateTime           @default(now())
-  updatedAt           DateTime           @updatedAt
+  photographySessions ProductPhotographySession[] // Added relation to ProductPhotographySession
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
 }
 
 // Content Generation Models
@@ -138,16 +139,33 @@ model Call {
 }
 
 // Product Image Models
+model ProductPhotographySession {
+  id          String         @id @default(cuid())
+  companyId   String
+  company     Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productType String // e.g., "electronics", "fashion", "food"
+  style       String // e.g., "minimal", "lifestyle", "studio"
+  status      String // "draft", "processing", "completed"
+  images      ProductImage[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
 model ProductImage {
-  id            String   @id @default(cuid())
+  id            String                    @id @default(cuid())
+  sessionId     String
+  session       ProductPhotographySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   companyId     String
-  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company       Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
   originalUrl   String // Original uploaded image
   generatedUrls String[] // Array of generated image URLs
   style         String // Style used for generation
   background    String // Background type
+  prompt        String? // The prompt used for generation
   status        String // "processing", "completed", "failed"
-  createdAt     DateTime @default(now())
+  isSelected    Boolean                   @default(false) // Whether user selected this image
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
 }
 
 // Document Context Models
