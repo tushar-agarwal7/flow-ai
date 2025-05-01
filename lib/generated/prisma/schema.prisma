@@ -16,24 +16,25 @@ datasource db {
 
 // User and Auth Models
 model User {
-  id                String             @id @default(cuid())
-  name              String?
-  email             String             @unique
-  password          String? // Hashed
-  emailVerified     DateTime?
-  image             String?
-  role              UserRole           @default(USER)
-  companyId         String?
-  company           Company?           @relation(fields: [companyId], references: [id])
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  sessions          Session[]
-  contentItems      ContentItem[]
-  voiceAgents       VoiceAgent[]
-  chatMessages      ChatMessage[] // Added for chat history
-  analyticsEvents   AnalyticsEvent[] // Added for analytics tracking
-  activityLogs      ActivityLog[] // Added relation to ActivityLog
-  chatConversations ChatConversation[] // Added relation to ChatConversation
+  id                     String                  @id @default(cuid())
+  name                   String?
+  email                  String                  @unique
+  password               String? // Hashed
+  emailVerified          DateTime?
+  image                  String?
+  role                   UserRole                @default(USER)
+  companyId              String?
+  company                Company?                @relation(fields: [companyId], references: [id])
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  sessions               Session[]
+  contentItems           ContentItem[]
+  voiceAgents            VoiceAgent[]
+  chatMessages           ChatMessage[] // Added for chat history
+  analyticsEvents        AnalyticsEvent[] // Added for analytics tracking
+  activityLogs           ActivityLog[] // Added relation to ActivityLog
+  chatConversations      ChatConversation[] // Added relation to ChatConversation
+  documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
 }
 
 model Session {
@@ -51,30 +52,31 @@ enum UserRole {
 
 // Company Model
 model Company {
-  id                  String                      @id @default(cuid())
-  name                String
-  website             String?
-  industry            String?
-  size                String?
-  fundingStage        String?
-  logo                String? // URL to logo image
-  primaryColor        String? // Brand color
-  missionStatement    String?                     @db.Text
-  targetAudience      String?                     @db.Text
-  description         String?                     @db.Text
-  vectorStoreId       String? // Pinecone namespace
-  onboardingCompleted Boolean                     @default(false)
-  users               User[]
-  contentItems        ContentItem[]
-  voiceAgents         VoiceAgent[]
-  documents           Document[] // Added relation to Document
-  activityLogs        ActivityLog[] // Added relation to ActivityLog
-  analyticsEvents     AnalyticsEvent[] // Added relation to AnalyticsEvent
-  chatConversations   ChatConversation[] // Added relation to ChatConversation
-  productImages       ProductImage[] // Added relation to ProductImage
-  photographySessions ProductPhotographySession[] // Added relation to ProductPhotographySession
-  createdAt           DateTime                    @default(now())
-  updatedAt           DateTime                    @updatedAt
+  id                     String                      @id @default(cuid())
+  name                   String
+  website                String?
+  industry               String?
+  size                   String?
+  fundingStage           String?
+  logo                   String? // URL to logo image
+  primaryColor           String? // Brand color
+  missionStatement       String?                     @db.Text
+  targetAudience         String?                     @db.Text
+  description            String?                     @db.Text
+  vectorStoreId          String? // Pinecone namespace
+  onboardingCompleted    Boolean                     @default(false)
+  users                  User[]
+  contentItems           ContentItem[]
+  voiceAgents            VoiceAgent[]
+  documents              Document[] // Added relation to Document
+  activityLogs           ActivityLog[] // Added relation to ActivityLog
+  analyticsEvents        AnalyticsEvent[] // Added relation to AnalyticsEvent
+  chatConversations      ChatConversation[] // Added relation to ChatConversation
+  productImages          ProductImage[] // Added relation to ProductImage
+  photographySessions    ProductPhotographySession[] // Added relation to ProductPhotographySession
+  documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
+  createdAt              DateTime                    @default(now())
+  updatedAt              DateTime                    @updatedAt
 }
 
 // Content Generation Models
@@ -168,17 +170,47 @@ model ProductImage {
   updatedAt     DateTime                  @updatedAt
 }
 
-// Document Context Models
+// Document Processing Models
+model DocumentProcessingJob {
+  id            String   @id @default(cuid())
+  companyId     String
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filePath      String
+  fileName      String
+  fileType      String // "pdf", "docx", "txt", etc.
+  status        String // "queued", "processing", "completed", "failed"
+  error         String?
+  vectorStoreId String? // Qdrant collection ID
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model DocumentChunk {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String   @db.Text
+  embedding  Float[] // Vector embedding
+  metadata   Json? // Additional metadata
+  createdAt  DateTime @default(now())
+}
+
+// Update Document model to include vector store info
 model Document {
-  id        String   @id @default(cuid())
-  companyId String
-  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  name      String
-  fileUrl   String // URL to the document file
-  fileType  String // PDF, DOCX, etc.
-  content   String?  @db.Text // Extracted text content
-  status    String // "uploaded", "processing", "indexed", "failed"
-  createdAt DateTime @default(now())
+  id            String          @id @default(cuid())
+  companyId     String
+  company       Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name          String
+  fileUrl       String // URL to the document file
+  fileType      String // PDF, DOCX, etc.
+  content       String?         @db.Text // Extracted text content
+  status        String // "uploaded", "processing", "indexed", "failed"
+  vectorStoreId String? // Qdrant collection ID
+  chunks        DocumentChunk[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
 }
 
 model ActivityLog {

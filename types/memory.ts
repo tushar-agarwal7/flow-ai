@@ -1,15 +1,15 @@
 export type Memory = {
   documentId: string;
+  title: string;
   chunks: Array<{
     content: string;
     isRelevant: boolean;
     score: number;
   }>;
-  score: number;
-  metadata: Record<string, any>;
-  title: string;
   createdAt: string;
-  updatedAt: string;
+  score?: number;
+  metadata?: Record<string, any>;
+  updatedAt?: string;
 };
 
 export type SearchResponse = {

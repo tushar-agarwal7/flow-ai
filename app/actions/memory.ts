@@ -8,9 +8,9 @@ import { headers } from "next/headers";
 import fetch from 'node-fetch';
 import https from 'https';
 import { Memory, SearchResponse } from "@/types/memory";
+import { prisma } from "@/lib/prisma";
+import { getEmbeddings } from "../lib/embeddings";
 
-const SUPERMEMORY_API_KEY = process.env.SUPERMEMORY_API_KEY;
-const SUPERMEMORY_API_URL = "https://v2.api.supermemory.ai";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 if (!GEMINI_API_KEY) {
@@ -50,6 +50,22 @@ type ChatResponse = {
   context?: Memory[];
 };
 
+type QdrantPoint = {
+  id: string;
+  version: number;
+  score: number;
+  payload: {
+    content: string;
+    type: string;
+    metadata: Record<string, any>;
+    createdAt: string;
+  };
+};
+
+type QdrantSearchResponse = {
+  result: QdrantPoint[];
+};
+
 export async function addMemory(type: 'url' | 'pdf' | 'document' | 'text', content: string, metadata?: any): Promise<ApiResponse> {
   try {
     const user = await getSessionUser();
@@ -57,80 +73,127 @@ export async function addMemory(type: 'url' | 'pdf' | 'document' | 'text', conte
       return { success: false, error: 'No company ID found' };
     }
 
-    if (!SUPERMEMORY_API_KEY) {
-      return { success: false, error: 'API key not configured' };
+    // Get the company's vector store ID
+    const company = await prisma.company.findUnique({
+      where: { id: user.companyId },
+      select: { vectorStoreId: true }
+    });
+
+    if (!company?.vectorStoreId) {
+      return { success: false, error: 'No vector store found for company' };
     }
 
-    const response = await fetch(`${SUPERMEMORY_API_URL}/add`, {
-      method: 'POST',
+    // Get embeddings for the content
+    const embeddings = await getEmbeddings(content);
+
+    // Add to Qdrant
+    const response = await fetch(`${process.env.QDRANT_URL}/collections/${company.vectorStoreId}/points`, {
+      method: 'PUT',
       headers: {
-        'x-api-key': SUPERMEMORY_API_KEY,
         'Content-Type': 'application/json',
+        'api-key': process.env.QDRANT_API_KEY || '',
       },
       body: JSON.stringify({
-        content,
-        type,
-        metadata: {
-          ...metadata,
-          companyId: user.companyId,
-        },
+        points: [{
+          id: crypto.randomUUID(),
+          vector: embeddings,
+          payload: {
+            content,
+            type,
+            metadata: {
+              ...metadata,
+              companyId: user.companyId,
+            },
+            createdAt: new Date().toISOString(),
+          }
+        }]
       }),
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      return { 
-        success: false, 
-        error: `Failed to add memory: ${response.status}` 
-      };
+      return { success: false, error: `Failed to add memory: ${response.status}` };
     }
 
-    const data = await response.json();
-    return { success: true, data };
+    return { success: true };
   } catch (error) {
     console.error('Error adding memory:', error);
-    return { 
-      success: false, 
-      error: error instanceof Error ? error.message : 'Failed to add memory' 
-    };
+    return { success: false, error: error instanceof Error ? error.message : 'Failed to add memory' };
   }
 }
 
 export async function searchMemories(query: string): Promise<SearchResponse> {
   try {
-    console.log(query);
-    console.log(SUPERMEMORY_API_KEY);
-  
-    const response = await fetch(`${SUPERMEMORY_API_URL}/search`, {
-      method: "POST",
+    const user = await getSessionUser();
+    if (!user?.companyId) {
+      throw new Error('No company ID found');
+    }
+
+    // Get the company's vector store ID
+    const company = await prisma.company.findUnique({
+      where: { id: user.companyId },
+      select: { vectorStoreId: true }
+    });
+
+    if (!company?.vectorStoreId) {
+      console.warn('No vector store found for company, returning empty results');
+      return { results: [], total: 0, timing: 0 };
+    }
+
+    // Get embeddings for the query
+    const embeddings = await getEmbeddings(query);
+    
+    // Search in Qdrant
+    const response = await fetch(`${process.env.QDRANT_URL}/collections/${company.vectorStoreId}/points/search`, {
+      method: 'POST',
       headers: {
-        "x-api-key": SUPERMEMORY_API_KEY!,
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
+        'api-key': process.env.QDRANT_API_KEY || '',
       },
-      body: JSON.stringify({ q: query }),
+      body: JSON.stringify({
+        vector: embeddings,
+        limit: 5,
+        with_payload: true,
+        with_vectors: false,
+      }),
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to search memories: ${response.status}`);
+      console.warn(`Failed to search vectors: ${response.status}, returning empty results`);
+      return { results: [], total: 0, timing: 0 };
     }
 
-    const data = await response.json() as SearchResponse;
-    return data;
+    const searchResults = await response.json() as QdrantSearchResponse;
+    
+    // Convert Qdrant results to our memory format
+    const results = searchResults.result.map((result: any) => ({
+      documentId: result.id,
+      title: result.payload.type || 'Document',
+      chunks: [{
+        content: result.payload.content,
+        isRelevant: true,
+        score: result.score
+      }],
+      createdAt: result.payload.createdAt,
+      score: result.score,
+      metadata: result.payload.metadata,
+      updatedAt: new Date().toISOString()
+    }));
+
+    return {
+      results,
+      total: results.length,
+      timing: 0
+    };
   } catch (error) {
     console.error("Error searching memories:", error);
-    throw error;
+    return { results: [], total: 0, timing: 0 };
   }
 }
 
-export async function chatWithMemories(message: string): Promise<{
-  success: boolean;
-  answer?: string;
-  context?: Memory[];
-  error?: string;
-}> {
+export async function chatWithMemories(message: string): Promise<ChatResponse> {
   try {
     const memories = await searchMemories(message);
-    console.log(memories.results[0].chunks[0].content);
+    
     // Get the model
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 

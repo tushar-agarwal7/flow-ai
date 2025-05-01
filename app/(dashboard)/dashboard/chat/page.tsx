@@ -9,10 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/use-toast";
 import { addMemory, searchMemories, chatWithMemories } from '@/app/actions/memory';
-import { Link2, FileText, Upload, MessageSquare, Plus, Send, Loader2, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { Link2, FileText, Upload, MessageSquare, Plus, Send, Loader2, X, ChevronDown, ChevronUp, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { Memory, Message } from "@/types/memory";
 import { Skeleton } from '@/components/ui/skeleton';
+import { prisma } from '@/lib/prisma';
 
 type MemoryContext = {
   chunks: Array<{
@@ -26,6 +27,14 @@ type MemoryContext = {
   createdAt: string;
 };
 
+type ProcessingJob = {
+  id: string;
+  fileName: string;
+  status: 'queued' | 'processing' | 'completed' | 'failed';
+  createdAt: string;
+  error?: string;
+};
+
 const ChatSkeleton = () => (
   <div className="flex justify-start">
     <div className="max-w-[80%] bg-muted rounded-lg p-4 space-y-2">
@@ -35,6 +44,39 @@ const ChatSkeleton = () => (
     </div>
   </div>
 );
+
+const ProcessingStatus = ({ status, error }: { status: ProcessingJob['status'], error?: string }) => {
+  switch (status) {
+    case 'queued':
+      return (
+        <div className="flex items-center text-muted-foreground">
+          <Clock className="h-4 w-4 mr-1" />
+          <span className="text-xs">Queued</span>
+        </div>
+      );
+    case 'processing':
+      return (
+        <div className="flex items-center text-primary">
+          <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+          <span className="text-xs">Processing</span>
+        </div>
+      );
+    case 'completed':
+      return (
+        <div className="flex items-center text-green-500">
+          <CheckCircle2 className="h-4 w-4 mr-1" />
+          <span className="text-xs">Completed</span>
+        </div>
+      );
+    case 'failed':
+      return (
+        <div className="flex items-center text-destructive">
+          <AlertCircle className="h-4 w-4 mr-1" />
+          <span className="text-xs">Failed</span>
+        </div>
+      );
+  }
+};
 
 export default function ChatPage() {
   const [memories, setMemories] = useState<Memory[]>([]);
@@ -51,14 +93,31 @@ export default function ChatPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [processingJobs, setProcessingJobs] = useState<ProcessingJob[]>([]);
 
   useEffect(() => {
     loadMemories();
+    loadProcessingJobs();
+    // Poll for processing jobs every 5 seconds
+    const interval = setInterval(loadProcessingJobs, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  const loadProcessingJobs = async () => {
+    try {
+      const response = await fetch('/api/documents/processing');
+      if (response.ok) {
+        const jobs = await response.json();
+        setProcessingJobs(jobs);
+      }
+    } catch (error) {
+      console.error('Error loading processing jobs:', error);
+    }
+  };
 
   const loadMemories = async () => {
     try {
@@ -66,11 +125,8 @@ export default function ChatPage() {
       const result = await searchMemories(input);
       setMemories(result.results);
     } catch (error) {
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to load memories",
-        variant: "destructive"
-      });
+      console.error('Error loading memories:', error);
+      setMemories([]);
     } finally {
       setMemoryLoading(false);
     }
@@ -85,21 +141,25 @@ export default function ChatPage() {
     setIsGenerating(true);
 
     try {
-      const result = await chatWithMemories(input);
-      if (result.success) {
-        const assistantMessage: Message = {
-          role: 'assistant',
-          content: result.answer || 'No response generated',
-          context: result.context
-        };
-        setMessages(prev => [...prev, assistantMessage]);
-      } else {
-        toast({
-          title: "Error",
-          description: result.error || "Failed to generate response",
-          variant: "destructive"
-        });
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: input }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to generate response');
       }
+
+      const data = await response.json();
+      const assistantMessage: Message = {
+        role: 'assistant',
+        content: data.answer,
+        context: data.sources,
+      };
+      setMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
       toast({
         title: "Error",
@@ -115,7 +175,6 @@ export default function ChatPage() {
     const file = e.target.files?.[0];
     if (file) {
       setSelectedFile(file);
-      // For files, store the file name in the content field for display
       setNewMemoryContent(file.name);
     }
   }, []);
@@ -125,40 +184,36 @@ export default function ChatPage() {
 
     setMemoryLoading(true);
     try {
-      let content = newMemoryContent;
-      let metadata = {};
+      const formData = new FormData();
+      if (selectedFile) {
+        formData.append('file', selectedFile);
+      } else if (newMemoryType === 'text') {
+        const blob = new Blob([newMemoryContent], { type: 'text/plain' });
+        formData.append('file', blob, 'text.txt');
+      } else if (newMemoryType === 'url') {
+        const blob = new Blob([newMemoryContent], { type: 'text/plain' });
+        formData.append('file', blob, 'url.txt');
+      }
+      formData.append('type', newMemoryType);
 
-      if (selectedFile && (newMemoryType === 'pdf' || newMemoryType === 'document')) {
-        // Convert file to base64
-        const base64 = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result as string);
-          reader.onerror = reject;
-          reader.readAsDataURL(selectedFile);
-        });
-        
-        content = base64;
-        metadata = {
-          fileName: selectedFile.name,
-          fileType: selectedFile.type,
-          fileSize: selectedFile.size
-        };
+      const response = await fetch('/api/documents', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to add memory');
       }
 
-      const result = await addMemory(newMemoryType, content, metadata);
-      
-      if (result.success) {
-        toast({
-          title: "Success",
-          description: "Memory added successfully"
-        });
-        await loadMemories();
-        setAddingMemory(false);
-        setNewMemoryContent('');
-        setSelectedFile(null);
-      } else {
-        throw new Error(result.error || "Failed to add memory");
-      }
+      const data = await response.json();
+      toast({
+        title: "Success",
+        description: "Document added to processing queue"
+      });
+      await loadProcessingJobs();
+      setAddingMemory(false);
+      setNewMemoryContent('');
+      setSelectedFile(null);
     } catch (error) {
       toast({
         title: "Error",
@@ -194,9 +249,9 @@ export default function ChatPage() {
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: '350px', opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              className="border-r bg-muted/30"
+              className="border-r bg-muted/30 flex flex-col"
             >
-              <div className="p-4">
+              <div className="p-4 flex-shrink-0">
                 <Button
                   onClick={() => setAddingMemory(true)}
                   className="w-full mb-4"
@@ -204,10 +259,38 @@ export default function ChatPage() {
                   <Plus className="h-4 w-4 mr-2" />
                   Add Knowledge
                 </Button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-4 pb-4">
+                {processingJobs.length > 0 && (
+                  <div className="mb-4">
+                    <h3 className="text-sm font-medium mb-2">Processing Documents</h3>
+                    <div className="space-y-2">
+                      {processingJobs.map(job => (
+                        <Card key={job.id} className="cursor-pointer hover:bg-accent transition-colors">
+                          <CardContent className="p-4 flex items-start justify-between">
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-medium truncate">{job.fileName}</p>
+                              <p className="text-xs text-muted-foreground">
+                                Added {new Date(job.createdAt).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <ProcessingStatus status={job.status} error={job.error} />
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {memoryLoading ? (
                   <div className="flex items-center justify-center py-8">
                     <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                  </div>
+                ) : memories.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <p>No knowledge base items found</p>
+                    <p className="text-sm mt-2">Add some knowledge to get started</p>
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -246,11 +329,15 @@ export default function ChatPage() {
                   {message.context && message.context.length > 0 && (
                     <div className="mt-2 pt-2 border-t border-border/50">
                       <p className="text-xs text-muted-foreground mb-1">Sources:</p>
-                      {message.context.map((ctx, i) => (
-                        <p key={i} className="text-xs text-muted-foreground truncate">
-                          • {ctx.chunks[0]?.content?.substring(0, 100) || 'No content available'}...
-                        </p>
-                      ))}
+                      {message.context.map((ctx, i) => {
+                        const firstChunk = ctx.chunks?.[0];
+                        const content = firstChunk?.content || 'No content available';
+                        return (
+                          <p key={i} className="text-xs text-muted-foreground truncate">
+                            • {content.substring(0, 100)}...
+                          </p>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -260,7 +347,7 @@ export default function ChatPage() {
             <div ref={chatEndRef} />
           </div>
 
-          <div className="p-4 border-t">
+          <div className="sticky bottom-0 p-4 border-t bg-background">
             <div className="flex space-x-2">
               <Input
                 value={input}

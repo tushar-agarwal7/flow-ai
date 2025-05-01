@@ -59,6 +59,16 @@ export type ProductPhotographySession = $Result.DefaultSelection<Prisma.$Product
  */
 export type ProductImage = $Result.DefaultSelection<Prisma.$ProductImagePayload>
 /**
+ * Model DocumentProcessingJob
+ * 
+ */
+export type DocumentProcessingJob = $Result.DefaultSelection<Prisma.$DocumentProcessingJobPayload>
+/**
+ * Model DocumentChunk
+ * 
+ */
+export type DocumentChunk = $Result.DefaultSelection<Prisma.$DocumentChunkPayload>
+/**
  * Model Document
  * 
  */
@@ -315,6 +325,26 @@ export class PrismaClient<
     * ```
     */
   get productImage(): Prisma.ProductImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentProcessingJob`: Exposes CRUD operations for the **DocumentProcessingJob** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentProcessingJobs
+    * const documentProcessingJobs = await prisma.documentProcessingJob.findMany()
+    * ```
+    */
+  get documentProcessingJob(): Prisma.DocumentProcessingJobDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentChunk`: Exposes CRUD operations for the **DocumentChunk** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentChunks
+    * const documentChunks = await prisma.documentChunk.findMany()
+    * ```
+    */
+  get documentChunk(): Prisma.DocumentChunkDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.document`: Exposes CRUD operations for the **Document** model.
@@ -814,6 +844,8 @@ export namespace Prisma {
     Call: 'Call',
     ProductPhotographySession: 'ProductPhotographySession',
     ProductImage: 'ProductImage',
+    DocumentProcessingJob: 'DocumentProcessingJob',
+    DocumentChunk: 'DocumentChunk',
     Document: 'Document',
     ActivityLog: 'ActivityLog',
     AnalyticsEvent: 'AnalyticsEvent',
@@ -837,7 +869,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage"
+      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1507,6 +1539,154 @@ export namespace Prisma {
           }
         }
       }
+      DocumentProcessingJob: {
+        payload: Prisma.$DocumentProcessingJobPayload<ExtArgs>
+        fields: Prisma.DocumentProcessingJobFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentProcessingJobFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentProcessingJobFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentProcessingJobFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentProcessingJobCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentProcessingJobCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentProcessingJobDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          update: {
+            args: Prisma.DocumentProcessingJobUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentProcessingJobDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentProcessingJobUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentProcessingJobUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentProcessingJobAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentProcessingJob>
+          }
+          groupBy: {
+            args: Prisma.DocumentProcessingJobGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentProcessingJobGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentProcessingJobCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentProcessingJobCountAggregateOutputType> | number
+          }
+        }
+      }
+      DocumentChunk: {
+        payload: Prisma.$DocumentChunkPayload<ExtArgs>
+        fields: Prisma.DocumentChunkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentChunkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentChunkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentChunkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentChunkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentChunkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentChunkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentChunkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentChunkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentChunkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          update: {
+            args: Prisma.DocumentChunkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentChunkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentChunkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentChunkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentChunkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentChunkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentChunk>
+          }
+          groupBy: {
+            args: Prisma.DocumentChunkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentChunkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentChunkCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentChunkCountAggregateOutputType> | number
+          }
+        }
+      }
       Document: {
         payload: Prisma.$DocumentPayload<ExtArgs>
         fields: Prisma.DocumentFieldRefs
@@ -1970,6 +2150,8 @@ export namespace Prisma {
     call?: CallOmit
     productPhotographySession?: ProductPhotographySessionOmit
     productImage?: ProductImageOmit
+    documentProcessingJob?: DocumentProcessingJobOmit
+    documentChunk?: DocumentChunkOmit
     document?: DocumentOmit
     activityLog?: ActivityLogOmit
     analyticsEvent?: AnalyticsEventOmit
@@ -2076,6 +2258,7 @@ export namespace Prisma {
     analyticsEvents: number
     activityLogs: number
     chatConversations: number
+    documentProcessingJobs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2086,6 +2269,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | UserCountOutputTypeCountAnalyticsEventsArgs
     activityLogs?: boolean | UserCountOutputTypeCountActivityLogsArgs
     chatConversations?: boolean | UserCountOutputTypeCountChatConversationsArgs
+    documentProcessingJobs?: boolean | UserCountOutputTypeCountDocumentProcessingJobsArgs
   }
 
   // Custom InputTypes
@@ -2148,6 +2332,13 @@ export namespace Prisma {
     where?: ChatConversationWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountDocumentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentProcessingJobWhereInput
+  }
+
 
   /**
    * Count Type CompanyCountOutputType
@@ -2163,6 +2354,7 @@ export namespace Prisma {
     chatConversations: number
     productImages: number
     photographySessions: number
+    documentProcessingJobs: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2175,6 +2367,7 @@ export namespace Prisma {
     chatConversations?: boolean | CompanyCountOutputTypeCountChatConversationsArgs
     productImages?: boolean | CompanyCountOutputTypeCountProductImagesArgs
     photographySessions?: boolean | CompanyCountOutputTypeCountPhotographySessionsArgs
+    documentProcessingJobs?: boolean | CompanyCountOutputTypeCountDocumentProcessingJobsArgs
   }
 
   // Custom InputTypes
@@ -2249,6 +2442,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountPhotographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductPhotographySessionWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountDocumentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentProcessingJobWhereInput
   }
 
 
@@ -2342,6 +2542,37 @@ export namespace Prisma {
    */
   export type ProductPhotographySessionCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductImageWhereInput
+  }
+
+
+  /**
+   * Count Type DocumentCountOutputType
+   */
+
+  export type DocumentCountOutputType = {
+    chunks: number
+  }
+
+  export type DocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chunks?: boolean | DocumentCountOutputTypeCountChunksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCountOutputType
+     */
+    select?: DocumentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeCountChunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentChunkWhereInput
   }
 
 
@@ -2592,6 +2823,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | User$analyticsEventsArgs<ExtArgs>
     activityLogs?: boolean | User$activityLogsArgs<ExtArgs>
     chatConversations?: boolean | User$chatConversationsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | User$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2646,6 +2878,7 @@ export namespace Prisma {
     analyticsEvents?: boolean | User$analyticsEventsArgs<ExtArgs>
     activityLogs?: boolean | User$activityLogsArgs<ExtArgs>
     chatConversations?: boolean | User$chatConversationsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | User$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2666,6 +2899,7 @@ export namespace Prisma {
       analyticsEvents: Prisma.$AnalyticsEventPayload<ExtArgs>[]
       activityLogs: Prisma.$ActivityLogPayload<ExtArgs>[]
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
+      documentProcessingJobs: Prisma.$DocumentProcessingJobPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3080,6 +3314,7 @@ export namespace Prisma {
     analyticsEvents<T extends User$analyticsEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$analyticsEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     activityLogs<T extends User$activityLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$activityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chatConversations<T extends User$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, User$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentProcessingJobs<T extends User$documentProcessingJobsArgs<ExtArgs> = {}>(args?: Subset<T, User$documentProcessingJobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3699,6 +3934,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ChatConversationScalarFieldEnum | ChatConversationScalarFieldEnum[]
+  }
+
+  /**
+   * User.documentProcessingJobs
+   */
+  export type User$documentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    where?: DocumentProcessingJobWhereInput
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
   }
 
   /**
@@ -5018,6 +5277,7 @@ export namespace Prisma {
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
     photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -5086,6 +5346,7 @@ export namespace Prisma {
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
     photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5103,6 +5364,7 @@ export namespace Prisma {
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
       productImages: Prisma.$ProductImagePayload<ExtArgs>[]
       photographySessions: Prisma.$ProductPhotographySessionPayload<ExtArgs>[]
+      documentProcessingJobs: Prisma.$DocumentProcessingJobPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5523,6 +5785,7 @@ export namespace Prisma {
     chatConversations<T extends Company$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, Company$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productImages<T extends Company$productImagesArgs<ExtArgs> = {}>(args?: Subset<T, Company$productImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     photographySessions<T extends Company$photographySessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$photographySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentProcessingJobs<T extends Company$documentProcessingJobsArgs<ExtArgs> = {}>(args?: Subset<T, Company$documentProcessingJobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6168,6 +6431,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * Company.documentProcessingJobs
+   */
+  export type Company$documentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    where?: DocumentProcessingJobWhereInput
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
   }
 
   /**
@@ -13047,6 +13334,2247 @@ export namespace Prisma {
 
 
   /**
+   * Model DocumentProcessingJob
+   */
+
+  export type AggregateDocumentProcessingJob = {
+    _count: DocumentProcessingJobCountAggregateOutputType | null
+    _min: DocumentProcessingJobMinAggregateOutputType | null
+    _max: DocumentProcessingJobMaxAggregateOutputType | null
+  }
+
+  export type DocumentProcessingJobMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    filePath: string | null
+    fileName: string | null
+    fileType: string | null
+    status: string | null
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentProcessingJobMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    filePath: string | null
+    fileName: string | null
+    fileType: string | null
+    status: string | null
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentProcessingJobCountAggregateOutputType = {
+    id: number
+    companyId: number
+    userId: number
+    filePath: number
+    fileName: number
+    fileType: number
+    status: number
+    error: number
+    vectorStoreId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DocumentProcessingJobMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentProcessingJobMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentProcessingJobCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DocumentProcessingJobAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentProcessingJob to aggregate.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentProcessingJobs
+    **/
+    _count?: true | DocumentProcessingJobCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentProcessingJobMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentProcessingJobMaxAggregateInputType
+  }
+
+  export type GetDocumentProcessingJobAggregateType<T extends DocumentProcessingJobAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentProcessingJob]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentProcessingJob[P]>
+      : GetScalarType<T[P], AggregateDocumentProcessingJob[P]>
+  }
+
+
+
+
+  export type DocumentProcessingJobGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentProcessingJobWhereInput
+    orderBy?: DocumentProcessingJobOrderByWithAggregationInput | DocumentProcessingJobOrderByWithAggregationInput[]
+    by: DocumentProcessingJobScalarFieldEnum[] | DocumentProcessingJobScalarFieldEnum
+    having?: DocumentProcessingJobScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentProcessingJobCountAggregateInputType | true
+    _min?: DocumentProcessingJobMinAggregateInputType
+    _max?: DocumentProcessingJobMaxAggregateInputType
+  }
+
+  export type DocumentProcessingJobGroupByOutputType = {
+    id: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DocumentProcessingJobCountAggregateOutputType | null
+    _min: DocumentProcessingJobMinAggregateOutputType | null
+    _max: DocumentProcessingJobMaxAggregateOutputType | null
+  }
+
+  type GetDocumentProcessingJobGroupByPayload<T extends DocumentProcessingJobGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentProcessingJobGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentProcessingJobGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentProcessingJobGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentProcessingJobGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentProcessingJobSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DocumentProcessingJobOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "userId" | "filePath" | "fileName" | "fileType" | "status" | "error" | "vectorStoreId" | "createdAt" | "updatedAt", ExtArgs["result"]["documentProcessingJob"]>
+  export type DocumentProcessingJobInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DocumentProcessingJobIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DocumentProcessingJobIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $DocumentProcessingJobPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentProcessingJob"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      userId: string
+      filePath: string
+      fileName: string
+      fileType: string
+      status: string
+      error: string | null
+      vectorStoreId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["documentProcessingJob"]>
+    composites: {}
+  }
+
+  type DocumentProcessingJobGetPayload<S extends boolean | null | undefined | DocumentProcessingJobDefaultArgs> = $Result.GetResult<Prisma.$DocumentProcessingJobPayload, S>
+
+  type DocumentProcessingJobCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentProcessingJobFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentProcessingJobCountAggregateInputType | true
+    }
+
+  export interface DocumentProcessingJobDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentProcessingJob'], meta: { name: 'DocumentProcessingJob' } }
+    /**
+     * Find zero or one DocumentProcessingJob that matches the filter.
+     * @param {DocumentProcessingJobFindUniqueArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentProcessingJobFindUniqueArgs>(args: SelectSubset<T, DocumentProcessingJobFindUniqueArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentProcessingJob that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentProcessingJobFindUniqueOrThrowArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentProcessingJobFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentProcessingJob that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindFirstArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentProcessingJobFindFirstArgs>(args?: SelectSubset<T, DocumentProcessingJobFindFirstArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentProcessingJob that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindFirstOrThrowArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentProcessingJobFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentProcessingJobs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentProcessingJobs
+     * const documentProcessingJobs = await prisma.documentProcessingJob.findMany()
+     * 
+     * // Get first 10 DocumentProcessingJobs
+     * const documentProcessingJobs = await prisma.documentProcessingJob.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentProcessingJobFindManyArgs>(args?: SelectSubset<T, DocumentProcessingJobFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentProcessingJob.
+     * @param {DocumentProcessingJobCreateArgs} args - Arguments to create a DocumentProcessingJob.
+     * @example
+     * // Create one DocumentProcessingJob
+     * const DocumentProcessingJob = await prisma.documentProcessingJob.create({
+     *   data: {
+     *     // ... data to create a DocumentProcessingJob
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentProcessingJobCreateArgs>(args: SelectSubset<T, DocumentProcessingJobCreateArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentProcessingJobs.
+     * @param {DocumentProcessingJobCreateManyArgs} args - Arguments to create many DocumentProcessingJobs.
+     * @example
+     * // Create many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentProcessingJobCreateManyArgs>(args?: SelectSubset<T, DocumentProcessingJobCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentProcessingJobs and returns the data saved in the database.
+     * @param {DocumentProcessingJobCreateManyAndReturnArgs} args - Arguments to create many DocumentProcessingJobs.
+     * @example
+     * // Create many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentProcessingJobs and only return the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentProcessingJobCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentProcessingJob.
+     * @param {DocumentProcessingJobDeleteArgs} args - Arguments to delete one DocumentProcessingJob.
+     * @example
+     * // Delete one DocumentProcessingJob
+     * const DocumentProcessingJob = await prisma.documentProcessingJob.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentProcessingJob
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentProcessingJobDeleteArgs>(args: SelectSubset<T, DocumentProcessingJobDeleteArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentProcessingJob.
+     * @param {DocumentProcessingJobUpdateArgs} args - Arguments to update one DocumentProcessingJob.
+     * @example
+     * // Update one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentProcessingJobUpdateArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentProcessingJobs.
+     * @param {DocumentProcessingJobDeleteManyArgs} args - Arguments to filter DocumentProcessingJobs to delete.
+     * @example
+     * // Delete a few DocumentProcessingJobs
+     * const { count } = await prisma.documentProcessingJob.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentProcessingJobDeleteManyArgs>(args?: SelectSubset<T, DocumentProcessingJobDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentProcessingJobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentProcessingJobUpdateManyArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentProcessingJobs and returns the data updated in the database.
+     * @param {DocumentProcessingJobUpdateManyAndReturnArgs} args - Arguments to update many DocumentProcessingJobs.
+     * @example
+     * // Update many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentProcessingJobs and only return the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentProcessingJobUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentProcessingJob.
+     * @param {DocumentProcessingJobUpsertArgs} args - Arguments to update or create a DocumentProcessingJob.
+     * @example
+     * // Update or create a DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.upsert({
+     *   create: {
+     *     // ... data to create a DocumentProcessingJob
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentProcessingJob we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentProcessingJobUpsertArgs>(args: SelectSubset<T, DocumentProcessingJobUpsertArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentProcessingJobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobCountArgs} args - Arguments to filter DocumentProcessingJobs to count.
+     * @example
+     * // Count the number of DocumentProcessingJobs
+     * const count = await prisma.documentProcessingJob.count({
+     *   where: {
+     *     // ... the filter for the DocumentProcessingJobs we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentProcessingJobCountArgs>(
+      args?: Subset<T, DocumentProcessingJobCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentProcessingJobCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentProcessingJob.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentProcessingJobAggregateArgs>(args: Subset<T, DocumentProcessingJobAggregateArgs>): Prisma.PrismaPromise<GetDocumentProcessingJobAggregateType<T>>
+
+    /**
+     * Group by DocumentProcessingJob.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentProcessingJobGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentProcessingJobGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentProcessingJobGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentProcessingJobGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentProcessingJobGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentProcessingJob model
+   */
+  readonly fields: DocumentProcessingJobFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentProcessingJob.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentProcessingJobClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentProcessingJob model
+   */
+  interface DocumentProcessingJobFieldRefs {
+    readonly id: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly companyId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly userId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly filePath: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly fileName: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly fileType: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly status: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly error: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly vectorStoreId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly createdAt: FieldRef<"DocumentProcessingJob", 'DateTime'>
+    readonly updatedAt: FieldRef<"DocumentProcessingJob", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentProcessingJob findUnique
+   */
+  export type DocumentProcessingJobFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob findUniqueOrThrow
+   */
+  export type DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob findFirst
+   */
+  export type DocumentProcessingJobFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentProcessingJobs.
+     */
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob findFirstOrThrow
+   */
+  export type DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentProcessingJobs.
+     */
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob findMany
+   */
+  export type DocumentProcessingJobFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJobs to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob create
+   */
+  export type DocumentProcessingJobCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentProcessingJob.
+     */
+    data: XOR<DocumentProcessingJobCreateInput, DocumentProcessingJobUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentProcessingJob createMany
+   */
+  export type DocumentProcessingJobCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentProcessingJobs.
+     */
+    data: DocumentProcessingJobCreateManyInput | DocumentProcessingJobCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentProcessingJob createManyAndReturn
+   */
+  export type DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentProcessingJobs.
+     */
+    data: DocumentProcessingJobCreateManyInput | DocumentProcessingJobCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentProcessingJob update
+   */
+  export type DocumentProcessingJobUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentProcessingJob.
+     */
+    data: XOR<DocumentProcessingJobUpdateInput, DocumentProcessingJobUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentProcessingJob to update.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob updateMany
+   */
+  export type DocumentProcessingJobUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentProcessingJobs.
+     */
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentProcessingJobs to update
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentProcessingJob updateManyAndReturn
+   */
+  export type DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentProcessingJobs.
+     */
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentProcessingJobs to update
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentProcessingJob upsert
+   */
+  export type DocumentProcessingJobUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentProcessingJob to update in case it exists.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+    /**
+     * In case the DocumentProcessingJob found by the `where` argument doesn't exist, create a new DocumentProcessingJob with this data.
+     */
+    create: XOR<DocumentProcessingJobCreateInput, DocumentProcessingJobUncheckedCreateInput>
+    /**
+     * In case the DocumentProcessingJob was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentProcessingJobUpdateInput, DocumentProcessingJobUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentProcessingJob delete
+   */
+  export type DocumentProcessingJobDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentProcessingJob to delete.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob deleteMany
+   */
+  export type DocumentProcessingJobDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentProcessingJobs to delete
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentProcessingJob without action
+   */
+  export type DocumentProcessingJobDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DocumentChunk
+   */
+
+  export type AggregateDocumentChunk = {
+    _count: DocumentChunkCountAggregateOutputType | null
+    _avg: DocumentChunkAvgAggregateOutputType | null
+    _sum: DocumentChunkSumAggregateOutputType | null
+    _min: DocumentChunkMinAggregateOutputType | null
+    _max: DocumentChunkMaxAggregateOutputType | null
+  }
+
+  export type DocumentChunkAvgAggregateOutputType = {
+    embedding: number | null
+  }
+
+  export type DocumentChunkSumAggregateOutputType = {
+    embedding: number[]
+  }
+
+  export type DocumentChunkMinAggregateOutputType = {
+    id: string | null
+    documentId: string | null
+    content: string | null
+    createdAt: Date | null
+  }
+
+  export type DocumentChunkMaxAggregateOutputType = {
+    id: string | null
+    documentId: string | null
+    content: string | null
+    createdAt: Date | null
+  }
+
+  export type DocumentChunkCountAggregateOutputType = {
+    id: number
+    documentId: number
+    content: number
+    embedding: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type DocumentChunkAvgAggregateInputType = {
+    embedding?: true
+  }
+
+  export type DocumentChunkSumAggregateInputType = {
+    embedding?: true
+  }
+
+  export type DocumentChunkMinAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    createdAt?: true
+  }
+
+  export type DocumentChunkMaxAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    createdAt?: true
+  }
+
+  export type DocumentChunkCountAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    embedding?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type DocumentChunkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentChunk to aggregate.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentChunks
+    **/
+    _count?: true | DocumentChunkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DocumentChunkAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DocumentChunkSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentChunkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentChunkMaxAggregateInputType
+  }
+
+  export type GetDocumentChunkAggregateType<T extends DocumentChunkAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentChunk]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentChunk[P]>
+      : GetScalarType<T[P], AggregateDocumentChunk[P]>
+  }
+
+
+
+
+  export type DocumentChunkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentChunkWhereInput
+    orderBy?: DocumentChunkOrderByWithAggregationInput | DocumentChunkOrderByWithAggregationInput[]
+    by: DocumentChunkScalarFieldEnum[] | DocumentChunkScalarFieldEnum
+    having?: DocumentChunkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentChunkCountAggregateInputType | true
+    _avg?: DocumentChunkAvgAggregateInputType
+    _sum?: DocumentChunkSumAggregateInputType
+    _min?: DocumentChunkMinAggregateInputType
+    _max?: DocumentChunkMaxAggregateInputType
+  }
+
+  export type DocumentChunkGroupByOutputType = {
+    id: string
+    documentId: string
+    content: string
+    embedding: number[]
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: DocumentChunkCountAggregateOutputType | null
+    _avg: DocumentChunkAvgAggregateOutputType | null
+    _sum: DocumentChunkSumAggregateOutputType | null
+    _min: DocumentChunkMinAggregateOutputType | null
+    _max: DocumentChunkMaxAggregateOutputType | null
+  }
+
+  type GetDocumentChunkGroupByPayload<T extends DocumentChunkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentChunkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentChunkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentChunkGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentChunkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentChunkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectScalar = {
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type DocumentChunkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "documentId" | "content" | "embedding" | "metadata" | "createdAt", ExtArgs["result"]["documentChunk"]>
+  export type DocumentChunkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type DocumentChunkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type DocumentChunkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $DocumentChunkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentChunk"
+    objects: {
+      document: Prisma.$DocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      documentId: string
+      content: string
+      embedding: number[]
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["documentChunk"]>
+    composites: {}
+  }
+
+  type DocumentChunkGetPayload<S extends boolean | null | undefined | DocumentChunkDefaultArgs> = $Result.GetResult<Prisma.$DocumentChunkPayload, S>
+
+  type DocumentChunkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentChunkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentChunkCountAggregateInputType | true
+    }
+
+  export interface DocumentChunkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentChunk'], meta: { name: 'DocumentChunk' } }
+    /**
+     * Find zero or one DocumentChunk that matches the filter.
+     * @param {DocumentChunkFindUniqueArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentChunkFindUniqueArgs>(args: SelectSubset<T, DocumentChunkFindUniqueArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentChunk that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentChunkFindUniqueOrThrowArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentChunkFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentChunkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentChunk that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindFirstArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentChunkFindFirstArgs>(args?: SelectSubset<T, DocumentChunkFindFirstArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentChunk that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindFirstOrThrowArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentChunkFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentChunkFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentChunks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentChunks
+     * const documentChunks = await prisma.documentChunk.findMany()
+     * 
+     * // Get first 10 DocumentChunks
+     * const documentChunks = await prisma.documentChunk.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentChunkFindManyArgs>(args?: SelectSubset<T, DocumentChunkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentChunk.
+     * @param {DocumentChunkCreateArgs} args - Arguments to create a DocumentChunk.
+     * @example
+     * // Create one DocumentChunk
+     * const DocumentChunk = await prisma.documentChunk.create({
+     *   data: {
+     *     // ... data to create a DocumentChunk
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentChunkCreateArgs>(args: SelectSubset<T, DocumentChunkCreateArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentChunks.
+     * @param {DocumentChunkCreateManyArgs} args - Arguments to create many DocumentChunks.
+     * @example
+     * // Create many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentChunkCreateManyArgs>(args?: SelectSubset<T, DocumentChunkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentChunks and returns the data saved in the database.
+     * @param {DocumentChunkCreateManyAndReturnArgs} args - Arguments to create many DocumentChunks.
+     * @example
+     * // Create many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentChunks and only return the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentChunkCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentChunkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentChunk.
+     * @param {DocumentChunkDeleteArgs} args - Arguments to delete one DocumentChunk.
+     * @example
+     * // Delete one DocumentChunk
+     * const DocumentChunk = await prisma.documentChunk.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentChunk
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentChunkDeleteArgs>(args: SelectSubset<T, DocumentChunkDeleteArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentChunk.
+     * @param {DocumentChunkUpdateArgs} args - Arguments to update one DocumentChunk.
+     * @example
+     * // Update one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentChunkUpdateArgs>(args: SelectSubset<T, DocumentChunkUpdateArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentChunks.
+     * @param {DocumentChunkDeleteManyArgs} args - Arguments to filter DocumentChunks to delete.
+     * @example
+     * // Delete a few DocumentChunks
+     * const { count } = await prisma.documentChunk.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentChunkDeleteManyArgs>(args?: SelectSubset<T, DocumentChunkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentChunks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentChunkUpdateManyArgs>(args: SelectSubset<T, DocumentChunkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentChunks and returns the data updated in the database.
+     * @param {DocumentChunkUpdateManyAndReturnArgs} args - Arguments to update many DocumentChunks.
+     * @example
+     * // Update many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentChunks and only return the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentChunkUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentChunkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentChunk.
+     * @param {DocumentChunkUpsertArgs} args - Arguments to update or create a DocumentChunk.
+     * @example
+     * // Update or create a DocumentChunk
+     * const documentChunk = await prisma.documentChunk.upsert({
+     *   create: {
+     *     // ... data to create a DocumentChunk
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentChunk we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentChunkUpsertArgs>(args: SelectSubset<T, DocumentChunkUpsertArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentChunks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkCountArgs} args - Arguments to filter DocumentChunks to count.
+     * @example
+     * // Count the number of DocumentChunks
+     * const count = await prisma.documentChunk.count({
+     *   where: {
+     *     // ... the filter for the DocumentChunks we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentChunkCountArgs>(
+      args?: Subset<T, DocumentChunkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentChunkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentChunk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentChunkAggregateArgs>(args: Subset<T, DocumentChunkAggregateArgs>): Prisma.PrismaPromise<GetDocumentChunkAggregateType<T>>
+
+    /**
+     * Group by DocumentChunk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentChunkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentChunkGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentChunkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentChunkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentChunkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentChunk model
+   */
+  readonly fields: DocumentChunkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentChunk.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentChunkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    document<T extends DocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentDefaultArgs<ExtArgs>>): Prisma__DocumentClient<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentChunk model
+   */
+  interface DocumentChunkFieldRefs {
+    readonly id: FieldRef<"DocumentChunk", 'String'>
+    readonly documentId: FieldRef<"DocumentChunk", 'String'>
+    readonly content: FieldRef<"DocumentChunk", 'String'>
+    readonly embedding: FieldRef<"DocumentChunk", 'Float[]'>
+    readonly metadata: FieldRef<"DocumentChunk", 'Json'>
+    readonly createdAt: FieldRef<"DocumentChunk", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentChunk findUnique
+   */
+  export type DocumentChunkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk findUniqueOrThrow
+   */
+  export type DocumentChunkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk findFirst
+   */
+  export type DocumentChunkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentChunks.
+     */
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk findFirstOrThrow
+   */
+  export type DocumentChunkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentChunks.
+     */
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk findMany
+   */
+  export type DocumentChunkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunks to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk create
+   */
+  export type DocumentChunkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentChunk.
+     */
+    data: XOR<DocumentChunkCreateInput, DocumentChunkUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentChunk createMany
+   */
+  export type DocumentChunkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentChunks.
+     */
+    data: DocumentChunkCreateManyInput | DocumentChunkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentChunk createManyAndReturn
+   */
+  export type DocumentChunkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentChunks.
+     */
+    data: DocumentChunkCreateManyInput | DocumentChunkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentChunk update
+   */
+  export type DocumentChunkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentChunk.
+     */
+    data: XOR<DocumentChunkUpdateInput, DocumentChunkUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentChunk to update.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk updateMany
+   */
+  export type DocumentChunkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentChunks.
+     */
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentChunks to update
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentChunk updateManyAndReturn
+   */
+  export type DocumentChunkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentChunks.
+     */
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentChunks to update
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentChunk upsert
+   */
+  export type DocumentChunkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentChunk to update in case it exists.
+     */
+    where: DocumentChunkWhereUniqueInput
+    /**
+     * In case the DocumentChunk found by the `where` argument doesn't exist, create a new DocumentChunk with this data.
+     */
+    create: XOR<DocumentChunkCreateInput, DocumentChunkUncheckedCreateInput>
+    /**
+     * In case the DocumentChunk was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentChunkUpdateInput, DocumentChunkUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentChunk delete
+   */
+  export type DocumentChunkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentChunk to delete.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk deleteMany
+   */
+  export type DocumentChunkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentChunks to delete
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentChunk without action
+   */
+  export type DocumentChunkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Document
    */
 
@@ -13064,7 +15592,9 @@ export namespace Prisma {
     fileType: string | null
     content: string | null
     status: string | null
+    vectorStoreId: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type DocumentMaxAggregateOutputType = {
@@ -13075,7 +15605,9 @@ export namespace Prisma {
     fileType: string | null
     content: string | null
     status: string | null
+    vectorStoreId: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type DocumentCountAggregateOutputType = {
@@ -13086,7 +15618,9 @@ export namespace Prisma {
     fileType: number
     content: number
     status: number
+    vectorStoreId: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -13099,7 +15633,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type DocumentMaxAggregateInputType = {
@@ -13110,7 +15646,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type DocumentCountAggregateInputType = {
@@ -13121,7 +15659,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -13205,7 +15745,9 @@ export namespace Prisma {
     fileType: string
     content: string | null
     status: string
+    vectorStoreId: string | null
     createdAt: Date
+    updatedAt: Date
     _count: DocumentCountAggregateOutputType | null
     _min: DocumentMinAggregateOutputType | null
     _max: DocumentMaxAggregateOutputType | null
@@ -13233,8 +15775,12 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    chunks?: boolean | Document$chunksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
   export type DocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13245,7 +15791,9 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
@@ -13257,7 +15805,9 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
@@ -13269,12 +15819,16 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "name" | "fileUrl" | "fileType" | "content" | "status" | "createdAt", ExtArgs["result"]["document"]>
+  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "name" | "fileUrl" | "fileType" | "content" | "status" | "vectorStoreId" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
   export type DocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    chunks?: boolean | Document$chunksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -13287,6 +15841,7 @@ export namespace Prisma {
     name: "Document"
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs>
+      chunks: Prisma.$DocumentChunkPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13296,7 +15851,9 @@ export namespace Prisma {
       fileType: string
       content: string | null
       status: string
+      vectorStoreId: string | null
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["document"]>
     composites: {}
   }
@@ -13692,6 +16249,7 @@ export namespace Prisma {
   export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    chunks<T extends Document$chunksArgs<ExtArgs> = {}>(args?: Subset<T, Document$chunksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13728,7 +16286,9 @@ export namespace Prisma {
     readonly fileType: FieldRef<"Document", 'String'>
     readonly content: FieldRef<"Document", 'String'>
     readonly status: FieldRef<"Document", 'String'>
+    readonly vectorStoreId: FieldRef<"Document", 'String'>
     readonly createdAt: FieldRef<"Document", 'DateTime'>
+    readonly updatedAt: FieldRef<"Document", 'DateTime'>
   }
     
 
@@ -14122,6 +16682,30 @@ export namespace Prisma {
      * Limit how many Documents to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Document.chunks
+   */
+  export type Document$chunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    where?: DocumentChunkWhereInput
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    cursor?: DocumentChunkWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
   }
 
   /**
@@ -18668,6 +21252,35 @@ export namespace Prisma {
   export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
+  export const DocumentProcessingJobScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    userId: 'userId',
+    filePath: 'filePath',
+    fileName: 'fileName',
+    fileType: 'fileType',
+    status: 'status',
+    error: 'error',
+    vectorStoreId: 'vectorStoreId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DocumentProcessingJobScalarFieldEnum = (typeof DocumentProcessingJobScalarFieldEnum)[keyof typeof DocumentProcessingJobScalarFieldEnum]
+
+
+  export const DocumentChunkScalarFieldEnum: {
+    id: 'id',
+    documentId: 'documentId',
+    content: 'content',
+    embedding: 'embedding',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type DocumentChunkScalarFieldEnum = (typeof DocumentChunkScalarFieldEnum)[keyof typeof DocumentChunkScalarFieldEnum]
+
+
   export const DocumentScalarFieldEnum: {
     id: 'id',
     companyId: 'companyId',
@@ -18676,7 +21289,9 @@ export namespace Prisma {
     fileType: 'fileType',
     content: 'content',
     status: 'status',
-    createdAt: 'createdAt'
+    vectorStoreId: 'vectorStoreId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
@@ -18862,16 +21477,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float'
+   * Reference to a field of type 'Float[]'
    */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
   /**
-   * Reference to a field of type 'Float[]'
+   * Reference to a field of type 'Float'
    */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
   /**
    * Deep Input Types
@@ -18900,6 +21515,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     activityLogs?: ActivityLogListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -18921,6 +21537,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventOrderByRelationAggregateInput
     activityLogs?: ActivityLogOrderByRelationAggregateInput
     chatConversations?: ChatConversationOrderByRelationAggregateInput
+    documentProcessingJobs?: DocumentProcessingJobOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -18945,6 +21562,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     activityLogs?: ActivityLogListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -19057,6 +21675,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
     photographySessions?: ProductPhotographySessionListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -19084,6 +21703,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationOrderByRelationAggregateInput
     productImages?: ProductImageOrderByRelationAggregateInput
     photographySessions?: ProductPhotographySessionOrderByRelationAggregateInput
+    documentProcessingJobs?: DocumentProcessingJobOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -19114,6 +21734,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
     photographySessions?: ProductPhotographySessionListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }, "id">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -19648,6 +22269,156 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
   }
 
+  export type DocumentProcessingJobWhereInput = {
+    AND?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    OR?: DocumentProcessingJobWhereInput[]
+    NOT?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    id?: StringFilter<"DocumentProcessingJob"> | string
+    companyId?: StringFilter<"DocumentProcessingJob"> | string
+    userId?: StringFilter<"DocumentProcessingJob"> | string
+    filePath?: StringFilter<"DocumentProcessingJob"> | string
+    fileName?: StringFilter<"DocumentProcessingJob"> | string
+    fileType?: StringFilter<"DocumentProcessingJob"> | string
+    status?: StringFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type DocumentProcessingJobOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type DocumentProcessingJobWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    OR?: DocumentProcessingJobWhereInput[]
+    NOT?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    companyId?: StringFilter<"DocumentProcessingJob"> | string
+    userId?: StringFilter<"DocumentProcessingJob"> | string
+    filePath?: StringFilter<"DocumentProcessingJob"> | string
+    fileName?: StringFilter<"DocumentProcessingJob"> | string
+    fileType?: StringFilter<"DocumentProcessingJob"> | string
+    status?: StringFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type DocumentProcessingJobOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DocumentProcessingJobCountOrderByAggregateInput
+    _max?: DocumentProcessingJobMaxOrderByAggregateInput
+    _min?: DocumentProcessingJobMinOrderByAggregateInput
+  }
+
+  export type DocumentProcessingJobScalarWhereWithAggregatesInput = {
+    AND?: DocumentProcessingJobScalarWhereWithAggregatesInput | DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    OR?: DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    NOT?: DocumentProcessingJobScalarWhereWithAggregatesInput | DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    companyId?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    userId?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    filePath?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    fileName?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    fileType?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    status?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableWithAggregatesFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableWithAggregatesFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DocumentProcessingJob"> | Date | string
+  }
+
+  export type DocumentChunkWhereInput = {
+    AND?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    OR?: DocumentChunkWhereInput[]
+    NOT?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    id?: StringFilter<"DocumentChunk"> | string
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }
+
+  export type DocumentChunkOrderByWithRelationInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    document?: DocumentOrderByWithRelationInput
+  }
+
+  export type DocumentChunkWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    OR?: DocumentChunkWhereInput[]
+    NOT?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }, "id">
+
+  export type DocumentChunkOrderByWithAggregationInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: DocumentChunkCountOrderByAggregateInput
+    _avg?: DocumentChunkAvgOrderByAggregateInput
+    _max?: DocumentChunkMaxOrderByAggregateInput
+    _min?: DocumentChunkMinOrderByAggregateInput
+    _sum?: DocumentChunkSumOrderByAggregateInput
+  }
+
+  export type DocumentChunkScalarWhereWithAggregatesInput = {
+    AND?: DocumentChunkScalarWhereWithAggregatesInput | DocumentChunkScalarWhereWithAggregatesInput[]
+    OR?: DocumentChunkScalarWhereWithAggregatesInput[]
+    NOT?: DocumentChunkScalarWhereWithAggregatesInput | DocumentChunkScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    documentId?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    content?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableWithAggregatesFilter<"DocumentChunk">
+    createdAt?: DateTimeWithAggregatesFilter<"DocumentChunk"> | Date | string
+  }
+
   export type DocumentWhereInput = {
     AND?: DocumentWhereInput | DocumentWhereInput[]
     OR?: DocumentWhereInput[]
@@ -19659,8 +22430,11 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    chunks?: DocumentChunkListRelationFilter
   }
 
   export type DocumentOrderByWithRelationInput = {
@@ -19671,8 +22445,11 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrderInput | SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
+    chunks?: DocumentChunkOrderByRelationAggregateInput
   }
 
   export type DocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -19686,8 +22463,11 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    chunks?: DocumentChunkListRelationFilter
   }, "id">
 
   export type DocumentOrderByWithAggregationInput = {
@@ -19698,7 +22478,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrderInput | SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: DocumentCountOrderByAggregateInput
     _max?: DocumentMaxOrderByAggregateInput
     _min?: DocumentMinOrderByAggregateInput
@@ -19715,7 +22497,9 @@ export namespace Prisma {
     fileType?: StringWithAggregatesFilter<"Document"> | string
     content?: StringNullableWithAggregatesFilter<"Document"> | string | null
     status?: StringWithAggregatesFilter<"Document"> | string
+    vectorStoreId?: StringNullableWithAggregatesFilter<"Document"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
   }
 
   export type ActivityLogWhereInput = {
@@ -19996,6 +22780,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -20016,6 +22801,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -20036,6 +22822,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -20056,6 +22843,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -20169,6 +22957,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -20196,6 +22985,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -20223,6 +23013,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -20250,6 +23041,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -20841,6 +23633,164 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentProcessingJobCreateInput = {
+    id?: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDocumentProcessingJobsInput
+    user: UserCreateNestedOneWithoutDocumentProcessingJobsInput
+  }
+
+  export type DocumentProcessingJobUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+    user?: UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobCreateManyInput = {
+    id?: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    document: DocumentCreateNestedOneWithoutChunksInput
+  }
+
+  export type DocumentChunkUncheckedCreateInput = {
+    id?: string
+    documentId: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: DocumentUpdateOneRequiredWithoutChunksNestedInput
+  }
+
+  export type DocumentChunkUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateManyInput = {
+    id?: string
+    documentId: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DocumentCreateInput = {
     id?: string
     name: string
@@ -20848,8 +23798,11 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutDocumentsInput
+    chunks?: DocumentChunkCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateInput = {
@@ -20860,7 +23813,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUpdateInput = {
@@ -20870,8 +23826,11 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutDocumentsNestedInput
+    chunks?: DocumentChunkUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateInput = {
@@ -20882,7 +23841,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentCreateManyInput = {
@@ -20893,7 +23855,9 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type DocumentUpdateManyMutationInput = {
@@ -20903,7 +23867,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentUncheckedUpdateManyInput = {
@@ -20914,7 +23880,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ActivityLogCreateInput = {
@@ -21278,6 +24246,12 @@ export namespace Prisma {
     none?: ChatConversationWhereInput
   }
 
+  export type DocumentProcessingJobListRelationFilter = {
+    every?: DocumentProcessingJobWhereInput
+    some?: DocumentProcessingJobWhereInput
+    none?: DocumentProcessingJobWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -21308,6 +24282,10 @@ export namespace Prisma {
   }
 
   export type ChatConversationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DocumentProcessingJobOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -21950,6 +24928,102 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type DocumentProcessingJobCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentProcessingJobMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentProcessingJobMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloatNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    has?: number | FloatFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type DocumentScalarRelationFilter = {
+    is?: DocumentWhereInput
+    isNot?: DocumentWhereInput
+  }
+
+  export type DocumentChunkCountOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkAvgOrderByAggregateInput = {
+    embedding?: SortOrder
+  }
+
+  export type DocumentChunkMaxOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkMinOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkSumOrderByAggregateInput = {
+    embedding?: SortOrder
+  }
+
+  export type DocumentChunkListRelationFilter = {
+    every?: DocumentChunkWhereInput
+    some?: DocumentChunkWhereInput
+    none?: DocumentChunkWhereInput
+  }
+
+  export type DocumentChunkOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type DocumentCountOrderByAggregateInput = {
     id?: SortOrder
     companyId?: SortOrder
@@ -21958,7 +25032,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type DocumentMaxOrderByAggregateInput = {
@@ -21969,7 +25045,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type DocumentMinOrderByAggregateInput = {
@@ -21980,7 +25058,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ActivityLogCountOrderByAggregateInput = {
@@ -22155,6 +25235,13 @@ export namespace Prisma {
     connect?: ChatConversationWhereUniqueInput | ChatConversationWhereUniqueInput[]
   }
 
+  export type DocumentProcessingJobCreateNestedManyWithoutUserInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput> | DocumentProcessingJobCreateWithoutUserInput[] | DocumentProcessingJobUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutUserInput | DocumentProcessingJobCreateOrConnectWithoutUserInput[]
+    createMany?: DocumentProcessingJobCreateManyUserInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -22202,6 +25289,13 @@ export namespace Prisma {
     connectOrCreate?: ChatConversationCreateOrConnectWithoutUserInput | ChatConversationCreateOrConnectWithoutUserInput[]
     createMany?: ChatConversationCreateManyUserInputEnvelope
     connect?: ChatConversationWhereUniqueInput | ChatConversationWhereUniqueInput[]
+  }
+
+  export type DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput> | DocumentProcessingJobCreateWithoutUserInput[] | DocumentProcessingJobUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutUserInput | DocumentProcessingJobCreateOrConnectWithoutUserInput[]
+    createMany?: DocumentProcessingJobCreateManyUserInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -22332,6 +25426,20 @@ export namespace Prisma {
     deleteMany?: ChatConversationScalarWhereInput | ChatConversationScalarWhereInput[]
   }
 
+  export type DocumentProcessingJobUpdateManyWithoutUserNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput> | DocumentProcessingJobCreateWithoutUserInput[] | DocumentProcessingJobUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutUserInput | DocumentProcessingJobCreateOrConnectWithoutUserInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutUserInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: DocumentProcessingJobCreateManyUserInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutUserInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutUserInput | DocumentProcessingJobUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -22430,6 +25538,20 @@ export namespace Prisma {
     deleteMany?: ChatConversationScalarWhereInput | ChatConversationScalarWhereInput[]
   }
 
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput> | DocumentProcessingJobCreateWithoutUserInput[] | DocumentProcessingJobUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutUserInput | DocumentProcessingJobCreateOrConnectWithoutUserInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutUserInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: DocumentProcessingJobCreateManyUserInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutUserInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutUserInput | DocumentProcessingJobUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSessionsInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
@@ -22507,6 +25629,13 @@ export namespace Prisma {
     connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
   }
 
+  export type DocumentProcessingJobCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -22568,6 +25697,13 @@ export namespace Prisma {
     connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
     createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
     connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+  }
+
+  export type DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -22700,6 +25836,20 @@ export namespace Prisma {
     deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
   }
 
+  export type DocumentProcessingJobUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput | DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -22824,6 +25974,20 @@ export namespace Prisma {
     update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput | DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutContentItemsInput = {
@@ -23097,10 +26261,75 @@ export namespace Prisma {
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutProductImagesInput, CompanyUpdateWithoutProductImagesInput>, CompanyUncheckedUpdateWithoutProductImagesInput>
   }
 
+  export type CompanyCreateNestedOneWithoutDocumentProcessingJobsInput = {
+    create?: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDocumentProcessingJobsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutDocumentProcessingJobsInput = {
+    create?: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDocumentProcessingJobsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput = {
+    create?: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDocumentProcessingJobsInput
+    upsert?: CompanyUpsertWithoutDocumentProcessingJobsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutDocumentProcessingJobsInput, CompanyUpdateWithoutDocumentProcessingJobsInput>, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput = {
+    create?: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDocumentProcessingJobsInput
+    upsert?: UserUpsertWithoutDocumentProcessingJobsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDocumentProcessingJobsInput, UserUpdateWithoutDocumentProcessingJobsInput>, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type DocumentChunkCreateembeddingInput = {
+    set: number[]
+  }
+
+  export type DocumentCreateNestedOneWithoutChunksInput = {
+    create?: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutChunksInput
+    connect?: DocumentWhereUniqueInput
+  }
+
+  export type DocumentChunkUpdateembeddingInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type DocumentUpdateOneRequiredWithoutChunksNestedInput = {
+    create?: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutChunksInput
+    upsert?: DocumentUpsertWithoutChunksInput
+    connect?: DocumentWhereUniqueInput
+    update?: XOR<XOR<DocumentUpdateToOneWithWhereWithoutChunksInput, DocumentUpdateWithoutChunksInput>, DocumentUncheckedUpdateWithoutChunksInput>
+  }
+
   export type CompanyCreateNestedOneWithoutDocumentsInput = {
     create?: XOR<CompanyCreateWithoutDocumentsInput, CompanyUncheckedCreateWithoutDocumentsInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutDocumentsInput
     connect?: CompanyWhereUniqueInput
+  }
+
+  export type DocumentChunkCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+  }
+
+  export type DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
   }
 
   export type CompanyUpdateOneRequiredWithoutDocumentsNestedInput = {
@@ -23109,6 +26338,34 @@ export namespace Prisma {
     upsert?: CompanyUpsertWithoutDocumentsInput
     connect?: CompanyWhereUniqueInput
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutDocumentsInput, CompanyUpdateWithoutDocumentsInput>, CompanyUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type DocumentChunkUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput | DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    set?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    disconnect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    delete?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    update?: DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput | DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentChunkUpdateManyWithWhereWithoutDocumentInput | DocumentChunkUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+  }
+
+  export type DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput | DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    set?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    disconnect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    delete?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    update?: DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput | DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentChunkUpdateManyWithWhereWithoutDocumentInput | DocumentChunkUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutActivityLogsInput = {
@@ -23528,6 +26785,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -23554,6 +26812,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -23767,6 +27026,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DocumentProcessingJobCreateWithoutUserInput = {
+    id?: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDocumentProcessingJobsInput
+  }
+
+  export type DocumentProcessingJobUncheckedCreateWithoutUserInput = {
+    id?: string
+    companyId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobCreateOrConnectWithoutUserInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    create: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput>
+  }
+
+  export type DocumentProcessingJobCreateManyUserInputEnvelope = {
+    data: DocumentProcessingJobCreateManyUserInput | DocumentProcessingJobCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyUpsertWithoutUsersInput = {
     update: XOR<CompanyUpdateWithoutUsersInput, CompanyUncheckedUpdateWithoutUsersInput>
     create: XOR<CompanyCreateWithoutUsersInput, CompanyUncheckedCreateWithoutUsersInput>
@@ -23802,6 +27097,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -23828,6 +27124,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -24036,6 +27333,39 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ChatConversation"> | Date | string
   }
 
+  export type DocumentProcessingJobUpsertWithWhereUniqueWithoutUserInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    update: XOR<DocumentProcessingJobUpdateWithoutUserInput, DocumentProcessingJobUncheckedUpdateWithoutUserInput>
+    create: XOR<DocumentProcessingJobCreateWithoutUserInput, DocumentProcessingJobUncheckedCreateWithoutUserInput>
+  }
+
+  export type DocumentProcessingJobUpdateWithWhereUniqueWithoutUserInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    data: XOR<DocumentProcessingJobUpdateWithoutUserInput, DocumentProcessingJobUncheckedUpdateWithoutUserInput>
+  }
+
+  export type DocumentProcessingJobUpdateManyWithWhereWithoutUserInput = {
+    where: DocumentProcessingJobScalarWhereInput
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type DocumentProcessingJobScalarWhereInput = {
+    AND?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+    OR?: DocumentProcessingJobScalarWhereInput[]
+    NOT?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+    id?: StringFilter<"DocumentProcessingJob"> | string
+    companyId?: StringFilter<"DocumentProcessingJob"> | string
+    userId?: StringFilter<"DocumentProcessingJob"> | string
+    filePath?: StringFilter<"DocumentProcessingJob"> | string
+    fileName?: StringFilter<"DocumentProcessingJob"> | string
+    fileType?: StringFilter<"DocumentProcessingJob"> | string
+    status?: StringFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     name?: string | null
@@ -24053,6 +27383,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -24072,6 +27403,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -24107,6 +27439,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -24126,6 +27459,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCompanyInput = {
@@ -24145,6 +27479,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCompanyInput = {
@@ -24164,6 +27499,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCompanyInput = {
@@ -24259,7 +27595,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateWithoutCompanyInput = {
@@ -24269,7 +27608,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentCreateOrConnectWithoutCompanyInput = {
@@ -24432,6 +27774,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DocumentProcessingJobCreateWithoutCompanyInput = {
+    id?: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutDocumentProcessingJobsInput
+  }
+
+  export type DocumentProcessingJobUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobCreateOrConnectWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    create: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobCreateManyCompanyInputEnvelope = {
+    data: DocumentProcessingJobCreateManyCompanyInput | DocumentProcessingJobCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithWhereUniqueWithoutCompanyInput = {
     where: UserWhereUniqueInput
     update: XOR<UserUpdateWithoutCompanyInput, UserUncheckedUpdateWithoutCompanyInput>
@@ -24523,7 +27901,9 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
   }
 
   export type ActivityLogUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -24637,6 +28017,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
   }
 
+  export type DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    update: XOR<DocumentProcessingJobUpdateWithoutCompanyInput, DocumentProcessingJobUncheckedUpdateWithoutCompanyInput>
+    create: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    data: XOR<DocumentProcessingJobUpdateWithoutCompanyInput, DocumentProcessingJobUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput = {
+    where: DocumentProcessingJobScalarWhereInput
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyWithoutCompanyInput>
+  }
+
   export type CompanyCreateWithoutContentItemsInput = {
     id?: string
     name: string
@@ -24661,6 +28057,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutContentItemsInput = {
@@ -24687,6 +28084,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutContentItemsInput = {
@@ -24711,6 +28109,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutContentItemsInput = {
@@ -24730,6 +28129,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutContentItemsInput = {
@@ -24772,6 +28172,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutContentItemsInput = {
@@ -24798,6 +28199,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutContentItemsInput = {
@@ -24828,6 +28230,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutContentItemsInput = {
@@ -24847,6 +28250,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyCreateWithoutVoiceAgentsInput = {
@@ -24873,6 +28277,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVoiceAgentsInput = {
@@ -24899,6 +28304,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVoiceAgentsInput = {
@@ -24948,6 +28354,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVoiceAgentsInput = {
@@ -24967,6 +28374,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVoiceAgentsInput = {
@@ -25041,6 +28449,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -25067,6 +28476,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ScriptUpsertWithoutVoiceAgentsInput = {
@@ -25128,6 +28538,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -25147,6 +28558,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CallUpsertWithWhereUniqueWithoutAgentInput = {
@@ -25324,6 +28736,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutPhotographySessionsInput = {
@@ -25350,6 +28763,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutPhotographySessionsInput = {
@@ -25430,6 +28844,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutPhotographySessionsInput = {
@@ -25456,6 +28871,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ProductImageUpsertWithWhereUniqueWithoutSessionInput = {
@@ -25523,6 +28939,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProductImagesInput = {
@@ -25549,6 +28966,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProductImagesInput = {
@@ -25622,6 +29040,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProductImagesInput = {
@@ -25648,6 +29067,295 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutDocumentProcessingJobsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    companyId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutDocumentProcessingJobsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type CompanyUpsertWithoutDocumentProcessingJobsInput = {
+    update: XOR<CompanyUpdateWithoutDocumentProcessingJobsInput, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+    create: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutDocumentProcessingJobsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutDocumentProcessingJobsInput, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type CompanyUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type UserUpsertWithoutDocumentProcessingJobsInput = {
+    update: XOR<UserUpdateWithoutDocumentProcessingJobsInput, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+    create: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutDocumentProcessingJobsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutDocumentProcessingJobsInput, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type DocumentCreateWithoutChunksInput = {
+    id?: string
+    name: string
+    fileUrl: string
+    fileType: string
+    content?: string | null
+    status: string
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDocumentsInput
+  }
+
+  export type DocumentUncheckedCreateWithoutChunksInput = {
+    id?: string
+    companyId: string
+    name: string
+    fileUrl: string
+    fileType: string
+    content?: string | null
+    status: string
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentCreateOrConnectWithoutChunksInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+  }
+
+  export type DocumentUpsertWithoutChunksInput = {
+    update: XOR<DocumentUpdateWithoutChunksInput, DocumentUncheckedUpdateWithoutChunksInput>
+    create: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    where?: DocumentWhereInput
+  }
+
+  export type DocumentUpdateToOneWithWhereWithoutChunksInput = {
+    where?: DocumentWhereInput
+    data: XOR<DocumentUpdateWithoutChunksInput, DocumentUncheckedUpdateWithoutChunksInput>
+  }
+
+  export type DocumentUpdateWithoutChunksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDocumentsNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutChunksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CompanyCreateWithoutDocumentsInput = {
@@ -25674,6 +29382,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -25700,11 +29409,38 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentsInput = {
     where: CompanyWhereUniqueInput
     create: XOR<CompanyCreateWithoutDocumentsInput, CompanyUncheckedCreateWithoutDocumentsInput>
+  }
+
+  export type DocumentChunkCreateWithoutDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUncheckedCreateWithoutDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkCreateOrConnectWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    create: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkCreateManyDocumentInputEnvelope = {
+    data: DocumentChunkCreateManyDocumentInput | DocumentChunkCreateManyDocumentInput[]
+    skipDuplicates?: boolean
   }
 
   export type CompanyUpsertWithoutDocumentsInput = {
@@ -25742,6 +29478,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -25768,6 +29505,35 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    update: XOR<DocumentChunkUpdateWithoutDocumentInput, DocumentChunkUncheckedUpdateWithoutDocumentInput>
+    create: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    data: XOR<DocumentChunkUpdateWithoutDocumentInput, DocumentChunkUncheckedUpdateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkUpdateManyWithWhereWithoutDocumentInput = {
+    where: DocumentChunkScalarWhereInput
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyWithoutDocumentInput>
+  }
+
+  export type DocumentChunkScalarWhereInput = {
+    AND?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+    OR?: DocumentChunkScalarWhereInput[]
+    NOT?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+    id?: StringFilter<"DocumentChunk"> | string
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
   }
 
   export type UserCreateWithoutActivityLogsInput = {
@@ -25787,6 +29553,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutActivityLogsInput = {
@@ -25806,6 +29573,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -25837,6 +29605,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutActivityLogsInput = {
@@ -25863,6 +29632,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutActivityLogsInput = {
@@ -25898,6 +29668,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutActivityLogsInput = {
@@ -25917,6 +29688,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutActivityLogsInput = {
@@ -25954,6 +29726,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutActivityLogsInput = {
@@ -25980,6 +29753,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutAnalyticsEventsInput = {
@@ -25999,6 +29773,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -26018,6 +29793,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -26049,6 +29825,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -26075,6 +29852,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -26110,6 +29888,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -26129,6 +29908,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutAnalyticsEventsInput = {
@@ -26166,6 +29946,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -26192,6 +29973,7 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutChatConversationsInput = {
@@ -26211,6 +29993,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatConversationsInput = {
@@ -26230,6 +30013,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatConversationsInput = {
@@ -26261,6 +30045,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutChatConversationsInput = {
@@ -26287,6 +30072,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutChatConversationsInput = {
@@ -26348,6 +30134,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatConversationsInput = {
@@ -26367,6 +30154,7 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutChatConversationsInput = {
@@ -26404,6 +30192,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutChatConversationsInput = {
@@ -26430,6 +30219,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ChatMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -26488,6 +30278,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatMessagesInput = {
@@ -26507,6 +30298,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -26571,6 +30363,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatMessagesInput = {
@@ -26590,6 +30383,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -26654,6 +30448,19 @@ export namespace Prisma {
     id?: string
     title: string
     companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobCreateManyUserInput = {
+    id?: string
+    companyId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26860,6 +30667,45 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentProcessingJobUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyCompanyInput = {
     id?: string
     name?: string | null
@@ -26906,7 +30752,9 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ActivityLogCreateManyCompanyInput = {
@@ -26957,6 +30805,19 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type DocumentProcessingJobCreateManyCompanyInput = {
+    id?: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26974,6 +30835,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompanyInput = {
@@ -26993,6 +30855,7 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCompanyInput = {
@@ -27097,7 +30960,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateWithoutCompanyInput = {
@@ -27107,7 +30973,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateManyWithoutCompanyInput = {
@@ -27117,7 +30986,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ActivityLogUpdateWithoutCompanyInput = {
@@ -27264,6 +31135,45 @@ export namespace Prisma {
     productType?: StringFieldUpdateOperationsInput | string
     style?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -27416,6 +31326,38 @@ export namespace Prisma {
     isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateManyDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateManyWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ChatMessageCreateManyConversationInput = {
