@@ -35,6 +35,41 @@ model User {
   analyticsEvents    AnalyticsEvent[]    // Added for analytics tracking
   activityLogs       ActivityLog[]       // Added relation to ActivityLog
   chatConversations  ChatConversation[]  // Added relation to ChatConversation
+  campaigns          Campaign[]          // Added relation to Campaign
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  tone        String
+  emailType   String   // "generic" or "personalized"
+  context     String   @db.Text
+  status      String   @default("draft") // "draft", "sending", "completed", "failed", "partial"
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  leads       Lead[]
+  stats       Json?    // Store campaign statistics
+  totalEmails Int      @default(0)
+  successful  Int      @default(0)
+  failed      Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  email       String
+  name        String?
+  data        Json     // Additional context/info from CSV
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  status      String   @default("pending") // "pending", "sent", "failed"
+  sentAt      DateTime?
+  emailContent String? @db.Text // Store the generated email content
+  subject     String?  // Store the email subject
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   socialConnections SocialConnection[]
   analyticsData     AnalyticsData[]
 }
@@ -75,6 +110,8 @@ model Company {
   analyticsEvents     AnalyticsEvent[]    // Added relation to AnalyticsEvent
   chatConversations   ChatConversation[]  // Added relation to ChatConversation
   productImages       ProductImage[]      // Added relation to ProductImage
+  photographySessions ProductPhotographySession[] // Added relation to ProductPhotographySession
+  documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
 }
@@ -140,19 +177,63 @@ model Call {
 }
 
 // Product Image Models
+model ProductPhotographySession {
+  id            String    @id @default(cuid())
+  companyId     String
+  company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productType   String    // e.g., "electronics", "fashion", "food"
+  style         String    // e.g., "minimal", "lifestyle", "studio"
+  status        String    // "draft", "processing", "completed"
+  images        ProductImage[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
 model ProductImage {
   id            String    @id @default(cuid())
+  sessionId     String
+  session       ProductPhotographySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   companyId     String
   company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
   originalUrl   String    // Original uploaded image
   generatedUrls String[]  // Array of generated image URLs
   style         String    // Style used for generation
   background    String    // Background type
+  prompt        String?   // The prompt used for generation
   status        String    // "processing", "completed", "failed"
+  isSelected    Boolean   @default(false) // Whether user selected this image
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// Document Processing Models
+model DocumentProcessingJob {
+  id            String    @id @default(cuid())
+  companyId     String
+  company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filePath      String
+  fileName      String
+  fileType      String    // "pdf", "docx", "txt", etc.
+  status        String    // "queued", "processing", "completed", "failed"
+  error         String?
+  vectorStoreId String?   // Qdrant collection ID
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model DocumentChunk {
+  id            String    @id @default(cuid())
+  documentId    String
+  document      Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content       String    @db.Text
+  embedding     Float[]   // Vector embedding
+  metadata      Json?     // Additional metadata
   createdAt     DateTime  @default(now())
 }
 
-// Document Context Models
+// Update Document model to include vector store info
 model Document {
   id            String    @id @default(cuid())
   companyId     String
@@ -162,7 +243,10 @@ model Document {
   fileType      String    // PDF, DOCX, etc.
   content       String?   @db.Text // Extracted text content
   status        String    // "uploaded", "processing", "indexed", "failed"
+  vectorStoreId String?   // Qdrant collection ID
+  chunks        DocumentChunk[]
   createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
 
 model ActivityLog {
@@ -255,4 +339,5 @@ model AnalyticsData {
   
   @@index([userId, platform, dataType])
 }
+
 

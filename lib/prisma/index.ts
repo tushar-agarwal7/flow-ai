@@ -11,12 +11,12 @@ const prismaClient = () => {
   if (process.env.NODE_ENV === 'production') {
     return new PrismaClient();
   }
-  
+
   // For development, reuse the client if it exists
   if (!global.prisma) {
     global.prisma = new PrismaClient();
   }
-  
+
   return global.prisma;
 };
 

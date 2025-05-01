@@ -19,6 +19,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model Campaign
+ * 
+ */
+export type Campaign = $Result.DefaultSelection<Prisma.$CampaignPayload>
+/**
+ * Model Lead
+ * 
+ */
+export type Lead = $Result.DefaultSelection<Prisma.$LeadPayload>
+/**
  * Model Session
  * 
  */
@@ -49,10 +59,25 @@ export type Script = $Result.DefaultSelection<Prisma.$ScriptPayload>
  */
 export type Call = $Result.DefaultSelection<Prisma.$CallPayload>
 /**
+ * Model ProductPhotographySession
+ * 
+ */
+export type ProductPhotographySession = $Result.DefaultSelection<Prisma.$ProductPhotographySessionPayload>
+/**
  * Model ProductImage
  * 
  */
 export type ProductImage = $Result.DefaultSelection<Prisma.$ProductImagePayload>
+/**
+ * Model DocumentProcessingJob
+ * 
+ */
+export type DocumentProcessingJob = $Result.DefaultSelection<Prisma.$DocumentProcessingJobPayload>
+/**
+ * Model DocumentChunk
+ * 
+ */
+export type DocumentChunk = $Result.DefaultSelection<Prisma.$DocumentChunkPayload>
 /**
  * Model Document
  * 
@@ -79,6 +104,7 @@ export type ChatConversation = $Result.DefaultSelection<Prisma.$ChatConversation
  */
 export type ChatMessage = $Result.DefaultSelection<Prisma.$ChatMessagePayload>
 /**
+<<<<<<< HEAD
  * Model SocialConnection
  * 
  */
@@ -88,6 +114,17 @@ export type SocialConnection = $Result.DefaultSelection<Prisma.$SocialConnection
  * 
  */
 export type AnalyticsData = $Result.DefaultSelection<Prisma.$AnalyticsDataPayload>
+=======
+ * Model Account
+ * 
+ */
+export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
+/**
+ * Model VerificationToken
+ * 
+ */
+export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
 
 /**
  * Enums
@@ -242,6 +279,26 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.campaign`: Exposes CRUD operations for the **Campaign** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Campaigns
+    * const campaigns = await prisma.campaign.findMany()
+    * ```
+    */
+  get campaign(): Prisma.CampaignDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.lead`: Exposes CRUD operations for the **Lead** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Leads
+    * const leads = await prisma.lead.findMany()
+    * ```
+    */
+  get lead(): Prisma.LeadDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.session`: Exposes CRUD operations for the **Session** model.
     * Example usage:
     * ```ts
@@ -302,6 +359,16 @@ export class PrismaClient<
   get call(): Prisma.CallDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.productPhotographySession`: Exposes CRUD operations for the **ProductPhotographySession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductPhotographySessions
+    * const productPhotographySessions = await prisma.productPhotographySession.findMany()
+    * ```
+    */
+  get productPhotographySession(): Prisma.ProductPhotographySessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.productImage`: Exposes CRUD operations for the **ProductImage** model.
     * Example usage:
     * ```ts
@@ -310,6 +377,26 @@ export class PrismaClient<
     * ```
     */
   get productImage(): Prisma.ProductImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentProcessingJob`: Exposes CRUD operations for the **DocumentProcessingJob** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentProcessingJobs
+    * const documentProcessingJobs = await prisma.documentProcessingJob.findMany()
+    * ```
+    */
+  get documentProcessingJob(): Prisma.DocumentProcessingJobDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentChunk`: Exposes CRUD operations for the **DocumentChunk** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentChunks
+    * const documentChunks = await prisma.documentChunk.findMany()
+    * ```
+    */
+  get documentChunk(): Prisma.DocumentChunkDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.document`: Exposes CRUD operations for the **Document** model.
@@ -362,6 +449,7 @@ export class PrismaClient<
   get chatMessage(): Prisma.ChatMessageDelegate<ExtArgs, ClientOptions>;
 
   /**
+<<<<<<< HEAD
    * `prisma.socialConnection`: Exposes CRUD operations for the **SocialConnection** model.
     * Example usage:
     * ```ts
@@ -380,6 +468,26 @@ export class PrismaClient<
     * ```
     */
   get analyticsData(): Prisma.AnalyticsDataDelegate<ExtArgs, ClientOptions>;
+=======
+   * `prisma.account`: Exposes CRUD operations for the **Account** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Accounts
+    * const accounts = await prisma.account.findMany()
+    * ```
+    */
+  get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.verificationToken`: Exposes CRUD operations for the **VerificationToken** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VerificationTokens
+    * const verificationTokens = await prisma.verificationToken.findMany()
+    * ```
+    */
+  get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
 }
 
 export namespace Prisma {
@@ -821,20 +929,30 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    Campaign: 'Campaign',
+    Lead: 'Lead',
     Session: 'Session',
     Company: 'Company',
     ContentItem: 'ContentItem',
     VoiceAgent: 'VoiceAgent',
     Script: 'Script',
     Call: 'Call',
+    ProductPhotographySession: 'ProductPhotographySession',
     ProductImage: 'ProductImage',
+    DocumentProcessingJob: 'DocumentProcessingJob',
+    DocumentChunk: 'DocumentChunk',
     Document: 'Document',
     ActivityLog: 'ActivityLog',
     AnalyticsEvent: 'AnalyticsEvent',
     ChatConversation: 'ChatConversation',
     ChatMessage: 'ChatMessage',
+<<<<<<< HEAD
     SocialConnection: 'SocialConnection',
     AnalyticsData: 'AnalyticsData'
+=======
+    Account: 'Account',
+    VerificationToken: 'VerificationToken'
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -928,6 +1046,154 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      Campaign: {
+        payload: Prisma.$CampaignPayload<ExtArgs>
+        fields: Prisma.CampaignFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CampaignFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CampaignFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          findFirst: {
+            args: Prisma.CampaignFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CampaignFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          findMany: {
+            args: Prisma.CampaignFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>[]
+          }
+          create: {
+            args: Prisma.CampaignCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          createMany: {
+            args: Prisma.CampaignCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CampaignCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>[]
+          }
+          delete: {
+            args: Prisma.CampaignDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          update: {
+            args: Prisma.CampaignUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          deleteMany: {
+            args: Prisma.CampaignDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CampaignUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CampaignUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>[]
+          }
+          upsert: {
+            args: Prisma.CampaignUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CampaignPayload>
+          }
+          aggregate: {
+            args: Prisma.CampaignAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCampaign>
+          }
+          groupBy: {
+            args: Prisma.CampaignGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CampaignGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CampaignCountArgs<ExtArgs>
+            result: $Utils.Optional<CampaignCountAggregateOutputType> | number
+          }
+        }
+      }
+      Lead: {
+        payload: Prisma.$LeadPayload<ExtArgs>
+        fields: Prisma.LeadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          findMany: {
+            args: Prisma.LeadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>[]
+          }
+          create: {
+            args: Prisma.LeadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          createMany: {
+            args: Prisma.LeadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          update: {
+            args: Prisma.LeadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLead>
+          }
+          groupBy: {
+            args: Prisma.LeadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadCountAggregateOutputType> | number
           }
         }
       }
@@ -1375,6 +1641,80 @@ export namespace Prisma {
           }
         }
       }
+      ProductPhotographySession: {
+        payload: Prisma.$ProductPhotographySessionPayload<ExtArgs>
+        fields: Prisma.ProductPhotographySessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductPhotographySessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductPhotographySessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          findMany: {
+            args: Prisma.ProductPhotographySessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          create: {
+            args: Prisma.ProductPhotographySessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          createMany: {
+            args: Prisma.ProductPhotographySessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductPhotographySessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          update: {
+            args: Prisma.ProductPhotographySessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductPhotographySessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductPhotographySessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductPhotographySessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPhotographySessionPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductPhotographySessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductPhotographySession>
+          }
+          groupBy: {
+            args: Prisma.ProductPhotographySessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductPhotographySessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductPhotographySessionCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductPhotographySessionCountAggregateOutputType> | number
+          }
+        }
+      }
       ProductImage: {
         payload: Prisma.$ProductImagePayload<ExtArgs>
         fields: Prisma.ProductImageFieldRefs
@@ -1446,6 +1786,154 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductImageCountArgs<ExtArgs>
             result: $Utils.Optional<ProductImageCountAggregateOutputType> | number
+          }
+        }
+      }
+      DocumentProcessingJob: {
+        payload: Prisma.$DocumentProcessingJobPayload<ExtArgs>
+        fields: Prisma.DocumentProcessingJobFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentProcessingJobFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentProcessingJobFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentProcessingJobFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentProcessingJobCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentProcessingJobCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentProcessingJobDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          update: {
+            args: Prisma.DocumentProcessingJobUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentProcessingJobDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentProcessingJobUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentProcessingJobUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentProcessingJobPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentProcessingJobAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentProcessingJob>
+          }
+          groupBy: {
+            args: Prisma.DocumentProcessingJobGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentProcessingJobGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentProcessingJobCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentProcessingJobCountAggregateOutputType> | number
+          }
+        }
+      }
+      DocumentChunk: {
+        payload: Prisma.$DocumentChunkPayload<ExtArgs>
+        fields: Prisma.DocumentChunkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentChunkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentChunkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentChunkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentChunkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentChunkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentChunkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentChunkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentChunkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentChunkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          update: {
+            args: Prisma.DocumentChunkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentChunkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentChunkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentChunkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentChunkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentChunkPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentChunkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentChunk>
+          }
+          groupBy: {
+            args: Prisma.DocumentChunkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentChunkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentChunkCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentChunkCountAggregateOutputType> | number
           }
         }
       }
@@ -1819,6 +2307,7 @@ export namespace Prisma {
           }
         }
       }
+<<<<<<< HEAD
       SocialConnection: {
         payload: Prisma.$SocialConnectionPayload<ExtArgs>
         fields: Prisma.SocialConnectionFieldRefs
@@ -1964,6 +2453,153 @@ export namespace Prisma {
           count: {
             args: Prisma.AnalyticsDataCountArgs<ExtArgs>
             result: $Utils.Optional<AnalyticsDataCountAggregateOutputType> | number
+=======
+      Account: {
+        payload: Prisma.$AccountPayload<ExtArgs>
+        fields: Prisma.AccountFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AccountFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AccountFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          findFirst: {
+            args: Prisma.AccountFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AccountFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          findMany: {
+            args: Prisma.AccountFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>[]
+          }
+          create: {
+            args: Prisma.AccountCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          createMany: {
+            args: Prisma.AccountCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AccountCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>[]
+          }
+          delete: {
+            args: Prisma.AccountDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          update: {
+            args: Prisma.AccountUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          deleteMany: {
+            args: Prisma.AccountDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AccountUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AccountUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>[]
+          }
+          upsert: {
+            args: Prisma.AccountUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>
+          }
+          aggregate: {
+            args: Prisma.AccountAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAccount>
+          }
+          groupBy: {
+            args: Prisma.AccountGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AccountGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AccountCountArgs<ExtArgs>
+            result: $Utils.Optional<AccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      VerificationToken: {
+        payload: Prisma.$VerificationTokenPayload<ExtArgs>
+        fields: Prisma.VerificationTokenFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VerificationTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VerificationTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          findFirst: {
+            args: Prisma.VerificationTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VerificationTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          findMany: {
+            args: Prisma.VerificationTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
+          }
+          create: {
+            args: Prisma.VerificationTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          createMany: {
+            args: Prisma.VerificationTokenCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VerificationTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
+          }
+          delete: {
+            args: Prisma.VerificationTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          update: {
+            args: Prisma.VerificationTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          deleteMany: {
+            args: Prisma.VerificationTokenDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VerificationTokenUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VerificationTokenUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
+          }
+          upsert: {
+            args: Prisma.VerificationTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
+          }
+          aggregate: {
+            args: Prisma.VerificationTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVerificationToken>
+          }
+          groupBy: {
+            args: Prisma.VerificationTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VerificationTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenCountAggregateOutputType> | number
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
           }
         }
       }
@@ -2052,20 +2688,30 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    campaign?: CampaignOmit
+    lead?: LeadOmit
     session?: SessionOmit
     company?: CompanyOmit
     contentItem?: ContentItemOmit
     voiceAgent?: VoiceAgentOmit
     script?: ScriptOmit
     call?: CallOmit
+    productPhotographySession?: ProductPhotographySessionOmit
     productImage?: ProductImageOmit
+    documentProcessingJob?: DocumentProcessingJobOmit
+    documentChunk?: DocumentChunkOmit
     document?: DocumentOmit
     activityLog?: ActivityLogOmit
     analyticsEvent?: AnalyticsEventOmit
     chatConversation?: ChatConversationOmit
     chatMessage?: ChatMessageOmit
+<<<<<<< HEAD
     socialConnection?: SocialConnectionOmit
     analyticsData?: AnalyticsDataOmit
+=======
+    account?: AccountOmit
+    verificationToken?: VerificationTokenOmit
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
   /* Types for Logging */
@@ -2161,6 +2807,7 @@ export namespace Prisma {
 
   export type UserCountOutputType = {
     sessions: number
+    accounts: number
     contentItems: number
     voiceAgents: number
     chatMessages: number
@@ -2173,6 +2820,7 @@ export namespace Prisma {
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+    accounts?: boolean | UserCountOutputTypeCountAccountsArgs
     contentItems?: boolean | UserCountOutputTypeCountContentItemsArgs
     voiceAgents?: boolean | UserCountOutputTypeCountVoiceAgentsArgs
     chatMessages?: boolean | UserCountOutputTypeCountChatMessagesArgs
@@ -2199,6 +2847,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SessionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountWhereInput
   }
 
   /**
@@ -2271,6 +2926,8 @@ export namespace Prisma {
     analyticsEvents: number
     chatConversations: number
     productImages: number
+    photographySessions: number
+    documentProcessingJobs: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2282,6 +2939,8 @@ export namespace Prisma {
     analyticsEvents?: boolean | CompanyCountOutputTypeCountAnalyticsEventsArgs
     chatConversations?: boolean | CompanyCountOutputTypeCountChatConversationsArgs
     productImages?: boolean | CompanyCountOutputTypeCountProductImagesArgs
+    photographySessions?: boolean | CompanyCountOutputTypeCountPhotographySessionsArgs
+    documentProcessingJobs?: boolean | CompanyCountOutputTypeCountDocumentProcessingJobsArgs
   }
 
   // Custom InputTypes
@@ -2351,6 +3010,20 @@ export namespace Prisma {
     where?: ProductImageWhereInput
   }
 
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountPhotographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPhotographySessionWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountDocumentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentProcessingJobWhereInput
+  }
+
 
   /**
    * Count Type VoiceAgentCountOutputType
@@ -2411,6 +3084,68 @@ export namespace Prisma {
    */
   export type ScriptCountOutputTypeCountVoiceAgentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: VoiceAgentWhereInput
+  }
+
+
+  /**
+   * Count Type ProductPhotographySessionCountOutputType
+   */
+
+  export type ProductPhotographySessionCountOutputType = {
+    images: number
+  }
+
+  export type ProductPhotographySessionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    images?: boolean | ProductPhotographySessionCountOutputTypeCountImagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductPhotographySessionCountOutputType without action
+   */
+  export type ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySessionCountOutputType
+     */
+    select?: ProductPhotographySessionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySessionCountOutputType without action
+   */
+  export type ProductPhotographySessionCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductImageWhereInput
+  }
+
+
+  /**
+   * Count Type DocumentCountOutputType
+   */
+
+  export type DocumentCountOutputType = {
+    chunks: number
+  }
+
+  export type DocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chunks?: boolean | DocumentCountOutputTypeCountChunksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCountOutputType
+     */
+    select?: DocumentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DocumentCountOutputType without action
+   */
+  export type DocumentCountOutputTypeCountChunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentChunkWhereInput
   }
 
 
@@ -2663,6 +3398,7 @@ export namespace Prisma {
     updatedAt?: boolean
     company?: boolean | User$companyArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
+    accounts?: boolean | User$accountsArgs<ExtArgs>
     contentItems?: boolean | User$contentItemsArgs<ExtArgs>
     voiceAgents?: boolean | User$voiceAgentsArgs<ExtArgs>
     chatMessages?: boolean | User$chatMessagesArgs<ExtArgs>
@@ -2722,6 +3458,7 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | User$companyArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
+    accounts?: boolean | User$accountsArgs<ExtArgs>
     contentItems?: boolean | User$contentItemsArgs<ExtArgs>
     voiceAgents?: boolean | User$voiceAgentsArgs<ExtArgs>
     chatMessages?: boolean | User$chatMessagesArgs<ExtArgs>
@@ -2744,6 +3481,7 @@ export namespace Prisma {
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs> | null
       sessions: Prisma.$SessionPayload<ExtArgs>[]
+      accounts: Prisma.$AccountPayload<ExtArgs>[]
       contentItems: Prisma.$ContentItemPayload<ExtArgs>[]
       voiceAgents: Prisma.$VoiceAgentPayload<ExtArgs>[]
       chatMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
@@ -3161,6 +3899,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends User$companyArgs<ExtArgs> = {}>(args?: Subset<T, User$companyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contentItems<T extends User$contentItemsArgs<ExtArgs> = {}>(args?: Subset<T, User$contentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContentItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     voiceAgents<T extends User$voiceAgentsArgs<ExtArgs> = {}>(args?: Subset<T, User$voiceAgentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VoiceAgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chatMessages<T extends User$chatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, User$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3648,6 +4387,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.accounts
+   */
+  export type User$accountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+    orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
+    cursor?: AccountWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
+  }
+
+  /**
    * User.contentItems
    */
   export type User$contentItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3855,6 +4618,2368 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Campaign
+   */
+
+  export type AggregateCampaign = {
+    _count: CampaignCountAggregateOutputType | null
+    _avg: CampaignAvgAggregateOutputType | null
+    _sum: CampaignSumAggregateOutputType | null
+    _min: CampaignMinAggregateOutputType | null
+    _max: CampaignMaxAggregateOutputType | null
+  }
+
+  export type CampaignAvgAggregateOutputType = {
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
+  }
+
+  export type CampaignSumAggregateOutputType = {
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
+  }
+
+  export type CampaignMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    tone: string | null
+    emailType: string | null
+    context: string | null
+    status: string | null
+    userId: string | null
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CampaignMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    tone: string | null
+    emailType: string | null
+    context: string | null
+    status: string | null
+    userId: string | null
+    totalEmails: number | null
+    successful: number | null
+    failed: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CampaignCountAggregateOutputType = {
+    id: number
+    name: number
+    tone: number
+    emailType: number
+    context: number
+    status: number
+    userId: number
+    stats: number
+    totalEmails: number
+    successful: number
+    failed: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CampaignAvgAggregateInputType = {
+    totalEmails?: true
+    successful?: true
+    failed?: true
+  }
+
+  export type CampaignSumAggregateInputType = {
+    totalEmails?: true
+    successful?: true
+    failed?: true
+  }
+
+  export type CampaignMinAggregateInputType = {
+    id?: true
+    name?: true
+    tone?: true
+    emailType?: true
+    context?: true
+    status?: true
+    userId?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CampaignMaxAggregateInputType = {
+    id?: true
+    name?: true
+    tone?: true
+    emailType?: true
+    context?: true
+    status?: true
+    userId?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CampaignCountAggregateInputType = {
+    id?: true
+    name?: true
+    tone?: true
+    emailType?: true
+    context?: true
+    status?: true
+    userId?: true
+    stats?: true
+    totalEmails?: true
+    successful?: true
+    failed?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CampaignAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Campaign to aggregate.
+     */
+    where?: CampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Campaigns to fetch.
+     */
+    orderBy?: CampaignOrderByWithRelationInput | CampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Campaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Campaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Campaigns
+    **/
+    _count?: true | CampaignCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CampaignAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CampaignSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CampaignMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CampaignMaxAggregateInputType
+  }
+
+  export type GetCampaignAggregateType<T extends CampaignAggregateArgs> = {
+        [P in keyof T & keyof AggregateCampaign]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCampaign[P]>
+      : GetScalarType<T[P], AggregateCampaign[P]>
+  }
+
+
+
+
+  export type CampaignGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CampaignWhereInput
+    orderBy?: CampaignOrderByWithAggregationInput | CampaignOrderByWithAggregationInput[]
+    by: CampaignScalarFieldEnum[] | CampaignScalarFieldEnum
+    having?: CampaignScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CampaignCountAggregateInputType | true
+    _avg?: CampaignAvgAggregateInputType
+    _sum?: CampaignSumAggregateInputType
+    _min?: CampaignMinAggregateInputType
+    _max?: CampaignMaxAggregateInputType
+  }
+
+  export type CampaignGroupByOutputType = {
+    id: string
+    name: string
+    tone: string
+    emailType: string
+    context: string
+    status: string
+    userId: string
+    stats: JsonValue | null
+    totalEmails: number
+    successful: number
+    failed: number
+    createdAt: Date
+    updatedAt: Date
+    _count: CampaignCountAggregateOutputType | null
+    _avg: CampaignAvgAggregateOutputType | null
+    _sum: CampaignSumAggregateOutputType | null
+    _min: CampaignMinAggregateOutputType | null
+    _max: CampaignMaxAggregateOutputType | null
+  }
+
+  type GetCampaignGroupByPayload<T extends CampaignGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CampaignGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CampaignGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CampaignGroupByOutputType[P]>
+            : GetScalarType<T[P], CampaignGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CampaignSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    tone?: boolean
+    emailType?: boolean
+    context?: boolean
+    status?: boolean
+    userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    leads?: boolean | Campaign$leadsArgs<ExtArgs>
+    _count?: boolean | CampaignCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["campaign"]>
+
+  export type CampaignSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    tone?: boolean
+    emailType?: boolean
+    context?: boolean
+    status?: boolean
+    userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["campaign"]>
+
+  export type CampaignSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    tone?: boolean
+    emailType?: boolean
+    context?: boolean
+    status?: boolean
+    userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["campaign"]>
+
+  export type CampaignSelectScalar = {
+    id?: boolean
+    name?: boolean
+    tone?: boolean
+    emailType?: boolean
+    context?: boolean
+    status?: boolean
+    userId?: boolean
+    stats?: boolean
+    totalEmails?: boolean
+    successful?: boolean
+    failed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CampaignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "tone" | "emailType" | "context" | "status" | "userId" | "stats" | "totalEmails" | "successful" | "failed" | "createdAt" | "updatedAt", ExtArgs["result"]["campaign"]>
+  export type CampaignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    leads?: boolean | Campaign$leadsArgs<ExtArgs>
+    _count?: boolean | CampaignCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CampaignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CampaignIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CampaignPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Campaign"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      leads: Prisma.$LeadPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      tone: string
+      emailType: string
+      context: string
+      status: string
+      userId: string
+      stats: Prisma.JsonValue | null
+      totalEmails: number
+      successful: number
+      failed: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["campaign"]>
+    composites: {}
+  }
+
+  type CampaignGetPayload<S extends boolean | null | undefined | CampaignDefaultArgs> = $Result.GetResult<Prisma.$CampaignPayload, S>
+
+  type CampaignCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CampaignFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CampaignCountAggregateInputType | true
+    }
+
+  export interface CampaignDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Campaign'], meta: { name: 'Campaign' } }
+    /**
+     * Find zero or one Campaign that matches the filter.
+     * @param {CampaignFindUniqueArgs} args - Arguments to find a Campaign
+     * @example
+     * // Get one Campaign
+     * const campaign = await prisma.campaign.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CampaignFindUniqueArgs>(args: SelectSubset<T, CampaignFindUniqueArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Campaign that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CampaignFindUniqueOrThrowArgs} args - Arguments to find a Campaign
+     * @example
+     * // Get one Campaign
+     * const campaign = await prisma.campaign.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CampaignFindUniqueOrThrowArgs>(args: SelectSubset<T, CampaignFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Campaign that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignFindFirstArgs} args - Arguments to find a Campaign
+     * @example
+     * // Get one Campaign
+     * const campaign = await prisma.campaign.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CampaignFindFirstArgs>(args?: SelectSubset<T, CampaignFindFirstArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Campaign that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignFindFirstOrThrowArgs} args - Arguments to find a Campaign
+     * @example
+     * // Get one Campaign
+     * const campaign = await prisma.campaign.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CampaignFindFirstOrThrowArgs>(args?: SelectSubset<T, CampaignFindFirstOrThrowArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Campaigns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Campaigns
+     * const campaigns = await prisma.campaign.findMany()
+     * 
+     * // Get first 10 Campaigns
+     * const campaigns = await prisma.campaign.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const campaignWithIdOnly = await prisma.campaign.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CampaignFindManyArgs>(args?: SelectSubset<T, CampaignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Campaign.
+     * @param {CampaignCreateArgs} args - Arguments to create a Campaign.
+     * @example
+     * // Create one Campaign
+     * const Campaign = await prisma.campaign.create({
+     *   data: {
+     *     // ... data to create a Campaign
+     *   }
+     * })
+     * 
+     */
+    create<T extends CampaignCreateArgs>(args: SelectSubset<T, CampaignCreateArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Campaigns.
+     * @param {CampaignCreateManyArgs} args - Arguments to create many Campaigns.
+     * @example
+     * // Create many Campaigns
+     * const campaign = await prisma.campaign.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CampaignCreateManyArgs>(args?: SelectSubset<T, CampaignCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Campaigns and returns the data saved in the database.
+     * @param {CampaignCreateManyAndReturnArgs} args - Arguments to create many Campaigns.
+     * @example
+     * // Create many Campaigns
+     * const campaign = await prisma.campaign.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Campaigns and only return the `id`
+     * const campaignWithIdOnly = await prisma.campaign.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CampaignCreateManyAndReturnArgs>(args?: SelectSubset<T, CampaignCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Campaign.
+     * @param {CampaignDeleteArgs} args - Arguments to delete one Campaign.
+     * @example
+     * // Delete one Campaign
+     * const Campaign = await prisma.campaign.delete({
+     *   where: {
+     *     // ... filter to delete one Campaign
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CampaignDeleteArgs>(args: SelectSubset<T, CampaignDeleteArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Campaign.
+     * @param {CampaignUpdateArgs} args - Arguments to update one Campaign.
+     * @example
+     * // Update one Campaign
+     * const campaign = await prisma.campaign.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CampaignUpdateArgs>(args: SelectSubset<T, CampaignUpdateArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Campaigns.
+     * @param {CampaignDeleteManyArgs} args - Arguments to filter Campaigns to delete.
+     * @example
+     * // Delete a few Campaigns
+     * const { count } = await prisma.campaign.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CampaignDeleteManyArgs>(args?: SelectSubset<T, CampaignDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Campaigns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Campaigns
+     * const campaign = await prisma.campaign.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CampaignUpdateManyArgs>(args: SelectSubset<T, CampaignUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Campaigns and returns the data updated in the database.
+     * @param {CampaignUpdateManyAndReturnArgs} args - Arguments to update many Campaigns.
+     * @example
+     * // Update many Campaigns
+     * const campaign = await prisma.campaign.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Campaigns and only return the `id`
+     * const campaignWithIdOnly = await prisma.campaign.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CampaignUpdateManyAndReturnArgs>(args: SelectSubset<T, CampaignUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Campaign.
+     * @param {CampaignUpsertArgs} args - Arguments to update or create a Campaign.
+     * @example
+     * // Update or create a Campaign
+     * const campaign = await prisma.campaign.upsert({
+     *   create: {
+     *     // ... data to create a Campaign
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Campaign we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CampaignUpsertArgs>(args: SelectSubset<T, CampaignUpsertArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Campaigns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignCountArgs} args - Arguments to filter Campaigns to count.
+     * @example
+     * // Count the number of Campaigns
+     * const count = await prisma.campaign.count({
+     *   where: {
+     *     // ... the filter for the Campaigns we want to count
+     *   }
+     * })
+    **/
+    count<T extends CampaignCountArgs>(
+      args?: Subset<T, CampaignCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CampaignCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Campaign.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CampaignAggregateArgs>(args: Subset<T, CampaignAggregateArgs>): Prisma.PrismaPromise<GetCampaignAggregateType<T>>
+
+    /**
+     * Group by Campaign.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CampaignGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CampaignGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CampaignGroupByArgs['orderBy'] }
+        : { orderBy?: CampaignGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CampaignGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCampaignGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Campaign model
+   */
+  readonly fields: CampaignFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Campaign.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    leads<T extends Campaign$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Campaign$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Campaign model
+   */
+  interface CampaignFieldRefs {
+    readonly id: FieldRef<"Campaign", 'String'>
+    readonly name: FieldRef<"Campaign", 'String'>
+    readonly tone: FieldRef<"Campaign", 'String'>
+    readonly emailType: FieldRef<"Campaign", 'String'>
+    readonly context: FieldRef<"Campaign", 'String'>
+    readonly status: FieldRef<"Campaign", 'String'>
+    readonly userId: FieldRef<"Campaign", 'String'>
+    readonly stats: FieldRef<"Campaign", 'Json'>
+    readonly totalEmails: FieldRef<"Campaign", 'Int'>
+    readonly successful: FieldRef<"Campaign", 'Int'>
+    readonly failed: FieldRef<"Campaign", 'Int'>
+    readonly createdAt: FieldRef<"Campaign", 'DateTime'>
+    readonly updatedAt: FieldRef<"Campaign", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Campaign findUnique
+   */
+  export type CampaignFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which Campaign to fetch.
+     */
+    where: CampaignWhereUniqueInput
+  }
+
+  /**
+   * Campaign findUniqueOrThrow
+   */
+  export type CampaignFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which Campaign to fetch.
+     */
+    where: CampaignWhereUniqueInput
+  }
+
+  /**
+   * Campaign findFirst
+   */
+  export type CampaignFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which Campaign to fetch.
+     */
+    where?: CampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Campaigns to fetch.
+     */
+    orderBy?: CampaignOrderByWithRelationInput | CampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Campaigns.
+     */
+    cursor?: CampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Campaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Campaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Campaigns.
+     */
+    distinct?: CampaignScalarFieldEnum | CampaignScalarFieldEnum[]
+  }
+
+  /**
+   * Campaign findFirstOrThrow
+   */
+  export type CampaignFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which Campaign to fetch.
+     */
+    where?: CampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Campaigns to fetch.
+     */
+    orderBy?: CampaignOrderByWithRelationInput | CampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Campaigns.
+     */
+    cursor?: CampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Campaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Campaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Campaigns.
+     */
+    distinct?: CampaignScalarFieldEnum | CampaignScalarFieldEnum[]
+  }
+
+  /**
+   * Campaign findMany
+   */
+  export type CampaignFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which Campaigns to fetch.
+     */
+    where?: CampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Campaigns to fetch.
+     */
+    orderBy?: CampaignOrderByWithRelationInput | CampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Campaigns.
+     */
+    cursor?: CampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Campaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Campaigns.
+     */
+    skip?: number
+    distinct?: CampaignScalarFieldEnum | CampaignScalarFieldEnum[]
+  }
+
+  /**
+   * Campaign create
+   */
+  export type CampaignCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Campaign.
+     */
+    data: XOR<CampaignCreateInput, CampaignUncheckedCreateInput>
+  }
+
+  /**
+   * Campaign createMany
+   */
+  export type CampaignCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Campaigns.
+     */
+    data: CampaignCreateManyInput | CampaignCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Campaign createManyAndReturn
+   */
+  export type CampaignCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * The data used to create many Campaigns.
+     */
+    data: CampaignCreateManyInput | CampaignCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Campaign update
+   */
+  export type CampaignUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Campaign.
+     */
+    data: XOR<CampaignUpdateInput, CampaignUncheckedUpdateInput>
+    /**
+     * Choose, which Campaign to update.
+     */
+    where: CampaignWhereUniqueInput
+  }
+
+  /**
+   * Campaign updateMany
+   */
+  export type CampaignUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Campaigns.
+     */
+    data: XOR<CampaignUpdateManyMutationInput, CampaignUncheckedUpdateManyInput>
+    /**
+     * Filter which Campaigns to update
+     */
+    where?: CampaignWhereInput
+    /**
+     * Limit how many Campaigns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Campaign updateManyAndReturn
+   */
+  export type CampaignUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * The data used to update Campaigns.
+     */
+    data: XOR<CampaignUpdateManyMutationInput, CampaignUncheckedUpdateManyInput>
+    /**
+     * Filter which Campaigns to update
+     */
+    where?: CampaignWhereInput
+    /**
+     * Limit how many Campaigns to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Campaign upsert
+   */
+  export type CampaignUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Campaign to update in case it exists.
+     */
+    where: CampaignWhereUniqueInput
+    /**
+     * In case the Campaign found by the `where` argument doesn't exist, create a new Campaign with this data.
+     */
+    create: XOR<CampaignCreateInput, CampaignUncheckedCreateInput>
+    /**
+     * In case the Campaign was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CampaignUpdateInput, CampaignUncheckedUpdateInput>
+  }
+
+  /**
+   * Campaign delete
+   */
+  export type CampaignDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    /**
+     * Filter which Campaign to delete.
+     */
+    where: CampaignWhereUniqueInput
+  }
+
+  /**
+   * Campaign deleteMany
+   */
+  export type CampaignDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Campaigns to delete
+     */
+    where?: CampaignWhereInput
+    /**
+     * Limit how many Campaigns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Campaign.leads
+   */
+  export type Campaign$leadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    where?: LeadWhereInput
+    orderBy?: LeadOrderByWithRelationInput | LeadOrderByWithRelationInput[]
+    cursor?: LeadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeadScalarFieldEnum | LeadScalarFieldEnum[]
+  }
+
+  /**
+   * Campaign without action
+   */
+  export type CampaignDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Campaign
+     */
+    omit?: CampaignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Lead
+   */
+
+  export type AggregateLead = {
+    _count: LeadCountAggregateOutputType | null
+    _min: LeadMinAggregateOutputType | null
+    _max: LeadMaxAggregateOutputType | null
+  }
+
+  export type LeadMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    name: string | null
+    campaignId: string | null
+    status: string | null
+    sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    name: string | null
+    campaignId: string | null
+    status: string | null
+    sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadCountAggregateOutputType = {
+    id: number
+    email: number
+    name: number
+    data: number
+    campaignId: number
+    status: number
+    sentAt: number
+    emailContent: number
+    subject: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeadMinAggregateInputType = {
+    id?: true
+    email?: true
+    name?: true
+    campaignId?: true
+    status?: true
+    sentAt?: true
+    emailContent?: true
+    subject?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadMaxAggregateInputType = {
+    id?: true
+    email?: true
+    name?: true
+    campaignId?: true
+    status?: true
+    sentAt?: true
+    emailContent?: true
+    subject?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadCountAggregateInputType = {
+    id?: true
+    email?: true
+    name?: true
+    data?: true
+    campaignId?: true
+    status?: true
+    sentAt?: true
+    emailContent?: true
+    subject?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Lead to aggregate.
+     */
+    where?: LeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Leads to fetch.
+     */
+    orderBy?: LeadOrderByWithRelationInput | LeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Leads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Leads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Leads
+    **/
+    _count?: true | LeadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadMaxAggregateInputType
+  }
+
+  export type GetLeadAggregateType<T extends LeadAggregateArgs> = {
+        [P in keyof T & keyof AggregateLead]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLead[P]>
+      : GetScalarType<T[P], AggregateLead[P]>
+  }
+
+
+
+
+  export type LeadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadWhereInput
+    orderBy?: LeadOrderByWithAggregationInput | LeadOrderByWithAggregationInput[]
+    by: LeadScalarFieldEnum[] | LeadScalarFieldEnum
+    having?: LeadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadCountAggregateInputType | true
+    _min?: LeadMinAggregateInputType
+    _max?: LeadMaxAggregateInputType
+  }
+
+  export type LeadGroupByOutputType = {
+    id: string
+    email: string
+    name: string | null
+    data: JsonValue
+    campaignId: string
+    status: string
+    sentAt: Date | null
+    emailContent: string | null
+    subject: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LeadCountAggregateOutputType | null
+    _min: LeadMinAggregateOutputType | null
+    _max: LeadMaxAggregateOutputType | null
+  }
+
+  type GetLeadGroupByPayload<T extends LeadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    name?: boolean
+    data?: boolean
+    campaignId?: boolean
+    status?: boolean
+    sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["lead"]>
+
+  export type LeadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    name?: boolean
+    data?: boolean
+    campaignId?: boolean
+    status?: boolean
+    sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["lead"]>
+
+  export type LeadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    name?: boolean
+    data?: boolean
+    campaignId?: boolean
+    status?: boolean
+    sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["lead"]>
+
+  export type LeadSelectScalar = {
+    id?: boolean
+    email?: boolean
+    name?: boolean
+    data?: boolean
+    campaignId?: boolean
+    status?: boolean
+    sentAt?: boolean
+    emailContent?: boolean
+    subject?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "data" | "campaignId" | "status" | "sentAt" | "emailContent" | "subject" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }
+  export type LeadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }
+  export type LeadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | CampaignDefaultArgs<ExtArgs>
+  }
+
+  export type $LeadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Lead"
+    objects: {
+      campaign: Prisma.$CampaignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      name: string | null
+      data: Prisma.JsonValue
+      campaignId: string
+      status: string
+      sentAt: Date | null
+      emailContent: string | null
+      subject: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["lead"]>
+    composites: {}
+  }
+
+  type LeadGetPayload<S extends boolean | null | undefined | LeadDefaultArgs> = $Result.GetResult<Prisma.$LeadPayload, S>
+
+  type LeadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadCountAggregateInputType | true
+    }
+
+  export interface LeadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Lead'], meta: { name: 'Lead' } }
+    /**
+     * Find zero or one Lead that matches the filter.
+     * @param {LeadFindUniqueArgs} args - Arguments to find a Lead
+     * @example
+     * // Get one Lead
+     * const lead = await prisma.lead.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadFindUniqueArgs>(args: SelectSubset<T, LeadFindUniqueArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Lead that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadFindUniqueOrThrowArgs} args - Arguments to find a Lead
+     * @example
+     * // Get one Lead
+     * const lead = await prisma.lead.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Lead that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadFindFirstArgs} args - Arguments to find a Lead
+     * @example
+     * // Get one Lead
+     * const lead = await prisma.lead.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadFindFirstArgs>(args?: SelectSubset<T, LeadFindFirstArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Lead that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadFindFirstOrThrowArgs} args - Arguments to find a Lead
+     * @example
+     * // Get one Lead
+     * const lead = await prisma.lead.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Leads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Leads
+     * const leads = await prisma.lead.findMany()
+     * 
+     * // Get first 10 Leads
+     * const leads = await prisma.lead.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leadWithIdOnly = await prisma.lead.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeadFindManyArgs>(args?: SelectSubset<T, LeadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Lead.
+     * @param {LeadCreateArgs} args - Arguments to create a Lead.
+     * @example
+     * // Create one Lead
+     * const Lead = await prisma.lead.create({
+     *   data: {
+     *     // ... data to create a Lead
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeadCreateArgs>(args: SelectSubset<T, LeadCreateArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Leads.
+     * @param {LeadCreateManyArgs} args - Arguments to create many Leads.
+     * @example
+     * // Create many Leads
+     * const lead = await prisma.lead.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeadCreateManyArgs>(args?: SelectSubset<T, LeadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Leads and returns the data saved in the database.
+     * @param {LeadCreateManyAndReturnArgs} args - Arguments to create many Leads.
+     * @example
+     * // Create many Leads
+     * const lead = await prisma.lead.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Leads and only return the `id`
+     * const leadWithIdOnly = await prisma.lead.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeadCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Lead.
+     * @param {LeadDeleteArgs} args - Arguments to delete one Lead.
+     * @example
+     * // Delete one Lead
+     * const Lead = await prisma.lead.delete({
+     *   where: {
+     *     // ... filter to delete one Lead
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeadDeleteArgs>(args: SelectSubset<T, LeadDeleteArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Lead.
+     * @param {LeadUpdateArgs} args - Arguments to update one Lead.
+     * @example
+     * // Update one Lead
+     * const lead = await prisma.lead.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeadUpdateArgs>(args: SelectSubset<T, LeadUpdateArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Leads.
+     * @param {LeadDeleteManyArgs} args - Arguments to filter Leads to delete.
+     * @example
+     * // Delete a few Leads
+     * const { count } = await prisma.lead.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeadDeleteManyArgs>(args?: SelectSubset<T, LeadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Leads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Leads
+     * const lead = await prisma.lead.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeadUpdateManyArgs>(args: SelectSubset<T, LeadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Leads and returns the data updated in the database.
+     * @param {LeadUpdateManyAndReturnArgs} args - Arguments to update many Leads.
+     * @example
+     * // Update many Leads
+     * const lead = await prisma.lead.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Leads and only return the `id`
+     * const leadWithIdOnly = await prisma.lead.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeadUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Lead.
+     * @param {LeadUpsertArgs} args - Arguments to update or create a Lead.
+     * @example
+     * // Update or create a Lead
+     * const lead = await prisma.lead.upsert({
+     *   create: {
+     *     // ... data to create a Lead
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Lead we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadUpsertArgs>(args: SelectSubset<T, LeadUpsertArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Leads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadCountArgs} args - Arguments to filter Leads to count.
+     * @example
+     * // Count the number of Leads
+     * const count = await prisma.lead.count({
+     *   where: {
+     *     // ... the filter for the Leads we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadCountArgs>(
+      args?: Subset<T, LeadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Lead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadAggregateArgs>(args: Subset<T, LeadAggregateArgs>): Prisma.PrismaPromise<GetLeadAggregateType<T>>
+
+    /**
+     * Group by Lead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadGroupByArgs['orderBy'] }
+        : { orderBy?: LeadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Lead model
+   */
+  readonly fields: LeadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Lead.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    campaign<T extends CampaignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CampaignDefaultArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Lead model
+   */
+  interface LeadFieldRefs {
+    readonly id: FieldRef<"Lead", 'String'>
+    readonly email: FieldRef<"Lead", 'String'>
+    readonly name: FieldRef<"Lead", 'String'>
+    readonly data: FieldRef<"Lead", 'Json'>
+    readonly campaignId: FieldRef<"Lead", 'String'>
+    readonly status: FieldRef<"Lead", 'String'>
+    readonly sentAt: FieldRef<"Lead", 'DateTime'>
+    readonly emailContent: FieldRef<"Lead", 'String'>
+    readonly subject: FieldRef<"Lead", 'String'>
+    readonly createdAt: FieldRef<"Lead", 'DateTime'>
+    readonly updatedAt: FieldRef<"Lead", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Lead findUnique
+   */
+  export type LeadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter, which Lead to fetch.
+     */
+    where: LeadWhereUniqueInput
+  }
+
+  /**
+   * Lead findUniqueOrThrow
+   */
+  export type LeadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter, which Lead to fetch.
+     */
+    where: LeadWhereUniqueInput
+  }
+
+  /**
+   * Lead findFirst
+   */
+  export type LeadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter, which Lead to fetch.
+     */
+    where?: LeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Leads to fetch.
+     */
+    orderBy?: LeadOrderByWithRelationInput | LeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Leads.
+     */
+    cursor?: LeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Leads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Leads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Leads.
+     */
+    distinct?: LeadScalarFieldEnum | LeadScalarFieldEnum[]
+  }
+
+  /**
+   * Lead findFirstOrThrow
+   */
+  export type LeadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter, which Lead to fetch.
+     */
+    where?: LeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Leads to fetch.
+     */
+    orderBy?: LeadOrderByWithRelationInput | LeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Leads.
+     */
+    cursor?: LeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Leads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Leads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Leads.
+     */
+    distinct?: LeadScalarFieldEnum | LeadScalarFieldEnum[]
+  }
+
+  /**
+   * Lead findMany
+   */
+  export type LeadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter, which Leads to fetch.
+     */
+    where?: LeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Leads to fetch.
+     */
+    orderBy?: LeadOrderByWithRelationInput | LeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Leads.
+     */
+    cursor?: LeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Leads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Leads.
+     */
+    skip?: number
+    distinct?: LeadScalarFieldEnum | LeadScalarFieldEnum[]
+  }
+
+  /**
+   * Lead create
+   */
+  export type LeadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Lead.
+     */
+    data: XOR<LeadCreateInput, LeadUncheckedCreateInput>
+  }
+
+  /**
+   * Lead createMany
+   */
+  export type LeadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Leads.
+     */
+    data: LeadCreateManyInput | LeadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Lead createManyAndReturn
+   */
+  export type LeadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * The data used to create many Leads.
+     */
+    data: LeadCreateManyInput | LeadCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Lead update
+   */
+  export type LeadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Lead.
+     */
+    data: XOR<LeadUpdateInput, LeadUncheckedUpdateInput>
+    /**
+     * Choose, which Lead to update.
+     */
+    where: LeadWhereUniqueInput
+  }
+
+  /**
+   * Lead updateMany
+   */
+  export type LeadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Leads.
+     */
+    data: XOR<LeadUpdateManyMutationInput, LeadUncheckedUpdateManyInput>
+    /**
+     * Filter which Leads to update
+     */
+    where?: LeadWhereInput
+    /**
+     * Limit how many Leads to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Lead updateManyAndReturn
+   */
+  export type LeadUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * The data used to update Leads.
+     */
+    data: XOR<LeadUpdateManyMutationInput, LeadUncheckedUpdateManyInput>
+    /**
+     * Filter which Leads to update
+     */
+    where?: LeadWhereInput
+    /**
+     * Limit how many Leads to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Lead upsert
+   */
+  export type LeadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Lead to update in case it exists.
+     */
+    where: LeadWhereUniqueInput
+    /**
+     * In case the Lead found by the `where` argument doesn't exist, create a new Lead with this data.
+     */
+    create: XOR<LeadCreateInput, LeadUncheckedCreateInput>
+    /**
+     * In case the Lead was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadUpdateInput, LeadUncheckedUpdateInput>
+  }
+
+  /**
+   * Lead delete
+   */
+  export type LeadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
+    /**
+     * Filter which Lead to delete.
+     */
+    where: LeadWhereUniqueInput
+  }
+
+  /**
+   * Lead deleteMany
+   */
+  export type LeadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Leads to delete
+     */
+    where?: LeadWhereInput
+    /**
+     * Limit how many Leads to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Lead without action
+   */
+  export type LeadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Lead
+     */
+    select?: LeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lead
+     */
+    omit?: LeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadInclude<ExtArgs> | null
   }
 
 
@@ -5155,6 +8280,8 @@ export namespace Prisma {
     analyticsEvents?: boolean | Company$analyticsEventsArgs<ExtArgs>
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
+    photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -5222,6 +8349,8 @@ export namespace Prisma {
     analyticsEvents?: boolean | Company$analyticsEventsArgs<ExtArgs>
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
+    photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5238,6 +8367,8 @@ export namespace Prisma {
       analyticsEvents: Prisma.$AnalyticsEventPayload<ExtArgs>[]
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
       productImages: Prisma.$ProductImagePayload<ExtArgs>[]
+      photographySessions: Prisma.$ProductPhotographySessionPayload<ExtArgs>[]
+      documentProcessingJobs: Prisma.$DocumentProcessingJobPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5657,6 +8788,8 @@ export namespace Prisma {
     analyticsEvents<T extends Company$analyticsEventsArgs<ExtArgs> = {}>(args?: Subset<T, Company$analyticsEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chatConversations<T extends Company$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, Company$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productImages<T extends Company$productImagesArgs<ExtArgs> = {}>(args?: Subset<T, Company$productImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    photographySessions<T extends Company$photographySessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$photographySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentProcessingJobs<T extends Company$documentProcessingJobsArgs<ExtArgs> = {}>(args?: Subset<T, Company$documentProcessingJobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6278,6 +9411,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductImageScalarFieldEnum | ProductImageScalarFieldEnum[]
+  }
+
+  /**
+   * Company.photographySessions
+   */
+  export type Company$photographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    where?: ProductPhotographySessionWhereInput
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * Company.documentProcessingJobs
+   */
+  export type Company$documentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    where?: DocumentProcessingJobWhereInput
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
   }
 
   /**
@@ -10890,6 +14071,1120 @@ export namespace Prisma {
 
 
   /**
+   * Model ProductPhotographySession
+   */
+
+  export type AggregateProductPhotographySession = {
+    _count: ProductPhotographySessionCountAggregateOutputType | null
+    _min: ProductPhotographySessionMinAggregateOutputType | null
+    _max: ProductPhotographySessionMaxAggregateOutputType | null
+  }
+
+  export type ProductPhotographySessionMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    style: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPhotographySessionMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    style: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPhotographySessionCountAggregateOutputType = {
+    id: number
+    companyId: number
+    productType: number
+    style: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductPhotographySessionMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductPhotographySessionMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductPhotographySessionCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    style?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductPhotographySessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPhotographySession to aggregate.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductPhotographySessions
+    **/
+    _count?: true | ProductPhotographySessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductPhotographySessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductPhotographySessionMaxAggregateInputType
+  }
+
+  export type GetProductPhotographySessionAggregateType<T extends ProductPhotographySessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductPhotographySession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductPhotographySession[P]>
+      : GetScalarType<T[P], AggregateProductPhotographySession[P]>
+  }
+
+
+
+
+  export type ProductPhotographySessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPhotographySessionWhereInput
+    orderBy?: ProductPhotographySessionOrderByWithAggregationInput | ProductPhotographySessionOrderByWithAggregationInput[]
+    by: ProductPhotographySessionScalarFieldEnum[] | ProductPhotographySessionScalarFieldEnum
+    having?: ProductPhotographySessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductPhotographySessionCountAggregateInputType | true
+    _min?: ProductPhotographySessionMinAggregateInputType
+    _max?: ProductPhotographySessionMaxAggregateInputType
+  }
+
+  export type ProductPhotographySessionGroupByOutputType = {
+    id: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProductPhotographySessionCountAggregateOutputType | null
+    _min: ProductPhotographySessionMinAggregateOutputType | null
+    _max: ProductPhotographySessionMaxAggregateOutputType | null
+  }
+
+  type GetProductPhotographySessionGroupByPayload<T extends ProductPhotographySessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductPhotographySessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductPhotographySessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductPhotographySessionGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductPhotographySessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductPhotographySessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    images?: boolean | ProductPhotographySession$imagesArgs<ExtArgs>
+    _count?: boolean | ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPhotographySession"]>
+
+  export type ProductPhotographySessionSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    style?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductPhotographySessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "productType" | "style" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["productPhotographySession"]>
+  export type ProductPhotographySessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    images?: boolean | ProductPhotographySession$imagesArgs<ExtArgs>
+    _count?: boolean | ProductPhotographySessionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProductPhotographySessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type ProductPhotographySessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductPhotographySessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductPhotographySession"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      images: Prisma.$ProductImagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      productType: string
+      style: string
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productPhotographySession"]>
+    composites: {}
+  }
+
+  type ProductPhotographySessionGetPayload<S extends boolean | null | undefined | ProductPhotographySessionDefaultArgs> = $Result.GetResult<Prisma.$ProductPhotographySessionPayload, S>
+
+  type ProductPhotographySessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductPhotographySessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductPhotographySessionCountAggregateInputType | true
+    }
+
+  export interface ProductPhotographySessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductPhotographySession'], meta: { name: 'ProductPhotographySession' } }
+    /**
+     * Find zero or one ProductPhotographySession that matches the filter.
+     * @param {ProductPhotographySessionFindUniqueArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductPhotographySessionFindUniqueArgs>(args: SelectSubset<T, ProductPhotographySessionFindUniqueArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductPhotographySession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductPhotographySessionFindUniqueOrThrowArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductPhotographySessionFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPhotographySession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindFirstArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductPhotographySessionFindFirstArgs>(args?: SelectSubset<T, ProductPhotographySessionFindFirstArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPhotographySession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindFirstOrThrowArgs} args - Arguments to find a ProductPhotographySession
+     * @example
+     * // Get one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductPhotographySessionFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductPhotographySessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductPhotographySessions
+     * const productPhotographySessions = await prisma.productPhotographySession.findMany()
+     * 
+     * // Get first 10 ProductPhotographySessions
+     * const productPhotographySessions = await prisma.productPhotographySession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductPhotographySessionFindManyArgs>(args?: SelectSubset<T, ProductPhotographySessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductPhotographySession.
+     * @param {ProductPhotographySessionCreateArgs} args - Arguments to create a ProductPhotographySession.
+     * @example
+     * // Create one ProductPhotographySession
+     * const ProductPhotographySession = await prisma.productPhotographySession.create({
+     *   data: {
+     *     // ... data to create a ProductPhotographySession
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductPhotographySessionCreateArgs>(args: SelectSubset<T, ProductPhotographySessionCreateArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductPhotographySessions.
+     * @param {ProductPhotographySessionCreateManyArgs} args - Arguments to create many ProductPhotographySessions.
+     * @example
+     * // Create many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductPhotographySessionCreateManyArgs>(args?: SelectSubset<T, ProductPhotographySessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductPhotographySessions and returns the data saved in the database.
+     * @param {ProductPhotographySessionCreateManyAndReturnArgs} args - Arguments to create many ProductPhotographySessions.
+     * @example
+     * // Create many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductPhotographySessions and only return the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductPhotographySessionCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductPhotographySession.
+     * @param {ProductPhotographySessionDeleteArgs} args - Arguments to delete one ProductPhotographySession.
+     * @example
+     * // Delete one ProductPhotographySession
+     * const ProductPhotographySession = await prisma.productPhotographySession.delete({
+     *   where: {
+     *     // ... filter to delete one ProductPhotographySession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductPhotographySessionDeleteArgs>(args: SelectSubset<T, ProductPhotographySessionDeleteArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductPhotographySession.
+     * @param {ProductPhotographySessionUpdateArgs} args - Arguments to update one ProductPhotographySession.
+     * @example
+     * // Update one ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductPhotographySessionUpdateArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductPhotographySessions.
+     * @param {ProductPhotographySessionDeleteManyArgs} args - Arguments to filter ProductPhotographySessions to delete.
+     * @example
+     * // Delete a few ProductPhotographySessions
+     * const { count } = await prisma.productPhotographySession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductPhotographySessionDeleteManyArgs>(args?: SelectSubset<T, ProductPhotographySessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPhotographySessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductPhotographySessionUpdateManyArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPhotographySessions and returns the data updated in the database.
+     * @param {ProductPhotographySessionUpdateManyAndReturnArgs} args - Arguments to update many ProductPhotographySessions.
+     * @example
+     * // Update many ProductPhotographySessions
+     * const productPhotographySession = await prisma.productPhotographySession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductPhotographySessions and only return the `id`
+     * const productPhotographySessionWithIdOnly = await prisma.productPhotographySession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductPhotographySessionUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductPhotographySession.
+     * @param {ProductPhotographySessionUpsertArgs} args - Arguments to update or create a ProductPhotographySession.
+     * @example
+     * // Update or create a ProductPhotographySession
+     * const productPhotographySession = await prisma.productPhotographySession.upsert({
+     *   create: {
+     *     // ... data to create a ProductPhotographySession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductPhotographySession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductPhotographySessionUpsertArgs>(args: SelectSubset<T, ProductPhotographySessionUpsertArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductPhotographySessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionCountArgs} args - Arguments to filter ProductPhotographySessions to count.
+     * @example
+     * // Count the number of ProductPhotographySessions
+     * const count = await prisma.productPhotographySession.count({
+     *   where: {
+     *     // ... the filter for the ProductPhotographySessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductPhotographySessionCountArgs>(
+      args?: Subset<T, ProductPhotographySessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductPhotographySessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductPhotographySession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductPhotographySessionAggregateArgs>(args: Subset<T, ProductPhotographySessionAggregateArgs>): Prisma.PrismaPromise<GetProductPhotographySessionAggregateType<T>>
+
+    /**
+     * Group by ProductPhotographySession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPhotographySessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductPhotographySessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductPhotographySessionGroupByArgs['orderBy'] }
+        : { orderBy?: ProductPhotographySessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductPhotographySessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductPhotographySessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductPhotographySession model
+   */
+  readonly fields: ProductPhotographySessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductPhotographySession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductPhotographySessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    images<T extends ProductPhotographySession$imagesArgs<ExtArgs> = {}>(args?: Subset<T, ProductPhotographySession$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductPhotographySession model
+   */
+  interface ProductPhotographySessionFieldRefs {
+    readonly id: FieldRef<"ProductPhotographySession", 'String'>
+    readonly companyId: FieldRef<"ProductPhotographySession", 'String'>
+    readonly productType: FieldRef<"ProductPhotographySession", 'String'>
+    readonly style: FieldRef<"ProductPhotographySession", 'String'>
+    readonly status: FieldRef<"ProductPhotographySession", 'String'>
+    readonly createdAt: FieldRef<"ProductPhotographySession", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductPhotographySession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductPhotographySession findUnique
+   */
+  export type ProductPhotographySessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession findUniqueOrThrow
+   */
+  export type ProductPhotographySessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession findFirst
+   */
+  export type ProductPhotographySessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPhotographySessions.
+     */
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession findFirstOrThrow
+   */
+  export type ProductPhotographySessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySession to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPhotographySessions.
+     */
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession findMany
+   */
+  export type ProductPhotographySessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPhotographySessions to fetch.
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPhotographySessions to fetch.
+     */
+    orderBy?: ProductPhotographySessionOrderByWithRelationInput | ProductPhotographySessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductPhotographySessions.
+     */
+    cursor?: ProductPhotographySessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPhotographySessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPhotographySessions.
+     */
+    skip?: number
+    distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession create
+   */
+  export type ProductPhotographySessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductPhotographySession.
+     */
+    data: XOR<ProductPhotographySessionCreateInput, ProductPhotographySessionUncheckedCreateInput>
+  }
+
+  /**
+   * ProductPhotographySession createMany
+   */
+  export type ProductPhotographySessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductPhotographySessions.
+     */
+    data: ProductPhotographySessionCreateManyInput | ProductPhotographySessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductPhotographySession createManyAndReturn
+   */
+  export type ProductPhotographySessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductPhotographySessions.
+     */
+    data: ProductPhotographySessionCreateManyInput | ProductPhotographySessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySession update
+   */
+  export type ProductPhotographySessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductPhotographySession.
+     */
+    data: XOR<ProductPhotographySessionUpdateInput, ProductPhotographySessionUncheckedUpdateInput>
+    /**
+     * Choose, which ProductPhotographySession to update.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession updateMany
+   */
+  export type ProductPhotographySessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductPhotographySessions.
+     */
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPhotographySessions to update
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPhotographySession updateManyAndReturn
+   */
+  export type ProductPhotographySessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductPhotographySessions.
+     */
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPhotographySessions to update
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPhotographySession upsert
+   */
+  export type ProductPhotographySessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductPhotographySession to update in case it exists.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+    /**
+     * In case the ProductPhotographySession found by the `where` argument doesn't exist, create a new ProductPhotographySession with this data.
+     */
+    create: XOR<ProductPhotographySessionCreateInput, ProductPhotographySessionUncheckedCreateInput>
+    /**
+     * In case the ProductPhotographySession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductPhotographySessionUpdateInput, ProductPhotographySessionUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductPhotographySession delete
+   */
+  export type ProductPhotographySessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+    /**
+     * Filter which ProductPhotographySession to delete.
+     */
+    where: ProductPhotographySessionWhereUniqueInput
+  }
+
+  /**
+   * ProductPhotographySession deleteMany
+   */
+  export type ProductPhotographySessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPhotographySessions to delete
+     */
+    where?: ProductPhotographySessionWhereInput
+    /**
+     * Limit how many ProductPhotographySessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPhotographySession.images
+   */
+  export type ProductPhotographySession$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductImage
+     */
+    select?: ProductImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductImage
+     */
+    omit?: ProductImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductImageInclude<ExtArgs> | null
+    where?: ProductImageWhereInput
+    orderBy?: ProductImageOrderByWithRelationInput | ProductImageOrderByWithRelationInput[]
+    cursor?: ProductImageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductImageScalarFieldEnum | ProductImageScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPhotographySession without action
+   */
+  export type ProductPhotographySessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPhotographySession
+     */
+    select?: ProductPhotographySessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPhotographySession
+     */
+    omit?: ProductPhotographySessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPhotographySessionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ProductImage
    */
 
@@ -10901,66 +15196,90 @@ export namespace Prisma {
 
   export type ProductImageMinAggregateOutputType = {
     id: string | null
+    sessionId: string | null
     companyId: string | null
     originalUrl: string | null
     style: string | null
     background: string | null
+    prompt: string | null
     status: string | null
+    isSelected: boolean | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type ProductImageMaxAggregateOutputType = {
     id: string | null
+    sessionId: string | null
     companyId: string | null
     originalUrl: string | null
     style: string | null
     background: string | null
+    prompt: string | null
     status: string | null
+    isSelected: boolean | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type ProductImageCountAggregateOutputType = {
     id: number
+    sessionId: number
     companyId: number
     originalUrl: number
     generatedUrls: number
     style: number
     background: number
+    prompt: number
     status: number
+    isSelected: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
 
   export type ProductImageMinAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type ProductImageMaxAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type ProductImageCountAggregateInputType = {
     id?: true
+    sessionId?: true
     companyId?: true
     originalUrl?: true
     generatedUrls?: true
     style?: true
     background?: true
+    prompt?: true
     status?: true
+    isSelected?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -11038,13 +15357,17 @@ export namespace Prisma {
 
   export type ProductImageGroupByOutputType = {
     id: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls: string[]
     style: string
     background: string
+    prompt: string | null
     status: string
+    isSelected: boolean
     createdAt: Date
+    updatedAt: Date
     _count: ProductImageCountAggregateOutputType | null
     _min: ProductImageMinAggregateOutputType | null
     _max: ProductImageMaxAggregateOutputType | null
@@ -11066,76 +15389,103 @@ export namespace Prisma {
 
   export type ProductImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productImage"]>
 
   export type ProductImageSelectScalar = {
     id?: boolean
+    sessionId?: boolean
     companyId?: boolean
     originalUrl?: boolean
     generatedUrls?: boolean
     style?: boolean
     background?: boolean
+    prompt?: boolean
     status?: boolean
+    isSelected?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type ProductImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "originalUrl" | "generatedUrls" | "style" | "background" | "status" | "createdAt", ExtArgs["result"]["productImage"]>
+  export type ProductImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sessionId" | "companyId" | "originalUrl" | "generatedUrls" | "style" | "background" | "prompt" | "status" | "isSelected" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
   export type ProductImageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
   export type ProductImageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
   export type ProductImageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductPhotographySessionDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
 
   export type $ProductImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProductImage"
     objects: {
+      session: Prisma.$ProductPhotographySessionPayload<ExtArgs>
       company: Prisma.$CompanyPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      sessionId: string
       companyId: string
       originalUrl: string
       generatedUrls: string[]
       style: string
       background: string
+      prompt: string | null
       status: string
+      isSelected: boolean
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["productImage"]>
     composites: {}
   }
@@ -11530,6 +15880,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    session<T extends ProductPhotographySessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductPhotographySessionDefaultArgs<ExtArgs>>): Prisma__ProductPhotographySessionClient<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -11561,13 +15912,17 @@ export namespace Prisma {
    */
   interface ProductImageFieldRefs {
     readonly id: FieldRef<"ProductImage", 'String'>
+    readonly sessionId: FieldRef<"ProductImage", 'String'>
     readonly companyId: FieldRef<"ProductImage", 'String'>
     readonly originalUrl: FieldRef<"ProductImage", 'String'>
     readonly generatedUrls: FieldRef<"ProductImage", 'String[]'>
     readonly style: FieldRef<"ProductImage", 'String'>
     readonly background: FieldRef<"ProductImage", 'String'>
+    readonly prompt: FieldRef<"ProductImage", 'String'>
     readonly status: FieldRef<"ProductImage", 'String'>
+    readonly isSelected: FieldRef<"ProductImage", 'Boolean'>
     readonly createdAt: FieldRef<"ProductImage", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductImage", 'DateTime'>
   }
     
 
@@ -11983,6 +16338,2247 @@ export namespace Prisma {
 
 
   /**
+   * Model DocumentProcessingJob
+   */
+
+  export type AggregateDocumentProcessingJob = {
+    _count: DocumentProcessingJobCountAggregateOutputType | null
+    _min: DocumentProcessingJobMinAggregateOutputType | null
+    _max: DocumentProcessingJobMaxAggregateOutputType | null
+  }
+
+  export type DocumentProcessingJobMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    filePath: string | null
+    fileName: string | null
+    fileType: string | null
+    status: string | null
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentProcessingJobMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    filePath: string | null
+    fileName: string | null
+    fileType: string | null
+    status: string | null
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentProcessingJobCountAggregateOutputType = {
+    id: number
+    companyId: number
+    userId: number
+    filePath: number
+    fileName: number
+    fileType: number
+    status: number
+    error: number
+    vectorStoreId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DocumentProcessingJobMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentProcessingJobMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentProcessingJobCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    filePath?: true
+    fileName?: true
+    fileType?: true
+    status?: true
+    error?: true
+    vectorStoreId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DocumentProcessingJobAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentProcessingJob to aggregate.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentProcessingJobs
+    **/
+    _count?: true | DocumentProcessingJobCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentProcessingJobMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentProcessingJobMaxAggregateInputType
+  }
+
+  export type GetDocumentProcessingJobAggregateType<T extends DocumentProcessingJobAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentProcessingJob]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentProcessingJob[P]>
+      : GetScalarType<T[P], AggregateDocumentProcessingJob[P]>
+  }
+
+
+
+
+  export type DocumentProcessingJobGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentProcessingJobWhereInput
+    orderBy?: DocumentProcessingJobOrderByWithAggregationInput | DocumentProcessingJobOrderByWithAggregationInput[]
+    by: DocumentProcessingJobScalarFieldEnum[] | DocumentProcessingJobScalarFieldEnum
+    having?: DocumentProcessingJobScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentProcessingJobCountAggregateInputType | true
+    _min?: DocumentProcessingJobMinAggregateInputType
+    _max?: DocumentProcessingJobMaxAggregateInputType
+  }
+
+  export type DocumentProcessingJobGroupByOutputType = {
+    id: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error: string | null
+    vectorStoreId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DocumentProcessingJobCountAggregateOutputType | null
+    _min: DocumentProcessingJobMinAggregateOutputType | null
+    _max: DocumentProcessingJobMaxAggregateOutputType | null
+  }
+
+  type GetDocumentProcessingJobGroupByPayload<T extends DocumentProcessingJobGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentProcessingJobGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentProcessingJobGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentProcessingJobGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentProcessingJobGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentProcessingJobSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentProcessingJob"]>
+
+  export type DocumentProcessingJobSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    filePath?: boolean
+    fileName?: boolean
+    fileType?: boolean
+    status?: boolean
+    error?: boolean
+    vectorStoreId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DocumentProcessingJobOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "userId" | "filePath" | "fileName" | "fileType" | "status" | "error" | "vectorStoreId" | "createdAt" | "updatedAt", ExtArgs["result"]["documentProcessingJob"]>
+  export type DocumentProcessingJobInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DocumentProcessingJobIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DocumentProcessingJobIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $DocumentProcessingJobPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentProcessingJob"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      userId: string
+      filePath: string
+      fileName: string
+      fileType: string
+      status: string
+      error: string | null
+      vectorStoreId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["documentProcessingJob"]>
+    composites: {}
+  }
+
+  type DocumentProcessingJobGetPayload<S extends boolean | null | undefined | DocumentProcessingJobDefaultArgs> = $Result.GetResult<Prisma.$DocumentProcessingJobPayload, S>
+
+  type DocumentProcessingJobCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentProcessingJobFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentProcessingJobCountAggregateInputType | true
+    }
+
+  export interface DocumentProcessingJobDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentProcessingJob'], meta: { name: 'DocumentProcessingJob' } }
+    /**
+     * Find zero or one DocumentProcessingJob that matches the filter.
+     * @param {DocumentProcessingJobFindUniqueArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentProcessingJobFindUniqueArgs>(args: SelectSubset<T, DocumentProcessingJobFindUniqueArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentProcessingJob that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentProcessingJobFindUniqueOrThrowArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentProcessingJobFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentProcessingJob that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindFirstArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentProcessingJobFindFirstArgs>(args?: SelectSubset<T, DocumentProcessingJobFindFirstArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentProcessingJob that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindFirstOrThrowArgs} args - Arguments to find a DocumentProcessingJob
+     * @example
+     * // Get one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentProcessingJobFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentProcessingJobs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentProcessingJobs
+     * const documentProcessingJobs = await prisma.documentProcessingJob.findMany()
+     * 
+     * // Get first 10 DocumentProcessingJobs
+     * const documentProcessingJobs = await prisma.documentProcessingJob.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentProcessingJobFindManyArgs>(args?: SelectSubset<T, DocumentProcessingJobFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentProcessingJob.
+     * @param {DocumentProcessingJobCreateArgs} args - Arguments to create a DocumentProcessingJob.
+     * @example
+     * // Create one DocumentProcessingJob
+     * const DocumentProcessingJob = await prisma.documentProcessingJob.create({
+     *   data: {
+     *     // ... data to create a DocumentProcessingJob
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentProcessingJobCreateArgs>(args: SelectSubset<T, DocumentProcessingJobCreateArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentProcessingJobs.
+     * @param {DocumentProcessingJobCreateManyArgs} args - Arguments to create many DocumentProcessingJobs.
+     * @example
+     * // Create many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentProcessingJobCreateManyArgs>(args?: SelectSubset<T, DocumentProcessingJobCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentProcessingJobs and returns the data saved in the database.
+     * @param {DocumentProcessingJobCreateManyAndReturnArgs} args - Arguments to create many DocumentProcessingJobs.
+     * @example
+     * // Create many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentProcessingJobs and only return the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentProcessingJobCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentProcessingJob.
+     * @param {DocumentProcessingJobDeleteArgs} args - Arguments to delete one DocumentProcessingJob.
+     * @example
+     * // Delete one DocumentProcessingJob
+     * const DocumentProcessingJob = await prisma.documentProcessingJob.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentProcessingJob
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentProcessingJobDeleteArgs>(args: SelectSubset<T, DocumentProcessingJobDeleteArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentProcessingJob.
+     * @param {DocumentProcessingJobUpdateArgs} args - Arguments to update one DocumentProcessingJob.
+     * @example
+     * // Update one DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentProcessingJobUpdateArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentProcessingJobs.
+     * @param {DocumentProcessingJobDeleteManyArgs} args - Arguments to filter DocumentProcessingJobs to delete.
+     * @example
+     * // Delete a few DocumentProcessingJobs
+     * const { count } = await prisma.documentProcessingJob.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentProcessingJobDeleteManyArgs>(args?: SelectSubset<T, DocumentProcessingJobDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentProcessingJobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentProcessingJobUpdateManyArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentProcessingJobs and returns the data updated in the database.
+     * @param {DocumentProcessingJobUpdateManyAndReturnArgs} args - Arguments to update many DocumentProcessingJobs.
+     * @example
+     * // Update many DocumentProcessingJobs
+     * const documentProcessingJob = await prisma.documentProcessingJob.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentProcessingJobs and only return the `id`
+     * const documentProcessingJobWithIdOnly = await prisma.documentProcessingJob.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentProcessingJobUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentProcessingJob.
+     * @param {DocumentProcessingJobUpsertArgs} args - Arguments to update or create a DocumentProcessingJob.
+     * @example
+     * // Update or create a DocumentProcessingJob
+     * const documentProcessingJob = await prisma.documentProcessingJob.upsert({
+     *   create: {
+     *     // ... data to create a DocumentProcessingJob
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentProcessingJob we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentProcessingJobUpsertArgs>(args: SelectSubset<T, DocumentProcessingJobUpsertArgs<ExtArgs>>): Prisma__DocumentProcessingJobClient<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentProcessingJobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobCountArgs} args - Arguments to filter DocumentProcessingJobs to count.
+     * @example
+     * // Count the number of DocumentProcessingJobs
+     * const count = await prisma.documentProcessingJob.count({
+     *   where: {
+     *     // ... the filter for the DocumentProcessingJobs we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentProcessingJobCountArgs>(
+      args?: Subset<T, DocumentProcessingJobCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentProcessingJobCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentProcessingJob.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentProcessingJobAggregateArgs>(args: Subset<T, DocumentProcessingJobAggregateArgs>): Prisma.PrismaPromise<GetDocumentProcessingJobAggregateType<T>>
+
+    /**
+     * Group by DocumentProcessingJob.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentProcessingJobGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentProcessingJobGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentProcessingJobGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentProcessingJobGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentProcessingJobGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentProcessingJobGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentProcessingJob model
+   */
+  readonly fields: DocumentProcessingJobFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentProcessingJob.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentProcessingJobClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentProcessingJob model
+   */
+  interface DocumentProcessingJobFieldRefs {
+    readonly id: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly companyId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly userId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly filePath: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly fileName: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly fileType: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly status: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly error: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly vectorStoreId: FieldRef<"DocumentProcessingJob", 'String'>
+    readonly createdAt: FieldRef<"DocumentProcessingJob", 'DateTime'>
+    readonly updatedAt: FieldRef<"DocumentProcessingJob", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentProcessingJob findUnique
+   */
+  export type DocumentProcessingJobFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob findUniqueOrThrow
+   */
+  export type DocumentProcessingJobFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob findFirst
+   */
+  export type DocumentProcessingJobFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentProcessingJobs.
+     */
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob findFirstOrThrow
+   */
+  export type DocumentProcessingJobFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJob to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentProcessingJobs.
+     */
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob findMany
+   */
+  export type DocumentProcessingJobFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentProcessingJobs to fetch.
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentProcessingJobs to fetch.
+     */
+    orderBy?: DocumentProcessingJobOrderByWithRelationInput | DocumentProcessingJobOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentProcessingJobs.
+     */
+    cursor?: DocumentProcessingJobWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentProcessingJobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentProcessingJobs.
+     */
+    skip?: number
+    distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentProcessingJob create
+   */
+  export type DocumentProcessingJobCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentProcessingJob.
+     */
+    data: XOR<DocumentProcessingJobCreateInput, DocumentProcessingJobUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentProcessingJob createMany
+   */
+  export type DocumentProcessingJobCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentProcessingJobs.
+     */
+    data: DocumentProcessingJobCreateManyInput | DocumentProcessingJobCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentProcessingJob createManyAndReturn
+   */
+  export type DocumentProcessingJobCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentProcessingJobs.
+     */
+    data: DocumentProcessingJobCreateManyInput | DocumentProcessingJobCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentProcessingJob update
+   */
+  export type DocumentProcessingJobUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentProcessingJob.
+     */
+    data: XOR<DocumentProcessingJobUpdateInput, DocumentProcessingJobUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentProcessingJob to update.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob updateMany
+   */
+  export type DocumentProcessingJobUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentProcessingJobs.
+     */
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentProcessingJobs to update
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentProcessingJob updateManyAndReturn
+   */
+  export type DocumentProcessingJobUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentProcessingJobs.
+     */
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentProcessingJobs to update
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentProcessingJob upsert
+   */
+  export type DocumentProcessingJobUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentProcessingJob to update in case it exists.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+    /**
+     * In case the DocumentProcessingJob found by the `where` argument doesn't exist, create a new DocumentProcessingJob with this data.
+     */
+    create: XOR<DocumentProcessingJobCreateInput, DocumentProcessingJobUncheckedCreateInput>
+    /**
+     * In case the DocumentProcessingJob was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentProcessingJobUpdateInput, DocumentProcessingJobUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentProcessingJob delete
+   */
+  export type DocumentProcessingJobDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentProcessingJob to delete.
+     */
+    where: DocumentProcessingJobWhereUniqueInput
+  }
+
+  /**
+   * DocumentProcessingJob deleteMany
+   */
+  export type DocumentProcessingJobDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentProcessingJobs to delete
+     */
+    where?: DocumentProcessingJobWhereInput
+    /**
+     * Limit how many DocumentProcessingJobs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentProcessingJob without action
+   */
+  export type DocumentProcessingJobDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentProcessingJob
+     */
+    select?: DocumentProcessingJobSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentProcessingJob
+     */
+    omit?: DocumentProcessingJobOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentProcessingJobInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DocumentChunk
+   */
+
+  export type AggregateDocumentChunk = {
+    _count: DocumentChunkCountAggregateOutputType | null
+    _avg: DocumentChunkAvgAggregateOutputType | null
+    _sum: DocumentChunkSumAggregateOutputType | null
+    _min: DocumentChunkMinAggregateOutputType | null
+    _max: DocumentChunkMaxAggregateOutputType | null
+  }
+
+  export type DocumentChunkAvgAggregateOutputType = {
+    embedding: number | null
+  }
+
+  export type DocumentChunkSumAggregateOutputType = {
+    embedding: number[]
+  }
+
+  export type DocumentChunkMinAggregateOutputType = {
+    id: string | null
+    documentId: string | null
+    content: string | null
+    createdAt: Date | null
+  }
+
+  export type DocumentChunkMaxAggregateOutputType = {
+    id: string | null
+    documentId: string | null
+    content: string | null
+    createdAt: Date | null
+  }
+
+  export type DocumentChunkCountAggregateOutputType = {
+    id: number
+    documentId: number
+    content: number
+    embedding: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type DocumentChunkAvgAggregateInputType = {
+    embedding?: true
+  }
+
+  export type DocumentChunkSumAggregateInputType = {
+    embedding?: true
+  }
+
+  export type DocumentChunkMinAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    createdAt?: true
+  }
+
+  export type DocumentChunkMaxAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    createdAt?: true
+  }
+
+  export type DocumentChunkCountAggregateInputType = {
+    id?: true
+    documentId?: true
+    content?: true
+    embedding?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type DocumentChunkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentChunk to aggregate.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentChunks
+    **/
+    _count?: true | DocumentChunkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DocumentChunkAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DocumentChunkSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentChunkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentChunkMaxAggregateInputType
+  }
+
+  export type GetDocumentChunkAggregateType<T extends DocumentChunkAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentChunk]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentChunk[P]>
+      : GetScalarType<T[P], AggregateDocumentChunk[P]>
+  }
+
+
+
+
+  export type DocumentChunkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentChunkWhereInput
+    orderBy?: DocumentChunkOrderByWithAggregationInput | DocumentChunkOrderByWithAggregationInput[]
+    by: DocumentChunkScalarFieldEnum[] | DocumentChunkScalarFieldEnum
+    having?: DocumentChunkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentChunkCountAggregateInputType | true
+    _avg?: DocumentChunkAvgAggregateInputType
+    _sum?: DocumentChunkSumAggregateInputType
+    _min?: DocumentChunkMinAggregateInputType
+    _max?: DocumentChunkMaxAggregateInputType
+  }
+
+  export type DocumentChunkGroupByOutputType = {
+    id: string
+    documentId: string
+    content: string
+    embedding: number[]
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: DocumentChunkCountAggregateOutputType | null
+    _avg: DocumentChunkAvgAggregateOutputType | null
+    _sum: DocumentChunkSumAggregateOutputType | null
+    _min: DocumentChunkMinAggregateOutputType | null
+    _max: DocumentChunkMaxAggregateOutputType | null
+  }
+
+  type GetDocumentChunkGroupByPayload<T extends DocumentChunkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentChunkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentChunkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentChunkGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentChunkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentChunkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentChunk"]>
+
+  export type DocumentChunkSelectScalar = {
+    id?: boolean
+    documentId?: boolean
+    content?: boolean
+    embedding?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type DocumentChunkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "documentId" | "content" | "embedding" | "metadata" | "createdAt", ExtArgs["result"]["documentChunk"]>
+  export type DocumentChunkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type DocumentChunkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+  export type DocumentChunkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    document?: boolean | DocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $DocumentChunkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentChunk"
+    objects: {
+      document: Prisma.$DocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      documentId: string
+      content: string
+      embedding: number[]
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["documentChunk"]>
+    composites: {}
+  }
+
+  type DocumentChunkGetPayload<S extends boolean | null | undefined | DocumentChunkDefaultArgs> = $Result.GetResult<Prisma.$DocumentChunkPayload, S>
+
+  type DocumentChunkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentChunkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentChunkCountAggregateInputType | true
+    }
+
+  export interface DocumentChunkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentChunk'], meta: { name: 'DocumentChunk' } }
+    /**
+     * Find zero or one DocumentChunk that matches the filter.
+     * @param {DocumentChunkFindUniqueArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentChunkFindUniqueArgs>(args: SelectSubset<T, DocumentChunkFindUniqueArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentChunk that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentChunkFindUniqueOrThrowArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentChunkFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentChunkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentChunk that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindFirstArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentChunkFindFirstArgs>(args?: SelectSubset<T, DocumentChunkFindFirstArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentChunk that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindFirstOrThrowArgs} args - Arguments to find a DocumentChunk
+     * @example
+     * // Get one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentChunkFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentChunkFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentChunks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentChunks
+     * const documentChunks = await prisma.documentChunk.findMany()
+     * 
+     * // Get first 10 DocumentChunks
+     * const documentChunks = await prisma.documentChunk.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentChunkFindManyArgs>(args?: SelectSubset<T, DocumentChunkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentChunk.
+     * @param {DocumentChunkCreateArgs} args - Arguments to create a DocumentChunk.
+     * @example
+     * // Create one DocumentChunk
+     * const DocumentChunk = await prisma.documentChunk.create({
+     *   data: {
+     *     // ... data to create a DocumentChunk
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentChunkCreateArgs>(args: SelectSubset<T, DocumentChunkCreateArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentChunks.
+     * @param {DocumentChunkCreateManyArgs} args - Arguments to create many DocumentChunks.
+     * @example
+     * // Create many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentChunkCreateManyArgs>(args?: SelectSubset<T, DocumentChunkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentChunks and returns the data saved in the database.
+     * @param {DocumentChunkCreateManyAndReturnArgs} args - Arguments to create many DocumentChunks.
+     * @example
+     * // Create many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentChunks and only return the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentChunkCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentChunkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentChunk.
+     * @param {DocumentChunkDeleteArgs} args - Arguments to delete one DocumentChunk.
+     * @example
+     * // Delete one DocumentChunk
+     * const DocumentChunk = await prisma.documentChunk.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentChunk
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentChunkDeleteArgs>(args: SelectSubset<T, DocumentChunkDeleteArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentChunk.
+     * @param {DocumentChunkUpdateArgs} args - Arguments to update one DocumentChunk.
+     * @example
+     * // Update one DocumentChunk
+     * const documentChunk = await prisma.documentChunk.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentChunkUpdateArgs>(args: SelectSubset<T, DocumentChunkUpdateArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentChunks.
+     * @param {DocumentChunkDeleteManyArgs} args - Arguments to filter DocumentChunks to delete.
+     * @example
+     * // Delete a few DocumentChunks
+     * const { count } = await prisma.documentChunk.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentChunkDeleteManyArgs>(args?: SelectSubset<T, DocumentChunkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentChunks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentChunkUpdateManyArgs>(args: SelectSubset<T, DocumentChunkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentChunks and returns the data updated in the database.
+     * @param {DocumentChunkUpdateManyAndReturnArgs} args - Arguments to update many DocumentChunks.
+     * @example
+     * // Update many DocumentChunks
+     * const documentChunk = await prisma.documentChunk.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentChunks and only return the `id`
+     * const documentChunkWithIdOnly = await prisma.documentChunk.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentChunkUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentChunkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentChunk.
+     * @param {DocumentChunkUpsertArgs} args - Arguments to update or create a DocumentChunk.
+     * @example
+     * // Update or create a DocumentChunk
+     * const documentChunk = await prisma.documentChunk.upsert({
+     *   create: {
+     *     // ... data to create a DocumentChunk
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentChunk we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentChunkUpsertArgs>(args: SelectSubset<T, DocumentChunkUpsertArgs<ExtArgs>>): Prisma__DocumentChunkClient<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentChunks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkCountArgs} args - Arguments to filter DocumentChunks to count.
+     * @example
+     * // Count the number of DocumentChunks
+     * const count = await prisma.documentChunk.count({
+     *   where: {
+     *     // ... the filter for the DocumentChunks we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentChunkCountArgs>(
+      args?: Subset<T, DocumentChunkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentChunkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentChunk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentChunkAggregateArgs>(args: Subset<T, DocumentChunkAggregateArgs>): Prisma.PrismaPromise<GetDocumentChunkAggregateType<T>>
+
+    /**
+     * Group by DocumentChunk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentChunkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentChunkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentChunkGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentChunkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentChunkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentChunkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentChunk model
+   */
+  readonly fields: DocumentChunkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentChunk.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentChunkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    document<T extends DocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentDefaultArgs<ExtArgs>>): Prisma__DocumentClient<$Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentChunk model
+   */
+  interface DocumentChunkFieldRefs {
+    readonly id: FieldRef<"DocumentChunk", 'String'>
+    readonly documentId: FieldRef<"DocumentChunk", 'String'>
+    readonly content: FieldRef<"DocumentChunk", 'String'>
+    readonly embedding: FieldRef<"DocumentChunk", 'Float[]'>
+    readonly metadata: FieldRef<"DocumentChunk", 'Json'>
+    readonly createdAt: FieldRef<"DocumentChunk", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentChunk findUnique
+   */
+  export type DocumentChunkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk findUniqueOrThrow
+   */
+  export type DocumentChunkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk findFirst
+   */
+  export type DocumentChunkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentChunks.
+     */
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk findFirstOrThrow
+   */
+  export type DocumentChunkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunk to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentChunks.
+     */
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk findMany
+   */
+  export type DocumentChunkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentChunks to fetch.
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentChunks to fetch.
+     */
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentChunks.
+     */
+    cursor?: DocumentChunkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentChunks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentChunks.
+     */
+    skip?: number
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentChunk create
+   */
+  export type DocumentChunkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentChunk.
+     */
+    data: XOR<DocumentChunkCreateInput, DocumentChunkUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentChunk createMany
+   */
+  export type DocumentChunkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentChunks.
+     */
+    data: DocumentChunkCreateManyInput | DocumentChunkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentChunk createManyAndReturn
+   */
+  export type DocumentChunkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentChunks.
+     */
+    data: DocumentChunkCreateManyInput | DocumentChunkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentChunk update
+   */
+  export type DocumentChunkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentChunk.
+     */
+    data: XOR<DocumentChunkUpdateInput, DocumentChunkUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentChunk to update.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk updateMany
+   */
+  export type DocumentChunkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentChunks.
+     */
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentChunks to update
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentChunk updateManyAndReturn
+   */
+  export type DocumentChunkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentChunks.
+     */
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentChunks to update
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentChunk upsert
+   */
+  export type DocumentChunkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentChunk to update in case it exists.
+     */
+    where: DocumentChunkWhereUniqueInput
+    /**
+     * In case the DocumentChunk found by the `where` argument doesn't exist, create a new DocumentChunk with this data.
+     */
+    create: XOR<DocumentChunkCreateInput, DocumentChunkUncheckedCreateInput>
+    /**
+     * In case the DocumentChunk was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentChunkUpdateInput, DocumentChunkUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentChunk delete
+   */
+  export type DocumentChunkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentChunk to delete.
+     */
+    where: DocumentChunkWhereUniqueInput
+  }
+
+  /**
+   * DocumentChunk deleteMany
+   */
+  export type DocumentChunkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentChunks to delete
+     */
+    where?: DocumentChunkWhereInput
+    /**
+     * Limit how many DocumentChunks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentChunk without action
+   */
+  export type DocumentChunkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Document
    */
 
@@ -12000,7 +18596,9 @@ export namespace Prisma {
     fileType: string | null
     content: string | null
     status: string | null
+    vectorStoreId: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type DocumentMaxAggregateOutputType = {
@@ -12011,7 +18609,9 @@ export namespace Prisma {
     fileType: string | null
     content: string | null
     status: string | null
+    vectorStoreId: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type DocumentCountAggregateOutputType = {
@@ -12022,7 +18622,9 @@ export namespace Prisma {
     fileType: number
     content: number
     status: number
+    vectorStoreId: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -12035,7 +18637,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type DocumentMaxAggregateInputType = {
@@ -12046,7 +18650,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type DocumentCountAggregateInputType = {
@@ -12057,7 +18663,9 @@ export namespace Prisma {
     fileType?: true
     content?: true
     status?: true
+    vectorStoreId?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -12141,7 +18749,9 @@ export namespace Prisma {
     fileType: string
     content: string | null
     status: string
+    vectorStoreId: string | null
     createdAt: Date
+    updatedAt: Date
     _count: DocumentCountAggregateOutputType | null
     _min: DocumentMinAggregateOutputType | null
     _max: DocumentMaxAggregateOutputType | null
@@ -12169,8 +18779,12 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    chunks?: boolean | Document$chunksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
   export type DocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -12181,7 +18795,9 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
@@ -12193,7 +18809,9 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["document"]>
 
@@ -12205,12 +18823,16 @@ export namespace Prisma {
     fileType?: boolean
     content?: boolean
     status?: boolean
+    vectorStoreId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "name" | "fileUrl" | "fileType" | "content" | "status" | "createdAt", ExtArgs["result"]["document"]>
+  export type DocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "name" | "fileUrl" | "fileType" | "content" | "status" | "vectorStoreId" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
   export type DocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    chunks?: boolean | Document$chunksArgs<ExtArgs>
+    _count?: boolean | DocumentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -12223,6 +18845,7 @@ export namespace Prisma {
     name: "Document"
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs>
+      chunks: Prisma.$DocumentChunkPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12232,7 +18855,9 @@ export namespace Prisma {
       fileType: string
       content: string | null
       status: string
+      vectorStoreId: string | null
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["document"]>
     composites: {}
   }
@@ -12628,6 +19253,7 @@ export namespace Prisma {
   export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    chunks<T extends Document$chunksArgs<ExtArgs> = {}>(args?: Subset<T, Document$chunksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12664,7 +19290,9 @@ export namespace Prisma {
     readonly fileType: FieldRef<"Document", 'String'>
     readonly content: FieldRef<"Document", 'String'>
     readonly status: FieldRef<"Document", 'String'>
+    readonly vectorStoreId: FieldRef<"Document", 'String'>
     readonly createdAt: FieldRef<"Document", 'DateTime'>
+    readonly updatedAt: FieldRef<"Document", 'DateTime'>
   }
     
 
@@ -13058,6 +19686,30 @@ export namespace Prisma {
      * Limit how many Documents to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Document.chunks
+   */
+  export type Document$chunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentChunk
+     */
+    select?: DocumentChunkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentChunk
+     */
+    omit?: DocumentChunkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentChunkInclude<ExtArgs> | null
+    where?: DocumentChunkWhereInput
+    orderBy?: DocumentChunkOrderByWithRelationInput | DocumentChunkOrderByWithRelationInput[]
+    cursor?: DocumentChunkWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentChunkScalarFieldEnum | DocumentChunkScalarFieldEnum[]
   }
 
   /**
@@ -17450,6 +24102,7 @@ export namespace Prisma {
 
 
   /**
+<<<<<<< HEAD
    * Model SocialConnection
    */
 
@@ -17520,10 +24173,75 @@ export namespace Prisma {
     lastDemographicsFetch: number
     createdAt: number
     updatedAt: number
+=======
+   * Model Account
+   */
+
+  export type AggregateAccount = {
+    _count: AccountCountAggregateOutputType | null
+    _avg: AccountAvgAggregateOutputType | null
+    _sum: AccountSumAggregateOutputType | null
+    _min: AccountMinAggregateOutputType | null
+    _max: AccountMaxAggregateOutputType | null
+  }
+
+  export type AccountAvgAggregateOutputType = {
+    expires_at: number | null
+  }
+
+  export type AccountSumAggregateOutputType = {
+    expires_at: number | null
+  }
+
+  export type AccountMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: string | null
+    provider: string | null
+    providerAccountId: string | null
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
+  }
+
+  export type AccountMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: string | null
+    provider: string | null
+    providerAccountId: string | null
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
+  }
+
+  export type AccountCountAggregateOutputType = {
+    id: number
+    userId: number
+    type: number
+    provider: number
+    providerAccountId: number
+    refresh_token: number
+    access_token: number
+    expires_at: number
+    token_type: number
+    scope: number
+    id_token: number
+    session_state: number
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     _all: number
   }
 
 
+<<<<<<< HEAD
   export type SocialConnectionMinAggregateInputType = {
     id?: true
     userId?: true
@@ -17599,41 +24317,143 @@ export namespace Prisma {
      * Determine the order of SocialConnections to fetch.
      */
     orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+=======
+  export type AccountAvgAggregateInputType = {
+    expires_at?: true
+  }
+
+  export type AccountSumAggregateInputType = {
+    expires_at?: true
+  }
+
+  export type AccountMinAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    provider?: true
+    providerAccountId?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
+  }
+
+  export type AccountMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    provider?: true
+    providerAccountId?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
+  }
+
+  export type AccountCountAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    provider?: true
+    providerAccountId?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
+    _all?: true
+  }
+
+  export type AccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Account to aggregate.
+     */
+    where?: AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accounts to fetch.
+     */
+    orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
+<<<<<<< HEAD
     cursor?: SocialConnectionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` SocialConnections from the position of the cursor.
+=======
+    cursor?: AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accounts from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` SocialConnections.
+=======
+     * Skip the first `n` Accounts.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+<<<<<<< HEAD
      * Count returned SocialConnections
     **/
     _count?: true | SocialConnectionCountAggregateInputType
+=======
+     * Count returned Accounts
+    **/
+    _count?: true | AccountCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AccountAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AccountSumAggregateInputType
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
+<<<<<<< HEAD
     _min?: SocialConnectionMinAggregateInputType
+=======
+    _min?: AccountMinAggregateInputType
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
+<<<<<<< HEAD
     _max?: SocialConnectionMaxAggregateInputType
   }
 
@@ -17643,11 +24463,23 @@ export namespace Prisma {
         ? number
         : GetScalarType<T[P], AggregateSocialConnection[P]>
       : GetScalarType<T[P], AggregateSocialConnection[P]>
+=======
+    _max?: AccountMaxAggregateInputType
+  }
+
+  export type GetAccountAggregateType<T extends AccountAggregateArgs> = {
+        [P in keyof T & keyof AggregateAccount]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAccount[P]>
+      : GetScalarType<T[P], AggregateAccount[P]>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
 
 
 
+<<<<<<< HEAD
   export type SocialConnectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SocialConnectionWhereInput
     orderBy?: SocialConnectionOrderByWithAggregationInput | SocialConnectionOrderByWithAggregationInput[]
@@ -17693,11 +24525,57 @@ export namespace Prisma {
               ? number
               : GetScalarType<T[P], SocialConnectionGroupByOutputType[P]>
             : GetScalarType<T[P], SocialConnectionGroupByOutputType[P]>
+=======
+  export type AccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountWhereInput
+    orderBy?: AccountOrderByWithAggregationInput | AccountOrderByWithAggregationInput[]
+    by: AccountScalarFieldEnum[] | AccountScalarFieldEnum
+    having?: AccountScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AccountCountAggregateInputType | true
+    _avg?: AccountAvgAggregateInputType
+    _sum?: AccountSumAggregateInputType
+    _min?: AccountMinAggregateInputType
+    _max?: AccountMaxAggregateInputType
+  }
+
+  export type AccountGroupByOutputType = {
+    id: string
+    userId: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
+    _count: AccountCountAggregateOutputType | null
+    _avg: AccountAvgAggregateOutputType | null
+    _sum: AccountSumAggregateOutputType | null
+    _min: AccountMinAggregateOutputType | null
+    _max: AccountMaxAggregateOutputType | null
+  }
+
+  type GetAccountGroupByPayload<T extends AccountGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AccountGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AccountGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AccountGroupByOutputType[P]>
+            : GetScalarType<T[P], AccountGroupByOutputType[P]>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
         }
       >
     >
 
 
+<<<<<<< HEAD
   export type SocialConnectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
@@ -17798,12 +24676,91 @@ export namespace Prisma {
 
   export type $SocialConnectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SocialConnection"
+=======
+  export type AccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    provider?: boolean
+    providerAccountId?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["account"]>
+
+  export type AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    provider?: boolean
+    providerAccountId?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["account"]>
+
+  export type AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    provider?: boolean
+    providerAccountId?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["account"]>
+
+  export type AccountSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    provider?: boolean
+    providerAccountId?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
+  }
+
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "provider" | "providerAccountId" | "refresh_token" | "access_token" | "expires_at" | "token_type" | "scope" | "id_token" | "session_state", ExtArgs["result"]["account"]>
+  export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Account"
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
+<<<<<<< HEAD
       platform: string
       platformUserId: string
       platformUsername: string | null
@@ -17839,11 +24796,43 @@ export namespace Prisma {
      * @example
      * // Get one SocialConnection
      * const socialConnection = await prisma.socialConnection.findUnique({
+=======
+      type: string
+      provider: string
+      providerAccountId: string
+      refresh_token: string | null
+      access_token: string | null
+      expires_at: number | null
+      token_type: string | null
+      scope: string | null
+      id_token: string | null
+      session_state: string | null
+    }, ExtArgs["result"]["account"]>
+    composites: {}
+  }
+
+  type AccountGetPayload<S extends boolean | null | undefined | AccountDefaultArgs> = $Result.GetResult<Prisma.$AccountPayload, S>
+
+  type AccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AccountCountAggregateInputType | true
+    }
+
+  export interface AccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Account'], meta: { name: 'Account' } }
+    /**
+     * Find zero or one Account that matches the filter.
+     * @param {AccountFindUniqueArgs} args - Arguments to find a Account
+     * @example
+     * // Get one Account
+     * const account = await prisma.account.findUnique({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findUnique<T extends SocialConnectionFindUniqueArgs>(args: SelectSubset<T, SocialConnectionFindUniqueArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17853,11 +24842,23 @@ export namespace Prisma {
      * @example
      * // Get one SocialConnection
      * const socialConnection = await prisma.socialConnection.findUniqueOrThrow({
+=======
+    findUnique<T extends AccountFindUniqueArgs>(args: SelectSubset<T, AccountFindUniqueArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Account that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AccountFindUniqueOrThrowArgs} args - Arguments to find a Account
+     * @example
+     * // Get one Account
+     * const account = await prisma.account.findUniqueOrThrow({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findUniqueOrThrow<T extends SocialConnectionFindUniqueOrThrowArgs>(args: SelectSubset<T, SocialConnectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17868,11 +24869,24 @@ export namespace Prisma {
      * @example
      * // Get one SocialConnection
      * const socialConnection = await prisma.socialConnection.findFirst({
+=======
+    findUniqueOrThrow<T extends AccountFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Account that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountFindFirstArgs} args - Arguments to find a Account
+     * @example
+     * // Get one Account
+     * const account = await prisma.account.findFirst({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findFirst<T extends SocialConnectionFindFirstArgs>(args?: SelectSubset<T, SocialConnectionFindFirstArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17884,11 +24898,25 @@ export namespace Prisma {
      * @example
      * // Get one SocialConnection
      * const socialConnection = await prisma.socialConnection.findFirstOrThrow({
+=======
+    findFirst<T extends AccountFindFirstArgs>(args?: SelectSubset<T, AccountFindFirstArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Account that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountFindFirstOrThrowArgs} args - Arguments to find a Account
+     * @example
+     * // Get one Account
+     * const account = await prisma.account.findFirstOrThrow({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findFirstOrThrow<T extends SocialConnectionFindFirstOrThrowArgs>(args?: SelectSubset<T, SocialConnectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17917,10 +24945,41 @@ export namespace Prisma {
      * const SocialConnection = await prisma.socialConnection.create({
      *   data: {
      *     // ... data to create a SocialConnection
+=======
+    findFirstOrThrow<T extends AccountFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Accounts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Accounts
+     * const accounts = await prisma.account.findMany()
+     * 
+     * // Get first 10 Accounts
+     * const accounts = await prisma.account.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Account.
+     * @param {AccountCreateArgs} args - Arguments to create a Account.
+     * @example
+     * // Create one Account
+     * const Account = await prisma.account.create({
+     *   data: {
+     *     // ... data to create a Account
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     create<T extends SocialConnectionCreateArgs>(args: SelectSubset<T, SocialConnectionCreateArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17929,12 +24988,23 @@ export namespace Prisma {
      * @example
      * // Create many SocialConnections
      * const socialConnection = await prisma.socialConnection.createMany({
+=======
+    create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Accounts.
+     * @param {AccountCreateManyArgs} args - Arguments to create many Accounts.
+     * @example
+     * // Create many Accounts
+     * const account = await prisma.account.createMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
+<<<<<<< HEAD
     createMany<T extends SocialConnectionCreateManyArgs>(args?: SelectSubset<T, SocialConnectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -17943,13 +25013,28 @@ export namespace Prisma {
      * @example
      * // Create many SocialConnections
      * const socialConnection = await prisma.socialConnection.createManyAndReturn({
+=======
+    createMany<T extends AccountCreateManyArgs>(args?: SelectSubset<T, AccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Accounts and returns the data saved in the database.
+     * @param {AccountCreateManyAndReturnArgs} args - Arguments to create many Accounts.
+     * @example
+     * // Create many Accounts
+     * const account = await prisma.account.createManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
+<<<<<<< HEAD
      * // Create many SocialConnections and only return the `id`
      * const socialConnectionWithIdOnly = await prisma.socialConnection.createManyAndReturn({
+=======
+     * // Create many Accounts and only return the `id`
+     * const accountWithIdOnly = await prisma.account.createManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -17959,6 +25044,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
+<<<<<<< HEAD
     createManyAndReturn<T extends SocialConnectionCreateManyAndReturnArgs>(args?: SelectSubset<T, SocialConnectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
@@ -17969,10 +25055,23 @@ export namespace Prisma {
      * const SocialConnection = await prisma.socialConnection.delete({
      *   where: {
      *     // ... filter to delete one SocialConnection
+=======
+    createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Account.
+     * @param {AccountDeleteArgs} args - Arguments to delete one Account.
+     * @example
+     * // Delete one Account
+     * const Account = await prisma.account.delete({
+     *   where: {
+     *     // ... filter to delete one Account
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     delete<T extends SocialConnectionDeleteArgs>(args: SelectSubset<T, SocialConnectionDeleteArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17981,6 +25080,16 @@ export namespace Prisma {
      * @example
      * // Update one SocialConnection
      * const socialConnection = await prisma.socialConnection.update({
+=======
+    delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Account.
+     * @param {AccountUpdateArgs} args - Arguments to update one Account.
+     * @example
+     * // Update one Account
+     * const account = await prisma.account.update({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -17990,6 +25099,7 @@ export namespace Prisma {
      * })
      * 
      */
+<<<<<<< HEAD
     update<T extends SocialConnectionUpdateArgs>(args: SelectSubset<T, SocialConnectionUpdateArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -17998,12 +25108,23 @@ export namespace Prisma {
      * @example
      * // Delete a few SocialConnections
      * const { count } = await prisma.socialConnection.deleteMany({
+=======
+    update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Accounts.
+     * @param {AccountDeleteManyArgs} args - Arguments to filter Accounts to delete.
+     * @example
+     * // Delete a few Accounts
+     * const { count } = await prisma.account.deleteMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     deleteMany<T extends SocialConnectionDeleteManyArgs>(args?: SelectSubset<T, SocialConnectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -18014,6 +25135,18 @@ export namespace Prisma {
      * @example
      * // Update many SocialConnections
      * const socialConnection = await prisma.socialConnection.updateMany({
+=======
+    deleteMany<T extends AccountDeleteManyArgs>(args?: SelectSubset<T, AccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Accounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Accounts
+     * const account = await prisma.account.updateMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -18023,6 +25156,7 @@ export namespace Prisma {
      * })
      * 
      */
+<<<<<<< HEAD
     updateMany<T extends SocialConnectionUpdateManyArgs>(args: SelectSubset<T, SocialConnectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -18031,6 +25165,16 @@ export namespace Prisma {
      * @example
      * // Update many SocialConnections
      * const socialConnection = await prisma.socialConnection.updateManyAndReturn({
+=======
+    updateMany<T extends AccountUpdateManyArgs>(args: SelectSubset<T, AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Accounts and returns the data updated in the database.
+     * @param {AccountUpdateManyAndReturnArgs} args - Arguments to update many Accounts.
+     * @example
+     * // Update many Accounts
+     * const account = await prisma.account.updateManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -18039,8 +25183,13 @@ export namespace Prisma {
      *   ]
      * })
      * 
+<<<<<<< HEAD
      * // Update zero or more SocialConnections and only return the `id`
      * const socialConnectionWithIdOnly = await prisma.socialConnection.updateManyAndReturn({
+=======
+     * // Update zero or more Accounts and only return the `id`
+     * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -18053,6 +25202,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
+<<<<<<< HEAD
     updateManyAndReturn<T extends SocialConnectionUpdateManyAndReturnArgs>(args: SelectSubset<T, SocialConnectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
@@ -18063,11 +25213,24 @@ export namespace Prisma {
      * const socialConnection = await prisma.socialConnection.upsert({
      *   create: {
      *     // ... data to create a SocialConnection
+=======
+    updateManyAndReturn<T extends AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Account.
+     * @param {AccountUpsertArgs} args - Arguments to update or create a Account.
+     * @example
+     * // Update or create a Account
+     * const account = await prisma.account.upsert({
+     *   create: {
+     *     // ... data to create a Account
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
+<<<<<<< HEAD
      *     // ... the filter for the SocialConnection we want to update
      *   }
      * })
@@ -18090,19 +25253,54 @@ export namespace Prisma {
     **/
     count<T extends SocialConnectionCountArgs>(
       args?: Subset<T, SocialConnectionCountArgs>,
+=======
+     *     // ... the filter for the Account we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AccountUpsertArgs>(args: SelectSubset<T, AccountUpsertArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Accounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountCountArgs} args - Arguments to filter Accounts to count.
+     * @example
+     * // Count the number of Accounts
+     * const count = await prisma.account.count({
+     *   where: {
+     *     // ... the filter for the Accounts we want to count
+     *   }
+     * })
+    **/
+    count<T extends AccountCountArgs>(
+      args?: Subset<T, AccountCountArgs>,
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
+<<<<<<< HEAD
           : GetScalarType<T['select'], SocialConnectionCountAggregateOutputType>
+=======
+          : GetScalarType<T['select'], AccountCountAggregateOutputType>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
         : number
     >
 
     /**
+<<<<<<< HEAD
      * Allows you to perform aggregations operations on a SocialConnection.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
      * @param {SocialConnectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+=======
+     * Allows you to perform aggregations operations on a Account.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -18122,6 +25320,7 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
+<<<<<<< HEAD
     aggregate<T extends SocialConnectionAggregateArgs>(args: Subset<T, SocialConnectionAggregateArgs>): Prisma.PrismaPromise<GetSocialConnectionAggregateType<T>>
 
     /**
@@ -18129,6 +25328,15 @@ export namespace Prisma {
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
      * @param {SocialConnectionGroupByArgs} args - Group by arguments.
+=======
+    aggregate<T extends AccountAggregateArgs>(args: Subset<T, AccountAggregateArgs>): Prisma.PrismaPromise<GetAccountAggregateType<T>>
+
+    /**
+     * Group by Account.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountGroupByArgs} args - Group by arguments.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -18143,14 +25351,23 @@ export namespace Prisma {
      * 
     **/
     groupBy<
+<<<<<<< HEAD
       T extends SocialConnectionGroupByArgs,
+=======
+      T extends AccountGroupByArgs,
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
+<<<<<<< HEAD
         ? { orderBy: SocialConnectionGroupByArgs['orderBy'] }
         : { orderBy?: SocialConnectionGroupByArgs['orderBy'] },
+=======
+        ? { orderBy: AccountGroupByArgs['orderBy'] }
+        : { orderBy?: AccountGroupByArgs['orderBy'] },
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -18199,6 +25416,7 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
+<<<<<<< HEAD
     >(args: SubsetIntersection<T, SocialConnectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSocialConnectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
    * Fields of the SocialConnection model
@@ -18208,11 +25426,26 @@ export namespace Prisma {
 
   /**
    * The delegate class that acts as a "Promise-like" for SocialConnection.
+=======
+    >(args: SubsetIntersection<T, AccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Account model
+   */
+  readonly fields: AccountFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Account.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
+<<<<<<< HEAD
   export interface Prisma__SocialConnectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+=======
+  export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -18241,6 +25474,7 @@ export namespace Prisma {
 
 
   /**
+<<<<<<< HEAD
    * Fields of the SocialConnection model
    */
   interface SocialConnectionFieldRefs {
@@ -18262,11 +25496,29 @@ export namespace Prisma {
     readonly lastDemographicsFetch: FieldRef<"SocialConnection", 'DateTime'>
     readonly createdAt: FieldRef<"SocialConnection", 'DateTime'>
     readonly updatedAt: FieldRef<"SocialConnection", 'DateTime'>
+=======
+   * Fields of the Account model
+   */
+  interface AccountFieldRefs {
+    readonly id: FieldRef<"Account", 'String'>
+    readonly userId: FieldRef<"Account", 'String'>
+    readonly type: FieldRef<"Account", 'String'>
+    readonly provider: FieldRef<"Account", 'String'>
+    readonly providerAccountId: FieldRef<"Account", 'String'>
+    readonly refresh_token: FieldRef<"Account", 'String'>
+    readonly access_token: FieldRef<"Account", 'String'>
+    readonly expires_at: FieldRef<"Account", 'Int'>
+    readonly token_type: FieldRef<"Account", 'String'>
+    readonly scope: FieldRef<"Account", 'String'>
+    readonly id_token: FieldRef<"Account", 'String'>
+    readonly session_state: FieldRef<"Account", 'String'>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
     
 
   // Custom InputTypes
   /**
+<<<<<<< HEAD
    * SocialConnection findUnique
    */
   export type SocialConnectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18346,17 +25598,103 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` SocialConnections from the position of the cursor.
+=======
+   * Account findUnique
+   */
+  export type AccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which Account to fetch.
+     */
+    where: AccountWhereUniqueInput
+  }
+
+  /**
+   * Account findUniqueOrThrow
+   */
+  export type AccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which Account to fetch.
+     */
+    where: AccountWhereUniqueInput
+  }
+
+  /**
+   * Account findFirst
+   */
+  export type AccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which Account to fetch.
+     */
+    where?: AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accounts to fetch.
+     */
+    orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Accounts.
+     */
+    cursor?: AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accounts from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` SocialConnections.
+=======
+     * Skip the first `n` Accounts.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
+<<<<<<< HEAD
      * Filter by unique combinations of SocialConnections.
      */
     distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
@@ -18398,17 +25736,65 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` SocialConnections from the position of the cursor.
+=======
+     * Filter by unique combinations of Accounts.
+     */
+    distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
+  }
+
+  /**
+   * Account findFirstOrThrow
+   */
+  export type AccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which Account to fetch.
+     */
+    where?: AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accounts to fetch.
+     */
+    orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Accounts.
+     */
+    cursor?: AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accounts from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` SocialConnections.
+=======
+     * Skip the first `n` Accounts.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
+<<<<<<< HEAD
      * Filter by unique combinations of SocialConnections.
      */
     distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
@@ -18450,11 +25836,55 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` SocialConnections from the position of the cursor.
+=======
+     * Filter by unique combinations of Accounts.
+     */
+    distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
+  }
+
+  /**
+   * Account findMany
+   */
+  export type AccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which Accounts to fetch.
+     */
+    where?: AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accounts to fetch.
+     */
+    orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Accounts.
+     */
+    cursor?: AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accounts from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` SocialConnections.
      */
     skip?: number
@@ -18491,10 +25921,49 @@ export namespace Prisma {
      * The data used to create many SocialConnections.
      */
     data: SocialConnectionCreateManyInput | SocialConnectionCreateManyInput[]
+=======
+     * Skip the first `n` Accounts.
+     */
+    skip?: number
+    distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
+  }
+
+  /**
+   * Account create
+   */
+  export type AccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Account.
+     */
+    data: XOR<AccountCreateInput, AccountUncheckedCreateInput>
+  }
+
+  /**
+   * Account createMany
+   */
+  export type AccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Accounts.
+     */
+    data: AccountCreateManyInput | AccountCreateManyInput[]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     skipDuplicates?: boolean
   }
 
   /**
+<<<<<<< HEAD
    * SocialConnection createManyAndReturn
    */
   export type SocialConnectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18510,10 +25979,28 @@ export namespace Prisma {
      * The data used to create many SocialConnections.
      */
     data: SocialConnectionCreateManyInput | SocialConnectionCreateManyInput[]
+=======
+   * Account createManyAndReturn
+   */
+  export type AccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * The data used to create many Accounts.
+     */
+    data: AccountCreateManyInput | AccountCreateManyInput[]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
+<<<<<<< HEAD
     include?: SocialConnectionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
@@ -18557,11 +26044,57 @@ export namespace Prisma {
     where?: SocialConnectionWhereInput
     /**
      * Limit how many SocialConnections to update.
+=======
+    include?: AccountIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Account update
+   */
+  export type AccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Account.
+     */
+    data: XOR<AccountUpdateInput, AccountUncheckedUpdateInput>
+    /**
+     * Choose, which Account to update.
+     */
+    where: AccountWhereUniqueInput
+  }
+
+  /**
+   * Account updateMany
+   */
+  export type AccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Accounts.
+     */
+    data: XOR<AccountUpdateManyMutationInput, AccountUncheckedUpdateManyInput>
+    /**
+     * Filter which Accounts to update
+     */
+    where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to update.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     limit?: number
   }
 
   /**
+<<<<<<< HEAD
    * SocialConnection updateManyAndReturn
    */
   export type SocialConnectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18583,11 +26116,35 @@ export namespace Prisma {
     where?: SocialConnectionWhereInput
     /**
      * Limit how many SocialConnections to update.
+=======
+   * Account updateManyAndReturn
+   */
+  export type AccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * The data used to update Accounts.
+     */
+    data: XOR<AccountUpdateManyMutationInput, AccountUncheckedUpdateManyInput>
+    /**
+     * Filter which Accounts to update
+     */
+    where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to update.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
+<<<<<<< HEAD
     include?: SocialConnectionIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
@@ -18653,11 +26210,79 @@ export namespace Prisma {
     where?: SocialConnectionWhereInput
     /**
      * Limit how many SocialConnections to delete.
+=======
+    include?: AccountIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Account upsert
+   */
+  export type AccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Account to update in case it exists.
+     */
+    where: AccountWhereUniqueInput
+    /**
+     * In case the Account found by the `where` argument doesn't exist, create a new Account with this data.
+     */
+    create: XOR<AccountCreateInput, AccountUncheckedCreateInput>
+    /**
+     * In case the Account was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AccountUpdateInput, AccountUncheckedUpdateInput>
+  }
+
+  /**
+   * Account delete
+   */
+  export type AccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
+     * Filter which Account to delete.
+     */
+    where: AccountWhereUniqueInput
+  }
+
+  /**
+   * Account deleteMany
+   */
+  export type AccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Accounts to delete
+     */
+    where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to delete.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     limit?: number
   }
 
   /**
+<<<<<<< HEAD
    * SocialConnection without action
    */
   export type SocialConnectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18673,10 +26298,28 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SocialConnectionInclude<ExtArgs> | null
+=======
+   * Account without action
+   */
+  export type AccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
 
   /**
+<<<<<<< HEAD
    * Model AnalyticsData
    */
 
@@ -18715,10 +26358,38 @@ export namespace Prisma {
     expiry: number
     createdAt: number
     updatedAt: number
+=======
+   * Model VerificationToken
+   */
+
+  export type AggregateVerificationToken = {
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
+  }
+
+  export type VerificationTokenMinAggregateOutputType = {
+    identifier: string | null
+    token: string | null
+    expires: Date | null
+  }
+
+  export type VerificationTokenMaxAggregateOutputType = {
+    identifier: string | null
+    token: string | null
+    expires: Date | null
+  }
+
+  export type VerificationTokenCountAggregateOutputType = {
+    identifier: number
+    token: number
+    expires: number
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     _all: number
   }
 
 
+<<<<<<< HEAD
   export type AnalyticsDataMinAggregateInputType = {
     id?: true
     userId?: true
@@ -18762,41 +26433,96 @@ export namespace Prisma {
      * Determine the order of AnalyticsData to fetch.
      */
     orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+=======
+  export type VerificationTokenMinAggregateInputType = {
+    identifier?: true
+    token?: true
+    expires?: true
+  }
+
+  export type VerificationTokenMaxAggregateInputType = {
+    identifier?: true
+    token?: true
+    expires?: true
+  }
+
+  export type VerificationTokenCountAggregateInputType = {
+    identifier?: true
+    token?: true
+    expires?: true
+    _all?: true
+  }
+
+  export type VerificationTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VerificationToken to aggregate.
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTokens to fetch.
+     */
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
+<<<<<<< HEAD
     cursor?: AnalyticsDataWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` AnalyticsData from the position of the cursor.
+=======
+    cursor?: VerificationTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTokens from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` AnalyticsData.
+=======
+     * Skip the first `n` VerificationTokens.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+<<<<<<< HEAD
      * Count returned AnalyticsData
     **/
     _count?: true | AnalyticsDataCountAggregateInputType
+=======
+     * Count returned VerificationTokens
+    **/
+    _count?: true | VerificationTokenCountAggregateInputType
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
+<<<<<<< HEAD
     _min?: AnalyticsDataMinAggregateInputType
+=======
+    _min?: VerificationTokenMinAggregateInputType
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
+<<<<<<< HEAD
     _max?: AnalyticsDataMaxAggregateInputType
   }
 
@@ -18806,11 +26532,23 @@ export namespace Prisma {
         ? number
         : GetScalarType<T[P], AggregateAnalyticsData[P]>
       : GetScalarType<T[P], AggregateAnalyticsData[P]>
+=======
+    _max?: VerificationTokenMaxAggregateInputType
+  }
+
+  export type GetVerificationTokenAggregateType<T extends VerificationTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateVerificationToken]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVerificationToken[P]>
+      : GetScalarType<T[P], AggregateVerificationToken[P]>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
 
 
 
+<<<<<<< HEAD
   export type AnalyticsDataGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AnalyticsDataWhereInput
     orderBy?: AnalyticsDataOrderByWithAggregationInput | AnalyticsDataOrderByWithAggregationInput[]
@@ -18846,11 +26584,44 @@ export namespace Prisma {
               ? number
               : GetScalarType<T[P], AnalyticsDataGroupByOutputType[P]>
             : GetScalarType<T[P], AnalyticsDataGroupByOutputType[P]>
+=======
+  export type VerificationTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTokenWhereInput
+    orderBy?: VerificationTokenOrderByWithAggregationInput | VerificationTokenOrderByWithAggregationInput[]
+    by: VerificationTokenScalarFieldEnum[] | VerificationTokenScalarFieldEnum
+    having?: VerificationTokenScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VerificationTokenCountAggregateInputType | true
+    _min?: VerificationTokenMinAggregateInputType
+    _max?: VerificationTokenMaxAggregateInputType
+  }
+
+  export type VerificationTokenGroupByOutputType = {
+    identifier: string
+    token: string
+    expires: Date
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
+  }
+
+  type GetVerificationTokenGroupByPayload<T extends VerificationTokenGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VerificationTokenGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VerificationTokenGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
         }
       >
     >
 
 
+<<<<<<< HEAD
   export type AnalyticsDataSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
@@ -18942,11 +26713,66 @@ export namespace Prisma {
      * @example
      * // Get one AnalyticsData
      * const analyticsData = await prisma.analyticsData.findUnique({
+=======
+  export type VerificationTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+  }, ExtArgs["result"]["verificationToken"]>
+
+  export type VerificationTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+  }, ExtArgs["result"]["verificationToken"]>
+
+  export type VerificationTokenSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+  }, ExtArgs["result"]["verificationToken"]>
+
+  export type VerificationTokenSelectScalar = {
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+  }
+
+  export type VerificationTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"identifier" | "token" | "expires", ExtArgs["result"]["verificationToken"]>
+
+  export type $VerificationTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VerificationToken"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      identifier: string
+      token: string
+      expires: Date
+    }, ExtArgs["result"]["verificationToken"]>
+    composites: {}
+  }
+
+  type VerificationTokenGetPayload<S extends boolean | null | undefined | VerificationTokenDefaultArgs> = $Result.GetResult<Prisma.$VerificationTokenPayload, S>
+
+  type VerificationTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VerificationTokenFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VerificationTokenCountAggregateInputType | true
+    }
+
+  export interface VerificationTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VerificationToken'], meta: { name: 'VerificationToken' } }
+    /**
+     * Find zero or one VerificationToken that matches the filter.
+     * @param {VerificationTokenFindUniqueArgs} args - Arguments to find a VerificationToken
+     * @example
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUnique({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findUnique<T extends AnalyticsDataFindUniqueArgs>(args: SelectSubset<T, AnalyticsDataFindUniqueArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -18956,11 +26782,23 @@ export namespace Prisma {
      * @example
      * // Get one AnalyticsData
      * const analyticsData = await prisma.analyticsData.findUniqueOrThrow({
+=======
+    findUnique<T extends VerificationTokenFindUniqueArgs>(args: SelectSubset<T, VerificationTokenFindUniqueArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VerificationToken that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VerificationTokenFindUniqueOrThrowArgs} args - Arguments to find a VerificationToken
+     * @example
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUniqueOrThrow({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findUniqueOrThrow<T extends AnalyticsDataFindUniqueOrThrowArgs>(args: SelectSubset<T, AnalyticsDataFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -18971,11 +26809,24 @@ export namespace Prisma {
      * @example
      * // Get one AnalyticsData
      * const analyticsData = await prisma.analyticsData.findFirst({
+=======
+    findUniqueOrThrow<T extends VerificationTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VerificationToken that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenFindFirstArgs} args - Arguments to find a VerificationToken
+     * @example
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirst({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findFirst<T extends AnalyticsDataFindFirstArgs>(args?: SelectSubset<T, AnalyticsDataFindFirstArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -18987,11 +26838,25 @@ export namespace Prisma {
      * @example
      * // Get one AnalyticsData
      * const analyticsData = await prisma.analyticsData.findFirstOrThrow({
+=======
+    findFirst<T extends VerificationTokenFindFirstArgs>(args?: SelectSubset<T, VerificationTokenFindFirstArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VerificationToken that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenFindFirstOrThrowArgs} args - Arguments to find a VerificationToken
+     * @example
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirstOrThrow({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
+<<<<<<< HEAD
     findFirstOrThrow<T extends AnalyticsDataFindFirstOrThrowArgs>(args?: SelectSubset<T, AnalyticsDataFindFirstOrThrowArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -19020,10 +26885,41 @@ export namespace Prisma {
      * const AnalyticsData = await prisma.analyticsData.create({
      *   data: {
      *     // ... data to create a AnalyticsData
+=======
+    findFirstOrThrow<T extends VerificationTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VerificationTokens that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany()
+     * 
+     * // Get first 10 VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany({ take: 10 })
+     * 
+     * // Only select the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.findMany({ select: { identifier: true } })
+     * 
+     */
+    findMany<T extends VerificationTokenFindManyArgs>(args?: SelectSubset<T, VerificationTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VerificationToken.
+     * @param {VerificationTokenCreateArgs} args - Arguments to create a VerificationToken.
+     * @example
+     * // Create one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.create({
+     *   data: {
+     *     // ... data to create a VerificationToken
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     create<T extends AnalyticsDataCreateArgs>(args: SelectSubset<T, AnalyticsDataCreateArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -19032,12 +26928,23 @@ export namespace Prisma {
      * @example
      * // Create many AnalyticsData
      * const analyticsData = await prisma.analyticsData.createMany({
+=======
+    create<T extends VerificationTokenCreateArgs>(args: SelectSubset<T, VerificationTokenCreateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VerificationTokens.
+     * @param {VerificationTokenCreateManyArgs} args - Arguments to create many VerificationTokens.
+     * @example
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
+<<<<<<< HEAD
     createMany<T extends AnalyticsDataCreateManyArgs>(args?: SelectSubset<T, AnalyticsDataCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -19046,14 +26953,30 @@ export namespace Prisma {
      * @example
      * // Create many AnalyticsData
      * const analyticsData = await prisma.analyticsData.createManyAndReturn({
+=======
+    createMany<T extends VerificationTokenCreateManyArgs>(args?: SelectSubset<T, VerificationTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VerificationTokens and returns the data saved in the database.
+     * @param {VerificationTokenCreateManyAndReturnArgs} args - Arguments to create many VerificationTokens.
+     * @example
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
+<<<<<<< HEAD
      * // Create many AnalyticsData and only return the `id`
      * const analyticsDataWithIdOnly = await prisma.analyticsData.createManyAndReturn({
      *   select: { id: true },
+=======
+     * // Create many VerificationTokens and only return the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.createManyAndReturn({
+     *   select: { identifier: true },
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   data: [
      *     // ... provide data here
      *   ]
@@ -19062,6 +26985,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
+<<<<<<< HEAD
     createManyAndReturn<T extends AnalyticsDataCreateManyAndReturnArgs>(args?: SelectSubset<T, AnalyticsDataCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
@@ -19072,10 +26996,23 @@ export namespace Prisma {
      * const AnalyticsData = await prisma.analyticsData.delete({
      *   where: {
      *     // ... filter to delete one AnalyticsData
+=======
+    createManyAndReturn<T extends VerificationTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VerificationToken.
+     * @param {VerificationTokenDeleteArgs} args - Arguments to delete one VerificationToken.
+     * @example
+     * // Delete one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.delete({
+     *   where: {
+     *     // ... filter to delete one VerificationToken
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     delete<T extends AnalyticsDataDeleteArgs>(args: SelectSubset<T, AnalyticsDataDeleteArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -19084,6 +27021,16 @@ export namespace Prisma {
      * @example
      * // Update one AnalyticsData
      * const analyticsData = await prisma.analyticsData.update({
+=======
+    delete<T extends VerificationTokenDeleteArgs>(args: SelectSubset<T, VerificationTokenDeleteArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VerificationToken.
+     * @param {VerificationTokenUpdateArgs} args - Arguments to update one VerificationToken.
+     * @example
+     * // Update one VerificationToken
+     * const verificationToken = await prisma.verificationToken.update({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -19093,6 +27040,7 @@ export namespace Prisma {
      * })
      * 
      */
+<<<<<<< HEAD
     update<T extends AnalyticsDataUpdateArgs>(args: SelectSubset<T, AnalyticsDataUpdateArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
@@ -19101,12 +27049,23 @@ export namespace Prisma {
      * @example
      * // Delete a few AnalyticsData
      * const { count } = await prisma.analyticsData.deleteMany({
+=======
+    update<T extends VerificationTokenUpdateArgs>(args: SelectSubset<T, VerificationTokenUpdateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VerificationTokens.
+     * @param {VerificationTokenDeleteManyArgs} args - Arguments to filter VerificationTokens to delete.
+     * @example
+     * // Delete a few VerificationTokens
+     * const { count } = await prisma.verificationToken.deleteMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
+<<<<<<< HEAD
     deleteMany<T extends AnalyticsDataDeleteManyArgs>(args?: SelectSubset<T, AnalyticsDataDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -19117,6 +27076,18 @@ export namespace Prisma {
      * @example
      * // Update many AnalyticsData
      * const analyticsData = await prisma.analyticsData.updateMany({
+=======
+    deleteMany<T extends VerificationTokenDeleteManyArgs>(args?: SelectSubset<T, VerificationTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VerificationTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.updateMany({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -19126,6 +27097,7 @@ export namespace Prisma {
      * })
      * 
      */
+<<<<<<< HEAD
     updateMany<T extends AnalyticsDataUpdateManyArgs>(args: SelectSubset<T, AnalyticsDataUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
@@ -19134,6 +27106,16 @@ export namespace Prisma {
      * @example
      * // Update many AnalyticsData
      * const analyticsData = await prisma.analyticsData.updateManyAndReturn({
+=======
+    updateMany<T extends VerificationTokenUpdateManyArgs>(args: SelectSubset<T, VerificationTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VerificationTokens and returns the data updated in the database.
+     * @param {VerificationTokenUpdateManyAndReturnArgs} args - Arguments to update many VerificationTokens.
+     * @example
+     * // Update many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.updateManyAndReturn({
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -19142,9 +27124,15 @@ export namespace Prisma {
      *   ]
      * })
      * 
+<<<<<<< HEAD
      * // Update zero or more AnalyticsData and only return the `id`
      * const analyticsDataWithIdOnly = await prisma.analyticsData.updateManyAndReturn({
      *   select: { id: true },
+=======
+     * // Update zero or more VerificationTokens and only return the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.updateManyAndReturn({
+     *   select: { identifier: true },
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   where: {
      *     // ... provide filter here
      *   },
@@ -19156,6 +27144,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
+<<<<<<< HEAD
     updateManyAndReturn<T extends AnalyticsDataUpdateManyAndReturnArgs>(args: SelectSubset<T, AnalyticsDataUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
@@ -19166,11 +27155,24 @@ export namespace Prisma {
      * const analyticsData = await prisma.analyticsData.upsert({
      *   create: {
      *     // ... data to create a AnalyticsData
+=======
+    updateManyAndReturn<T extends VerificationTokenUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationTokenUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VerificationToken.
+     * @param {VerificationTokenUpsertArgs} args - Arguments to update or create a VerificationToken.
+     * @example
+     * // Update or create a VerificationToken
+     * const verificationToken = await prisma.verificationToken.upsert({
+     *   create: {
+     *     // ... data to create a VerificationToken
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
+<<<<<<< HEAD
      *     // ... the filter for the AnalyticsData we want to update
      *   }
      * })
@@ -19193,19 +27195,54 @@ export namespace Prisma {
     **/
     count<T extends AnalyticsDataCountArgs>(
       args?: Subset<T, AnalyticsDataCountArgs>,
+=======
+     *     // ... the filter for the VerificationToken we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VerificationTokenUpsertArgs>(args: SelectSubset<T, VerificationTokenUpsertArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VerificationTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenCountArgs} args - Arguments to filter VerificationTokens to count.
+     * @example
+     * // Count the number of VerificationTokens
+     * const count = await prisma.verificationToken.count({
+     *   where: {
+     *     // ... the filter for the VerificationTokens we want to count
+     *   }
+     * })
+    **/
+    count<T extends VerificationTokenCountArgs>(
+      args?: Subset<T, VerificationTokenCountArgs>,
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
+<<<<<<< HEAD
           : GetScalarType<T['select'], AnalyticsDataCountAggregateOutputType>
+=======
+          : GetScalarType<T['select'], VerificationTokenCountAggregateOutputType>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
         : number
     >
 
     /**
+<<<<<<< HEAD
      * Allows you to perform aggregations operations on a AnalyticsData.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
      * @param {AnalyticsDataAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+=======
+     * Allows you to perform aggregations operations on a VerificationToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -19225,6 +27262,7 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
+<<<<<<< HEAD
     aggregate<T extends AnalyticsDataAggregateArgs>(args: Subset<T, AnalyticsDataAggregateArgs>): Prisma.PrismaPromise<GetAnalyticsDataAggregateType<T>>
 
     /**
@@ -19232,6 +27270,15 @@ export namespace Prisma {
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
      * @param {AnalyticsDataGroupByArgs} args - Group by arguments.
+=======
+    aggregate<T extends VerificationTokenAggregateArgs>(args: Subset<T, VerificationTokenAggregateArgs>): Prisma.PrismaPromise<GetVerificationTokenAggregateType<T>>
+
+    /**
+     * Group by VerificationToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTokenGroupByArgs} args - Group by arguments.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -19246,14 +27293,23 @@ export namespace Prisma {
      * 
     **/
     groupBy<
+<<<<<<< HEAD
       T extends AnalyticsDataGroupByArgs,
+=======
+      T extends VerificationTokenGroupByArgs,
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
+<<<<<<< HEAD
         ? { orderBy: AnalyticsDataGroupByArgs['orderBy'] }
         : { orderBy?: AnalyticsDataGroupByArgs['orderBy'] },
+=======
+        ? { orderBy: VerificationTokenGroupByArgs['orderBy'] }
+        : { orderBy?: VerificationTokenGroupByArgs['orderBy'] },
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -19302,6 +27358,7 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
+<<<<<<< HEAD
     >(args: SubsetIntersection<T, AnalyticsDataGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAnalyticsDataGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
    * Fields of the AnalyticsData model
@@ -19311,13 +27368,29 @@ export namespace Prisma {
 
   /**
    * The delegate class that acts as a "Promise-like" for AnalyticsData.
+=======
+    >(args: SubsetIntersection<T, VerificationTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VerificationToken model
+   */
+  readonly fields: VerificationTokenFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VerificationToken.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
+<<<<<<< HEAD
   export interface Prisma__AnalyticsDataClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+=======
+  export interface Prisma__VerificationTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19344,6 +27417,7 @@ export namespace Prisma {
 
 
   /**
+<<<<<<< HEAD
    * Fields of the AnalyticsData model
    */
   interface AnalyticsDataFieldRefs {
@@ -19355,11 +27429,20 @@ export namespace Prisma {
     readonly expiry: FieldRef<"AnalyticsData", 'DateTime'>
     readonly createdAt: FieldRef<"AnalyticsData", 'DateTime'>
     readonly updatedAt: FieldRef<"AnalyticsData", 'DateTime'>
+=======
+   * Fields of the VerificationToken model
+   */
+  interface VerificationTokenFieldRefs {
+    readonly identifier: FieldRef<"VerificationToken", 'String'>
+    readonly token: FieldRef<"VerificationToken", 'String'>
+    readonly expires: FieldRef<"VerificationToken", 'DateTime'>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
     
 
   // Custom InputTypes
   /**
+<<<<<<< HEAD
    * AnalyticsData findUnique
    */
   export type AnalyticsDataFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19439,17 +27522,91 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` AnalyticsData from the position of the cursor.
+=======
+   * VerificationToken findUnique
+   */
+  export type VerificationTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter, which VerificationToken to fetch.
+     */
+    where: VerificationTokenWhereUniqueInput
+  }
+
+  /**
+   * VerificationToken findUniqueOrThrow
+   */
+  export type VerificationTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter, which VerificationToken to fetch.
+     */
+    where: VerificationTokenWhereUniqueInput
+  }
+
+  /**
+   * VerificationToken findFirst
+   */
+  export type VerificationTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter, which VerificationToken to fetch.
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTokens to fetch.
+     */
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VerificationTokens.
+     */
+    cursor?: VerificationTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTokens from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` AnalyticsData.
+=======
+     * Skip the first `n` VerificationTokens.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
+<<<<<<< HEAD
      * Filter by unique combinations of AnalyticsData.
      */
     distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
@@ -19491,17 +27648,61 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` AnalyticsData from the position of the cursor.
+=======
+     * Filter by unique combinations of VerificationTokens.
+     */
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationToken findFirstOrThrow
+   */
+  export type VerificationTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter, which VerificationToken to fetch.
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTokens to fetch.
+     */
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VerificationTokens.
+     */
+    cursor?: VerificationTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTokens from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` AnalyticsData.
+=======
+     * Skip the first `n` VerificationTokens.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
+<<<<<<< HEAD
      * Filter by unique combinations of AnalyticsData.
      */
     distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
@@ -19543,11 +27744,51 @@ export namespace Prisma {
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
      * Take `±n` AnalyticsData from the position of the cursor.
+=======
+     * Filter by unique combinations of VerificationTokens.
+     */
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationToken findMany
+   */
+  export type VerificationTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter, which VerificationTokens to fetch.
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTokens to fetch.
+     */
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VerificationTokens.
+     */
+    cursor?: VerificationTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTokens from the position of the cursor.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
+<<<<<<< HEAD
      * Skip the first `n` AnalyticsData.
      */
     skip?: number
@@ -19584,10 +27825,45 @@ export namespace Prisma {
      * The data used to create many AnalyticsData.
      */
     data: AnalyticsDataCreateManyInput | AnalyticsDataCreateManyInput[]
+=======
+     * Skip the first `n` VerificationTokens.
+     */
+    skip?: number
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationToken create
+   */
+  export type VerificationTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * The data needed to create a VerificationToken.
+     */
+    data: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
+  }
+
+  /**
+   * VerificationToken createMany
+   */
+  export type VerificationTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VerificationTokens.
+     */
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
     skipDuplicates?: boolean
   }
 
   /**
+<<<<<<< HEAD
    * AnalyticsData createManyAndReturn
    */
   export type AnalyticsDataCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19650,11 +27926,68 @@ export namespace Prisma {
     where?: AnalyticsDataWhereInput
     /**
      * Limit how many AnalyticsData to update.
+=======
+   * VerificationToken createManyAndReturn
+   */
+  export type VerificationTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * The data used to create many VerificationTokens.
+     */
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VerificationToken update
+   */
+  export type VerificationTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * The data needed to update a VerificationToken.
+     */
+    data: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
+    /**
+     * Choose, which VerificationToken to update.
+     */
+    where: VerificationTokenWhereUniqueInput
+  }
+
+  /**
+   * VerificationToken updateMany
+   */
+  export type VerificationTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VerificationTokens.
+     */
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which VerificationTokens to update
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * Limit how many VerificationTokens to update.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     limit?: number
   }
 
   /**
+<<<<<<< HEAD
    * AnalyticsData updateManyAndReturn
    */
   export type AnalyticsDataUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19746,11 +28079,35 @@ export namespace Prisma {
     where?: AnalyticsDataWhereInput
     /**
      * Limit how many AnalyticsData to delete.
+=======
+   * VerificationToken updateManyAndReturn
+   */
+  export type VerificationTokenUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * The data used to update VerificationTokens.
+     */
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which VerificationTokens to update
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * Limit how many VerificationTokens to update.
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
      */
     limit?: number
   }
 
   /**
+<<<<<<< HEAD
    * AnalyticsData without action
    */
   export type AnalyticsDataDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19766,6 +28123,77 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AnalyticsDataInclude<ExtArgs> | null
+=======
+   * VerificationToken upsert
+   */
+  export type VerificationTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * The filter to search for the VerificationToken to update in case it exists.
+     */
+    where: VerificationTokenWhereUniqueInput
+    /**
+     * In case the VerificationToken found by the `where` argument doesn't exist, create a new VerificationToken with this data.
+     */
+    create: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
+    /**
+     * In case the VerificationToken was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
+  }
+
+  /**
+   * VerificationToken delete
+   */
+  export type VerificationTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+    /**
+     * Filter which VerificationToken to delete.
+     */
+    where: VerificationTokenWhereUniqueInput
+  }
+
+  /**
+   * VerificationToken deleteMany
+   */
+  export type VerificationTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VerificationTokens to delete
+     */
+    where?: VerificationTokenWhereInput
+    /**
+     * Limit how many VerificationTokens to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VerificationToken without action
+   */
+  export type VerificationTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VerificationToken
+     */
+    omit?: VerificationTokenOmit<ExtArgs> | null
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
 
@@ -19798,6 +28226,42 @@ export namespace Prisma {
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const CampaignScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    tone: 'tone',
+    emailType: 'emailType',
+    context: 'context',
+    status: 'status',
+    userId: 'userId',
+    stats: 'stats',
+    totalEmails: 'totalEmails',
+    successful: 'successful',
+    failed: 'failed',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CampaignScalarFieldEnum = (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
+
+
+  export const LeadScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    name: 'name',
+    data: 'data',
+    campaignId: 'campaignId',
+    status: 'status',
+    sentAt: 'sentAt',
+    emailContent: 'emailContent',
+    subject: 'subject',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
 
 
   export const SessionScalarFieldEnum: {
@@ -19894,18 +28358,64 @@ export namespace Prisma {
   export type CallScalarFieldEnum = (typeof CallScalarFieldEnum)[keyof typeof CallScalarFieldEnum]
 
 
+  export const ProductPhotographySessionScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    productType: 'productType',
+    style: 'style',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductPhotographySessionScalarFieldEnum = (typeof ProductPhotographySessionScalarFieldEnum)[keyof typeof ProductPhotographySessionScalarFieldEnum]
+
+
   export const ProductImageScalarFieldEnum: {
     id: 'id',
+    sessionId: 'sessionId',
     companyId: 'companyId',
     originalUrl: 'originalUrl',
     generatedUrls: 'generatedUrls',
     style: 'style',
     background: 'background',
+    prompt: 'prompt',
     status: 'status',
-    createdAt: 'createdAt'
+    isSelected: 'isSelected',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
+
+
+  export const DocumentProcessingJobScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    userId: 'userId',
+    filePath: 'filePath',
+    fileName: 'fileName',
+    fileType: 'fileType',
+    status: 'status',
+    error: 'error',
+    vectorStoreId: 'vectorStoreId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DocumentProcessingJobScalarFieldEnum = (typeof DocumentProcessingJobScalarFieldEnum)[keyof typeof DocumentProcessingJobScalarFieldEnum]
+
+
+  export const DocumentChunkScalarFieldEnum: {
+    id: 'id',
+    documentId: 'documentId',
+    content: 'content',
+    embedding: 'embedding',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type DocumentChunkScalarFieldEnum = (typeof DocumentChunkScalarFieldEnum)[keyof typeof DocumentChunkScalarFieldEnum]
 
 
   export const DocumentScalarFieldEnum: {
@@ -19916,7 +28426,9 @@ export namespace Prisma {
     fileType: 'fileType',
     content: 'content',
     status: 'status',
-    createdAt: 'createdAt'
+    vectorStoreId: 'vectorStoreId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
@@ -19971,6 +28483,7 @@ export namespace Prisma {
   export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
+<<<<<<< HEAD
   export const SocialConnectionScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -20007,6 +28520,33 @@ export namespace Prisma {
   };
 
   export type AnalyticsDataScalarFieldEnum = (typeof AnalyticsDataScalarFieldEnum)[keyof typeof AnalyticsDataScalarFieldEnum]
+=======
+  export const AccountScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    type: 'type',
+    provider: 'provider',
+    providerAccountId: 'providerAccountId',
+    refresh_token: 'refresh_token',
+    access_token: 'access_token',
+    expires_at: 'expires_at',
+    token_type: 'token_type',
+    scope: 'scope',
+    id_token: 'id_token',
+    session_state: 'session_state'
+  };
+
+  export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+  export const VerificationTokenScalarFieldEnum: {
+    identifier: 'identifier',
+    token: 'token',
+    expires: 'expires'
+  };
+
+  export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
 
 
   export const SortOrder: {
@@ -20105,13 +28645,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -20140,9 +28673,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float'
+   * Reference to a field of type 'Boolean'
    */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -20150,6 +28683,13 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
   /**
    * Deep Input Types
@@ -20173,6 +28713,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     sessions?: SessionListRelationFilter
+    accounts?: AccountListRelationFilter
     contentItems?: ContentItemListRelationFilter
     voiceAgents?: VoiceAgentListRelationFilter
     chatMessages?: ChatMessageListRelationFilter
@@ -20197,6 +28738,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
     sessions?: SessionOrderByRelationAggregateInput
+    accounts?: AccountOrderByRelationAggregateInput
     contentItems?: ContentItemOrderByRelationAggregateInput
     voiceAgents?: VoiceAgentOrderByRelationAggregateInput
     chatMessages?: ChatMessageOrderByRelationAggregateInput
@@ -20224,6 +28766,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     sessions?: SessionListRelationFilter
+    accounts?: AccountListRelationFilter
     contentItems?: ContentItemListRelationFilter
     voiceAgents?: VoiceAgentListRelationFilter
     chatMessages?: ChatMessageListRelationFilter
@@ -20266,6 +28809,191 @@ export namespace Prisma {
     companyId?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type CampaignWhereInput = {
+    AND?: CampaignWhereInput | CampaignWhereInput[]
+    OR?: CampaignWhereInput[]
+    NOT?: CampaignWhereInput | CampaignWhereInput[]
+    id?: StringFilter<"Campaign"> | string
+    name?: StringFilter<"Campaign"> | string
+    tone?: StringFilter<"Campaign"> | string
+    emailType?: StringFilter<"Campaign"> | string
+    context?: StringFilter<"Campaign"> | string
+    status?: StringFilter<"Campaign"> | string
+    userId?: StringFilter<"Campaign"> | string
+    stats?: JsonNullableFilter<"Campaign">
+    totalEmails?: IntFilter<"Campaign"> | number
+    successful?: IntFilter<"Campaign"> | number
+    failed?: IntFilter<"Campaign"> | number
+    createdAt?: DateTimeFilter<"Campaign"> | Date | string
+    updatedAt?: DateTimeFilter<"Campaign"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    leads?: LeadListRelationFilter
+  }
+
+  export type CampaignOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    tone?: SortOrder
+    emailType?: SortOrder
+    context?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    stats?: SortOrderInput | SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    leads?: LeadOrderByRelationAggregateInput
+  }
+
+  export type CampaignWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CampaignWhereInput | CampaignWhereInput[]
+    OR?: CampaignWhereInput[]
+    NOT?: CampaignWhereInput | CampaignWhereInput[]
+    name?: StringFilter<"Campaign"> | string
+    tone?: StringFilter<"Campaign"> | string
+    emailType?: StringFilter<"Campaign"> | string
+    context?: StringFilter<"Campaign"> | string
+    status?: StringFilter<"Campaign"> | string
+    userId?: StringFilter<"Campaign"> | string
+    stats?: JsonNullableFilter<"Campaign">
+    totalEmails?: IntFilter<"Campaign"> | number
+    successful?: IntFilter<"Campaign"> | number
+    failed?: IntFilter<"Campaign"> | number
+    createdAt?: DateTimeFilter<"Campaign"> | Date | string
+    updatedAt?: DateTimeFilter<"Campaign"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    leads?: LeadListRelationFilter
+  }, "id">
+
+  export type CampaignOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    tone?: SortOrder
+    emailType?: SortOrder
+    context?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    stats?: SortOrderInput | SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CampaignCountOrderByAggregateInput
+    _avg?: CampaignAvgOrderByAggregateInput
+    _max?: CampaignMaxOrderByAggregateInput
+    _min?: CampaignMinOrderByAggregateInput
+    _sum?: CampaignSumOrderByAggregateInput
+  }
+
+  export type CampaignScalarWhereWithAggregatesInput = {
+    AND?: CampaignScalarWhereWithAggregatesInput | CampaignScalarWhereWithAggregatesInput[]
+    OR?: CampaignScalarWhereWithAggregatesInput[]
+    NOT?: CampaignScalarWhereWithAggregatesInput | CampaignScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Campaign"> | string
+    name?: StringWithAggregatesFilter<"Campaign"> | string
+    tone?: StringWithAggregatesFilter<"Campaign"> | string
+    emailType?: StringWithAggregatesFilter<"Campaign"> | string
+    context?: StringWithAggregatesFilter<"Campaign"> | string
+    status?: StringWithAggregatesFilter<"Campaign"> | string
+    userId?: StringWithAggregatesFilter<"Campaign"> | string
+    stats?: JsonNullableWithAggregatesFilter<"Campaign">
+    totalEmails?: IntWithAggregatesFilter<"Campaign"> | number
+    successful?: IntWithAggregatesFilter<"Campaign"> | number
+    failed?: IntWithAggregatesFilter<"Campaign"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
+  }
+
+  export type LeadWhereInput = {
+    AND?: LeadWhereInput | LeadWhereInput[]
+    OR?: LeadWhereInput[]
+    NOT?: LeadWhereInput | LeadWhereInput[]
+    id?: StringFilter<"Lead"> | string
+    email?: StringFilter<"Lead"> | string
+    name?: StringNullableFilter<"Lead"> | string | null
+    data?: JsonFilter<"Lead">
+    campaignId?: StringFilter<"Lead"> | string
+    status?: StringFilter<"Lead"> | string
+    sentAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableFilter<"Lead"> | string | null
+    subject?: StringNullableFilter<"Lead"> | string | null
+    createdAt?: DateTimeFilter<"Lead"> | Date | string
+    updatedAt?: DateTimeFilter<"Lead"> | Date | string
+    campaign?: XOR<CampaignScalarRelationFilter, CampaignWhereInput>
+  }
+
+  export type LeadOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    name?: SortOrderInput | SortOrder
+    data?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    subject?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    campaign?: CampaignOrderByWithRelationInput
+  }
+
+  export type LeadWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeadWhereInput | LeadWhereInput[]
+    OR?: LeadWhereInput[]
+    NOT?: LeadWhereInput | LeadWhereInput[]
+    email?: StringFilter<"Lead"> | string
+    name?: StringNullableFilter<"Lead"> | string | null
+    data?: JsonFilter<"Lead">
+    campaignId?: StringFilter<"Lead"> | string
+    status?: StringFilter<"Lead"> | string
+    sentAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableFilter<"Lead"> | string | null
+    subject?: StringNullableFilter<"Lead"> | string | null
+    createdAt?: DateTimeFilter<"Lead"> | Date | string
+    updatedAt?: DateTimeFilter<"Lead"> | Date | string
+    campaign?: XOR<CampaignScalarRelationFilter, CampaignWhereInput>
+  }, "id">
+
+  export type LeadOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    name?: SortOrderInput | SortOrder
+    data?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    subject?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeadCountOrderByAggregateInput
+    _max?: LeadMaxOrderByAggregateInput
+    _min?: LeadMinOrderByAggregateInput
+  }
+
+  export type LeadScalarWhereWithAggregatesInput = {
+    AND?: LeadScalarWhereWithAggregatesInput | LeadScalarWhereWithAggregatesInput[]
+    OR?: LeadScalarWhereWithAggregatesInput[]
+    NOT?: LeadScalarWhereWithAggregatesInput | LeadScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Lead"> | string
+    email?: StringWithAggregatesFilter<"Lead"> | string
+    name?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    data?: JsonWithAggregatesFilter<"Lead">
+    campaignId?: StringWithAggregatesFilter<"Lead"> | string
+    status?: StringWithAggregatesFilter<"Lead"> | string
+    sentAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    emailContent?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    subject?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Lead"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Lead"> | Date | string
   }
 
   export type SessionWhereInput = {
@@ -20345,6 +29073,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
+    photographySessions?: ProductPhotographySessionListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -20371,6 +29101,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventOrderByRelationAggregateInput
     chatConversations?: ChatConversationOrderByRelationAggregateInput
     productImages?: ProductImageOrderByRelationAggregateInput
+    photographySessions?: ProductPhotographySessionOrderByRelationAggregateInput
+    documentProcessingJobs?: DocumentProcessingJobOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -20400,6 +29132,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
+    photographySessions?: ProductPhotographySessionListRelationFilter
+    documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }, "id">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -20773,30 +29507,108 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Call"> | Date | string
   }
 
+  export type ProductPhotographySessionWhereInput = {
+    AND?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    OR?: ProductPhotographySessionWhereInput[]
+    NOT?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    id?: StringFilter<"ProductPhotographySession"> | string
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    images?: ProductImageListRelationFilter
+  }
+
+  export type ProductPhotographySessionOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    images?: ProductImageOrderByRelationAggregateInput
+  }
+
+  export type ProductPhotographySessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    OR?: ProductPhotographySessionWhereInput[]
+    NOT?: ProductPhotographySessionWhereInput | ProductPhotographySessionWhereInput[]
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    images?: ProductImageListRelationFilter
+  }, "id">
+
+  export type ProductPhotographySessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductPhotographySessionCountOrderByAggregateInput
+    _max?: ProductPhotographySessionMaxOrderByAggregateInput
+    _min?: ProductPhotographySessionMinOrderByAggregateInput
+  }
+
+  export type ProductPhotographySessionScalarWhereWithAggregatesInput = {
+    AND?: ProductPhotographySessionScalarWhereWithAggregatesInput | ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    OR?: ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    NOT?: ProductPhotographySessionScalarWhereWithAggregatesInput | ProductPhotographySessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    companyId?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    productType?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    style?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    status?: StringWithAggregatesFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductPhotographySession"> | Date | string
+  }
+
   export type ProductImageWhereInput = {
     AND?: ProductImageWhereInput | ProductImageWhereInput[]
     OR?: ProductImageWhereInput[]
     NOT?: ProductImageWhereInput | ProductImageWhereInput[]
     id?: StringFilter<"ProductImage"> | string
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+    session?: XOR<ProductPhotographySessionScalarRelationFilter, ProductPhotographySessionWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }
 
   export type ProductImageOrderByWithRelationInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrderInput | SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
+    session?: ProductPhotographySessionOrderByWithRelationInput
     company?: CompanyOrderByWithRelationInput
   }
 
@@ -20805,25 +29617,34 @@ export namespace Prisma {
     AND?: ProductImageWhereInput | ProductImageWhereInput[]
     OR?: ProductImageWhereInput[]
     NOT?: ProductImageWhereInput | ProductImageWhereInput[]
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+    session?: XOR<ProductPhotographySessionScalarRelationFilter, ProductPhotographySessionWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }, "id">
 
   export type ProductImageOrderByWithAggregationInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrderInput | SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: ProductImageCountOrderByAggregateInput
     _max?: ProductImageMaxOrderByAggregateInput
     _min?: ProductImageMinOrderByAggregateInput
@@ -20834,13 +29655,167 @@ export namespace Prisma {
     OR?: ProductImageScalarWhereWithAggregatesInput[]
     NOT?: ProductImageScalarWhereWithAggregatesInput | ProductImageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ProductImage"> | string
+    sessionId?: StringWithAggregatesFilter<"ProductImage"> | string
     companyId?: StringWithAggregatesFilter<"ProductImage"> | string
     originalUrl?: StringWithAggregatesFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringWithAggregatesFilter<"ProductImage"> | string
     background?: StringWithAggregatesFilter<"ProductImage"> | string
+    prompt?: StringNullableWithAggregatesFilter<"ProductImage"> | string | null
     status?: StringWithAggregatesFilter<"ProductImage"> | string
+    isSelected?: BoolWithAggregatesFilter<"ProductImage"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
+  }
+
+  export type DocumentProcessingJobWhereInput = {
+    AND?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    OR?: DocumentProcessingJobWhereInput[]
+    NOT?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    id?: StringFilter<"DocumentProcessingJob"> | string
+    companyId?: StringFilter<"DocumentProcessingJob"> | string
+    userId?: StringFilter<"DocumentProcessingJob"> | string
+    filePath?: StringFilter<"DocumentProcessingJob"> | string
+    fileName?: StringFilter<"DocumentProcessingJob"> | string
+    fileType?: StringFilter<"DocumentProcessingJob"> | string
+    status?: StringFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type DocumentProcessingJobOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type DocumentProcessingJobWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    OR?: DocumentProcessingJobWhereInput[]
+    NOT?: DocumentProcessingJobWhereInput | DocumentProcessingJobWhereInput[]
+    companyId?: StringFilter<"DocumentProcessingJob"> | string
+    userId?: StringFilter<"DocumentProcessingJob"> | string
+    filePath?: StringFilter<"DocumentProcessingJob"> | string
+    fileName?: StringFilter<"DocumentProcessingJob"> | string
+    fileType?: StringFilter<"DocumentProcessingJob"> | string
+    status?: StringFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentProcessingJob"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type DocumentProcessingJobOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DocumentProcessingJobCountOrderByAggregateInput
+    _max?: DocumentProcessingJobMaxOrderByAggregateInput
+    _min?: DocumentProcessingJobMinOrderByAggregateInput
+  }
+
+  export type DocumentProcessingJobScalarWhereWithAggregatesInput = {
+    AND?: DocumentProcessingJobScalarWhereWithAggregatesInput | DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    OR?: DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    NOT?: DocumentProcessingJobScalarWhereWithAggregatesInput | DocumentProcessingJobScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    companyId?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    userId?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    filePath?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    fileName?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    fileType?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    status?: StringWithAggregatesFilter<"DocumentProcessingJob"> | string
+    error?: StringNullableWithAggregatesFilter<"DocumentProcessingJob"> | string | null
+    vectorStoreId?: StringNullableWithAggregatesFilter<"DocumentProcessingJob"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DocumentProcessingJob"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DocumentProcessingJob"> | Date | string
+  }
+
+  export type DocumentChunkWhereInput = {
+    AND?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    OR?: DocumentChunkWhereInput[]
+    NOT?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    id?: StringFilter<"DocumentChunk"> | string
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }
+
+  export type DocumentChunkOrderByWithRelationInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    document?: DocumentOrderByWithRelationInput
+  }
+
+  export type DocumentChunkWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    OR?: DocumentChunkWhereInput[]
+    NOT?: DocumentChunkWhereInput | DocumentChunkWhereInput[]
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
+    document?: XOR<DocumentScalarRelationFilter, DocumentWhereInput>
+  }, "id">
+
+  export type DocumentChunkOrderByWithAggregationInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: DocumentChunkCountOrderByAggregateInput
+    _avg?: DocumentChunkAvgOrderByAggregateInput
+    _max?: DocumentChunkMaxOrderByAggregateInput
+    _min?: DocumentChunkMinOrderByAggregateInput
+    _sum?: DocumentChunkSumOrderByAggregateInput
+  }
+
+  export type DocumentChunkScalarWhereWithAggregatesInput = {
+    AND?: DocumentChunkScalarWhereWithAggregatesInput | DocumentChunkScalarWhereWithAggregatesInput[]
+    OR?: DocumentChunkScalarWhereWithAggregatesInput[]
+    NOT?: DocumentChunkScalarWhereWithAggregatesInput | DocumentChunkScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    documentId?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    content?: StringWithAggregatesFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableWithAggregatesFilter<"DocumentChunk">
+    createdAt?: DateTimeWithAggregatesFilter<"DocumentChunk"> | Date | string
   }
 
   export type DocumentWhereInput = {
@@ -20854,8 +29829,11 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    chunks?: DocumentChunkListRelationFilter
   }
 
   export type DocumentOrderByWithRelationInput = {
@@ -20866,8 +29844,11 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrderInput | SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
+    chunks?: DocumentChunkOrderByRelationAggregateInput
   }
 
   export type DocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -20881,8 +29862,11 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    chunks?: DocumentChunkListRelationFilter
   }, "id">
 
   export type DocumentOrderByWithAggregationInput = {
@@ -20893,7 +29877,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrderInput | SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: DocumentCountOrderByAggregateInput
     _max?: DocumentMaxOrderByAggregateInput
     _min?: DocumentMinOrderByAggregateInput
@@ -20910,7 +29896,9 @@ export namespace Prisma {
     fileType?: StringWithAggregatesFilter<"Document"> | string
     content?: StringNullableWithAggregatesFilter<"Document"> | string | null
     status?: StringWithAggregatesFilter<"Document"> | string
+    vectorStoreId?: StringNullableWithAggregatesFilter<"Document"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Document"> | Date | string
   }
 
   export type ActivityLogWhereInput = {
@@ -21173,6 +30161,7 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ChatMessage"> | Date | string
   }
 
+<<<<<<< HEAD
   export type SocialConnectionWhereInput = {
     AND?: SocialConnectionWhereInput | SocialConnectionWhereInput[]
     OR?: SocialConnectionWhereInput[]
@@ -21362,6 +30351,142 @@ export namespace Prisma {
     expiry?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
+=======
+  export type AccountWhereInput = {
+    AND?: AccountWhereInput | AccountWhereInput[]
+    OR?: AccountWhereInput[]
+    NOT?: AccountWhereInput | AccountWhereInput[]
+    id?: StringFilter<"Account"> | string
+    userId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
+    providerAccountId?: StringFilter<"Account"> | string
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AccountOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
+    providerAccountId?: SortOrder
+    refresh_token?: SortOrderInput | SortOrder
+    access_token?: SortOrderInput | SortOrder
+    expires_at?: SortOrderInput | SortOrder
+    token_type?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    id_token?: SortOrderInput | SortOrder
+    session_state?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AccountWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    provider_providerAccountId?: AccountProviderProviderAccountIdCompoundUniqueInput
+    AND?: AccountWhereInput | AccountWhereInput[]
+    OR?: AccountWhereInput[]
+    NOT?: AccountWhereInput | AccountWhereInput[]
+    userId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
+    providerAccountId?: StringFilter<"Account"> | string
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "provider_providerAccountId">
+
+  export type AccountOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
+    providerAccountId?: SortOrder
+    refresh_token?: SortOrderInput | SortOrder
+    access_token?: SortOrderInput | SortOrder
+    expires_at?: SortOrderInput | SortOrder
+    token_type?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    id_token?: SortOrderInput | SortOrder
+    session_state?: SortOrderInput | SortOrder
+    _count?: AccountCountOrderByAggregateInput
+    _avg?: AccountAvgOrderByAggregateInput
+    _max?: AccountMaxOrderByAggregateInput
+    _min?: AccountMinOrderByAggregateInput
+    _sum?: AccountSumOrderByAggregateInput
+  }
+
+  export type AccountScalarWhereWithAggregatesInput = {
+    AND?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
+    OR?: AccountScalarWhereWithAggregatesInput[]
+    NOT?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Account"> | string
+    userId?: StringWithAggregatesFilter<"Account"> | string
+    type?: StringWithAggregatesFilter<"Account"> | string
+    provider?: StringWithAggregatesFilter<"Account"> | string
+    providerAccountId?: StringWithAggregatesFilter<"Account"> | string
+    refresh_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    access_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    expires_at?: IntNullableWithAggregatesFilter<"Account"> | number | null
+    token_type?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    scope?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    id_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    session_state?: StringNullableWithAggregatesFilter<"Account"> | string | null
+  }
+
+  export type VerificationTokenWhereInput = {
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    identifier?: StringFilter<"VerificationToken"> | string
+    token?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+  }
+
+  export type VerificationTokenOrderByWithRelationInput = {
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+  }
+
+  export type VerificationTokenWhereUniqueInput = Prisma.AtLeast<{
+    token?: string
+    identifier_token?: VerificationTokenIdentifierTokenCompoundUniqueInput
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    identifier?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+  }, "token" | "identifier_token">
+
+  export type VerificationTokenOrderByWithAggregationInput = {
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    _count?: VerificationTokenCountOrderByAggregateInput
+    _max?: VerificationTokenMaxOrderByAggregateInput
+    _min?: VerificationTokenMinOrderByAggregateInput
+  }
+
+  export type VerificationTokenScalarWhereWithAggregatesInput = {
+    AND?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    OR?: VerificationTokenScalarWhereWithAggregatesInput[]
+    NOT?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    identifier?: StringWithAggregatesFilter<"VerificationToken"> | string
+    token?: StringWithAggregatesFilter<"VerificationToken"> | string
+    expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
   export type UserCreateInput = {
@@ -21377,6 +30502,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -21400,6 +30526,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -21423,6 +30550,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -21446,6 +30574,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -21493,6 +30622,218 @@ export namespace Prisma {
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CampaignCreateInput = {
+    id?: string
+    name: string
+    tone: string
+    emailType: string
+    context: string
+    status?: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutCampaignsInput
+    leads?: LeadCreateNestedManyWithoutCampaignInput
+  }
+
+  export type CampaignUncheckedCreateInput = {
+    id?: string
+    name: string
+    tone: string
+    emailType: string
+    context: string
+    status?: string
+    userId: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    leads?: LeadUncheckedCreateNestedManyWithoutCampaignInput
+  }
+
+  export type CampaignUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    emailType?: StringFieldUpdateOperationsInput | string
+    context?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCampaignsNestedInput
+    leads?: LeadUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type CampaignUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    emailType?: StringFieldUpdateOperationsInput | string
+    context?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leads?: LeadUncheckedUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type CampaignCreateManyInput = {
+    id?: string
+    name: string
+    tone: string
+    emailType: string
+    context: string
+    status?: string
+    userId: string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: number
+    successful?: number
+    failed?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CampaignUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    emailType?: StringFieldUpdateOperationsInput | string
+    context?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CampaignUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    emailType?: StringFieldUpdateOperationsInput | string
+    context?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stats?: NullableJsonNullValueInput | InputJsonValue
+    totalEmails?: IntFieldUpdateOperationsInput | number
+    successful?: IntFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadCreateInput = {
+    id?: string
+    email: string
+    name?: string | null
+    data: JsonNullValueInput | InputJsonValue
+    status?: string
+    sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaign: CampaignCreateNestedOneWithoutLeadsInput
+  }
+
+  export type LeadUncheckedCreateInput = {
+    id?: string
+    email: string
+    name?: string | null
+    data: JsonNullValueInput | InputJsonValue
+    campaignId: string
+    status?: string
+    sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeadUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    data?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaign?: CampaignUpdateOneRequiredWithoutLeadsNestedInput
+  }
+
+  export type LeadUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    data?: JsonNullValueInput | InputJsonValue
+    campaignId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadCreateManyInput = {
+    id?: string
+    email: string
+    name?: string | null
+    data: JsonNullValueInput | InputJsonValue
+    campaignId: string
+    status?: string
+    sentAt?: Date | string | null
+    emailContent?: string | null
+    subject?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeadUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    data?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    data?: JsonNullValueInput | InputJsonValue
+    campaignId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21569,6 +30910,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -21595,6 +30938,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -21621,6 +30966,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -21647,6 +30994,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -22062,26 +31411,107 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductPhotographySessionCreateInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutPhotographySessionsInput
+    images?: ProductImageCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput
+    images?: ProductImageUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionCreateManyInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductImageCreateInput = {
     id?: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductPhotographySessionCreateNestedOneWithoutImagesInput
     company: CompanyCreateNestedOneWithoutProductImagesInput
   }
 
   export type ProductImageUncheckedCreateInput = {
     id?: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageUpdateInput = {
@@ -22090,31 +31520,43 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput
     company?: CompanyUpdateOneRequiredWithoutProductImagesNestedInput
   }
 
   export type ProductImageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageCreateManyInput = {
     id?: string
+    sessionId: string
     companyId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageUpdateManyMutationInput = {
@@ -22123,18 +31565,183 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobCreateInput = {
+    id?: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDocumentProcessingJobsInput
+    user: UserCreateNestedOneWithoutDocumentProcessingJobsInput
+  }
+
+  export type DocumentProcessingJobUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+    user?: UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobCreateManyInput = {
+    id?: string
+    companyId: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    document: DocumentCreateNestedOneWithoutChunksInput
+  }
+
+  export type DocumentChunkUncheckedCreateInput = {
+    id?: string
+    documentId: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: DocumentUpdateOneRequiredWithoutChunksNestedInput
+  }
+
+  export type DocumentChunkUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateManyInput = {
+    id?: string
+    documentId: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -22145,8 +31752,11 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutDocumentsInput
+    chunks?: DocumentChunkCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateInput = {
@@ -22157,7 +31767,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUpdateInput = {
@@ -22167,8 +31780,11 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutDocumentsNestedInput
+    chunks?: DocumentChunkUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateInput = {
@@ -22179,7 +31795,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentCreateManyInput = {
@@ -22190,7 +31809,9 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type DocumentUpdateManyMutationInput = {
@@ -22200,7 +31821,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentUncheckedUpdateManyInput = {
@@ -22211,7 +31834,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ActivityLogCreateInput = {
@@ -22469,6 +32094,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+<<<<<<< HEAD
   export type SocialConnectionCreateInput = {
     id?: string
     platform: string
@@ -22689,6 +32315,152 @@ export namespace Prisma {
     expiry?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+=======
+  export type AccountCreateInput = {
+    id?: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+    user: UserCreateNestedOneWithoutAccountsInput
+  }
+
+  export type AccountUncheckedCreateInput = {
+    id?: string
+    userId: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+  }
+
+  export type AccountUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutAccountsNestedInput
+  }
+
+  export type AccountUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AccountCreateManyInput = {
+    id?: string
+    userId: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+  }
+
+  export type AccountUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AccountUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type VerificationTokenCreateInput = {
+    identifier: string
+    token: string
+    expires: Date | string
+  }
+
+  export type VerificationTokenUncheckedCreateInput = {
+    identifier: string
+    token: string
+    expires: Date | string
+  }
+
+  export type VerificationTokenUpdateInput = {
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTokenUncheckedUpdateInput = {
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTokenCreateManyInput = {
+    identifier: string
+    token: string
+    expires: Date | string
+  }
+
+  export type VerificationTokenUpdateManyMutationInput = {
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTokenUncheckedUpdateManyInput = {
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -22761,6 +32533,12 @@ export namespace Prisma {
     none?: SessionWhereInput
   }
 
+  export type AccountListRelationFilter = {
+    every?: AccountWhereInput
+    some?: AccountWhereInput
+    none?: AccountWhereInput
+  }
+
   export type ContentItemListRelationFilter = {
     every?: ContentItemWhereInput
     some?: ContentItemWhereInput
@@ -22815,6 +32593,10 @@ export namespace Prisma {
   }
 
   export type SessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AccountOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -22965,10 +32747,248 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
 
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
+  }
+
+  export type LeadListRelationFilter = {
+    every?: LeadWhereInput
+    some?: LeadWhereInput
+    none?: LeadWhereInput
+  }
+
+  export type LeadOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CampaignCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    tone?: SortOrder
+    emailType?: SortOrder
+    context?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    stats?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CampaignAvgOrderByAggregateInput = {
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+  }
+
+  export type CampaignMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    tone?: SortOrder
+    emailType?: SortOrder
+    context?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CampaignMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    tone?: SortOrder
+    emailType?: SortOrder
+    context?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CampaignSumOrderByAggregateInput = {
+    totalEmails?: SortOrder
+    successful?: SortOrder
+    failed?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type CampaignScalarRelationFilter = {
+    is?: CampaignWhereInput
+    isNot?: CampaignWhereInput
+  }
+
+  export type LeadCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    data?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    emailContent?: SortOrder
+    subject?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type SessionCountOrderByAggregateInput = {
@@ -23015,6 +33035,12 @@ export namespace Prisma {
     none?: ProductImageWhereInput
   }
 
+  export type ProductPhotographySessionListRelationFilter = {
+    every?: ProductPhotographySessionWhereInput
+    some?: ProductPhotographySessionWhereInput
+    none?: ProductPhotographySessionWhereInput
+  }
+
   export type UserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -23024,6 +33050,10 @@ export namespace Prisma {
   }
 
   export type ProductImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductPhotographySessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -23088,29 +33118,6 @@ export namespace Prisma {
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type CompanyScalarRelationFilter = {
     is?: CompanyWhereInput
@@ -23161,32 +33168,6 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type ScriptNullableScalarRelationFilter = {
@@ -23242,29 +33223,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
-  export type JsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type ScriptCountOrderByAggregateInput = {
     id?: SortOrder
@@ -23292,32 +33250,6 @@ export namespace Prisma {
     fallback?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -23396,6 +33328,36 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type ProductPhotographySessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPhotographySessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPhotographySessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    style?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -23404,35 +33366,148 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type ProductPhotographySessionScalarRelationFilter = {
+    is?: ProductPhotographySessionWhereInput
+    isNot?: ProductPhotographySessionWhereInput
+  }
+
   export type ProductImageCountOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     generatedUrls?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ProductImageMaxOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ProductImageMinOrderByAggregateInput = {
     id?: SortOrder
+    sessionId?: SortOrder
     companyId?: SortOrder
     originalUrl?: SortOrder
     style?: SortOrder
     background?: SortOrder
+    prompt?: SortOrder
     status?: SortOrder
+    isSelected?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentProcessingJobCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentProcessingJobMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentProcessingJobMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    filePath?: SortOrder
+    fileName?: SortOrder
+    fileType?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    vectorStoreId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloatNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    has?: number | FloatFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type DocumentScalarRelationFilter = {
+    is?: DocumentWhereInput
+    isNot?: DocumentWhereInput
+  }
+
+  export type DocumentChunkCountOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    embedding?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkAvgOrderByAggregateInput = {
+    embedding?: SortOrder
+  }
+
+  export type DocumentChunkMaxOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkMinOrderByAggregateInput = {
+    id?: SortOrder
+    documentId?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DocumentChunkSumOrderByAggregateInput = {
+    embedding?: SortOrder
+  }
+
+  export type DocumentChunkListRelationFilter = {
+    every?: DocumentChunkWhereInput
+    some?: DocumentChunkWhereInput
+    none?: DocumentChunkWhereInput
+  }
+
+  export type DocumentChunkOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type DocumentCountOrderByAggregateInput = {
@@ -23443,7 +33518,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type DocumentMaxOrderByAggregateInput = {
@@ -23454,7 +33531,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type DocumentMinOrderByAggregateInput = {
@@ -23465,7 +33544,9 @@ export namespace Prisma {
     fileType?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    vectorStoreId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type ActivityLogCountOrderByAggregateInput = {
@@ -23585,6 +33666,7 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+<<<<<<< HEAD
   export type SocialConnectionUserIdPlatformCompoundUniqueInput = {
     userId: string
     platform: string
@@ -23682,6 +33764,87 @@ export namespace Prisma {
     expiry?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+=======
+  export type AccountProviderProviderAccountIdCompoundUniqueInput = {
+    provider: string
+    providerAccountId: string
+  }
+
+  export type AccountCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
+    providerAccountId?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
+  }
+
+  export type AccountAvgOrderByAggregateInput = {
+    expires_at?: SortOrder
+  }
+
+  export type AccountMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
+    providerAccountId?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
+  }
+
+  export type AccountMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
+    providerAccountId?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
+  }
+
+  export type AccountSumOrderByAggregateInput = {
+    expires_at?: SortOrder
+  }
+
+  export type VerificationTokenIdentifierTokenCompoundUniqueInput = {
+    identifier: string
+    token: string
+  }
+
+  export type VerificationTokenCountOrderByAggregateInput = {
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+  }
+
+  export type VerificationTokenMaxOrderByAggregateInput = {
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+  }
+
+  export type VerificationTokenMinOrderByAggregateInput = {
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
   export type CompanyCreateNestedOneWithoutUsersInput = {
@@ -23695,6 +33858,13 @@ export namespace Prisma {
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
     createMany?: SessionCreateManyUserInputEnvelope
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
+  }
+
+  export type AccountCreateNestedManyWithoutUserInput = {
+    create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
+    createMany?: AccountCreateManyUserInputEnvelope
+    connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
   }
 
   export type ContentItemCreateNestedManyWithoutUserInput = {
@@ -23758,6 +33928,13 @@ export namespace Prisma {
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
     createMany?: SessionCreateManyUserInputEnvelope
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
+  }
+
+  export type AccountUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
+    createMany?: AccountCreateManyUserInputEnvelope
+    connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
   }
 
   export type ContentItemUncheckedCreateNestedManyWithoutUserInput = {
@@ -23858,6 +34035,20 @@ export namespace Prisma {
     update?: SessionUpdateWithWhereUniqueWithoutUserInput | SessionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SessionUpdateManyWithWhereWithoutUserInput | SessionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  }
+
+  export type AccountUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
+    upsert?: AccountUpsertWithWhereUniqueWithoutUserInput | AccountUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AccountCreateManyUserInputEnvelope
+    set?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    disconnect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    delete?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    update?: AccountUpdateWithWhereUniqueWithoutUserInput | AccountUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AccountUpdateManyWithWhereWithoutUserInput | AccountUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
   }
 
   export type ContentItemUpdateManyWithoutUserNestedInput = {
@@ -23984,6 +34175,20 @@ export namespace Prisma {
     update?: SessionUpdateWithWhereUniqueWithoutUserInput | SessionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SessionUpdateManyWithWhereWithoutUserInput | SessionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  }
+
+  export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
+    upsert?: AccountUpsertWithWhereUniqueWithoutUserInput | AccountUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AccountCreateManyUserInputEnvelope
+    set?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    disconnect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    delete?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+    update?: AccountUpdateWithWhereUniqueWithoutUserInput | AccountUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AccountUpdateManyWithWhereWithoutUserInput | AccountUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
   }
 
   export type ContentItemUncheckedUpdateManyWithoutUserNestedInput = {
@@ -24168,6 +34373,20 @@ export namespace Prisma {
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
   }
 
+  export type ProductPhotographySessionCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+  }
+
+  export type DocumentProcessingJobCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -24222,6 +34441,20 @@ export namespace Prisma {
     connectOrCreate?: ProductImageCreateOrConnectWithoutCompanyInput | ProductImageCreateOrConnectWithoutCompanyInput[]
     createMany?: ProductImageCreateManyCompanyInputEnvelope
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+  }
+
+  export type DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -24340,6 +34573,34 @@ export namespace Prisma {
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
   }
 
+  export type ProductPhotographySessionUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    set?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    disconnect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    delete?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
+  export type DocumentProcessingJobUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput | DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -24450,6 +34711,34 @@ export namespace Prisma {
     update?: ProductImageUpdateWithWhereUniqueWithoutCompanyInput | ProductImageUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ProductImageUpdateManyWithWhereWithoutCompanyInput | ProductImageUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput> | ProductPhotographySessionCreateWithoutCompanyInput[] | ProductPhotographySessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
+    set?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    disconnect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    delete?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+    update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
+    upsert?: DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
+    set?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    disconnect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    delete?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+    update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput | DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutContentItemsInput = {
@@ -24630,8 +34919,70 @@ export namespace Prisma {
     update?: XOR<XOR<VoiceAgentUpdateToOneWithWhereWithoutCallsInput, VoiceAgentUpdateWithoutCallsInput>, VoiceAgentUncheckedUpdateWithoutCallsInput>
   }
 
+  export type CompanyCreateNestedOneWithoutPhotographySessionsInput = {
+    create?: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPhotographySessionsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type ProductImageCreateNestedManyWithoutSessionInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type ProductImageUncheckedCreateNestedManyWithoutSessionInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput = {
+    create?: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPhotographySessionsInput
+    upsert?: CompanyUpsertWithoutPhotographySessionsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutPhotographySessionsInput, CompanyUpdateWithoutPhotographySessionsInput>, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+  }
+
+  export type ProductImageUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    upsert?: ProductImageUpsertWithWhereUniqueWithoutSessionInput | ProductImageUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    set?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    disconnect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    delete?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    update?: ProductImageUpdateWithWhereUniqueWithoutSessionInput | ProductImageUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: ProductImageUpdateManyWithWhereWithoutSessionInput | ProductImageUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
+  export type ProductImageUncheckedUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput> | ProductImageCreateWithoutSessionInput[] | ProductImageUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: ProductImageCreateOrConnectWithoutSessionInput | ProductImageCreateOrConnectWithoutSessionInput[]
+    upsert?: ProductImageUpsertWithWhereUniqueWithoutSessionInput | ProductImageUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: ProductImageCreateManySessionInputEnvelope
+    set?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    disconnect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    delete?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+    update?: ProductImageUpdateWithWhereUniqueWithoutSessionInput | ProductImageUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: ProductImageUpdateManyWithWhereWithoutSessionInput | ProductImageUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
   export type ProductImageCreategeneratedUrlsInput = {
     set: string[]
+  }
+
+  export type ProductPhotographySessionCreateNestedOneWithoutImagesInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutImagesInput
+    connect?: ProductPhotographySessionWhereUniqueInput
   }
 
   export type CompanyCreateNestedOneWithoutProductImagesInput = {
@@ -24645,6 +34996,14 @@ export namespace Prisma {
     push?: string | string[]
   }
 
+  export type ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput = {
+    create?: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutImagesInput
+    upsert?: ProductPhotographySessionUpsertWithoutImagesInput
+    connect?: ProductPhotographySessionWhereUniqueInput
+    update?: XOR<XOR<ProductPhotographySessionUpdateToOneWithWhereWithoutImagesInput, ProductPhotographySessionUpdateWithoutImagesInput>, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
+  }
+
   export type CompanyUpdateOneRequiredWithoutProductImagesNestedInput = {
     create?: XOR<CompanyCreateWithoutProductImagesInput, CompanyUncheckedCreateWithoutProductImagesInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutProductImagesInput
@@ -24653,10 +35012,75 @@ export namespace Prisma {
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutProductImagesInput, CompanyUpdateWithoutProductImagesInput>, CompanyUncheckedUpdateWithoutProductImagesInput>
   }
 
+  export type CompanyCreateNestedOneWithoutDocumentProcessingJobsInput = {
+    create?: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDocumentProcessingJobsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutDocumentProcessingJobsInput = {
+    create?: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDocumentProcessingJobsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput = {
+    create?: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDocumentProcessingJobsInput
+    upsert?: CompanyUpsertWithoutDocumentProcessingJobsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutDocumentProcessingJobsInput, CompanyUpdateWithoutDocumentProcessingJobsInput>, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput = {
+    create?: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDocumentProcessingJobsInput
+    upsert?: UserUpsertWithoutDocumentProcessingJobsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDocumentProcessingJobsInput, UserUpdateWithoutDocumentProcessingJobsInput>, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type DocumentChunkCreateembeddingInput = {
+    set: number[]
+  }
+
+  export type DocumentCreateNestedOneWithoutChunksInput = {
+    create?: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutChunksInput
+    connect?: DocumentWhereUniqueInput
+  }
+
+  export type DocumentChunkUpdateembeddingInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type DocumentUpdateOneRequiredWithoutChunksNestedInput = {
+    create?: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    connectOrCreate?: DocumentCreateOrConnectWithoutChunksInput
+    upsert?: DocumentUpsertWithoutChunksInput
+    connect?: DocumentWhereUniqueInput
+    update?: XOR<XOR<DocumentUpdateToOneWithWhereWithoutChunksInput, DocumentUpdateWithoutChunksInput>, DocumentUncheckedUpdateWithoutChunksInput>
+  }
+
   export type CompanyCreateNestedOneWithoutDocumentsInput = {
     create?: XOR<CompanyCreateWithoutDocumentsInput, CompanyUncheckedCreateWithoutDocumentsInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutDocumentsInput
     connect?: CompanyWhereUniqueInput
+  }
+
+  export type DocumentChunkCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+  }
+
+  export type DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
   }
 
   export type CompanyUpdateOneRequiredWithoutDocumentsNestedInput = {
@@ -24665,6 +35089,34 @@ export namespace Prisma {
     upsert?: CompanyUpsertWithoutDocumentsInput
     connect?: CompanyWhereUniqueInput
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutDocumentsInput, CompanyUpdateWithoutDocumentsInput>, CompanyUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type DocumentChunkUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput | DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    set?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    disconnect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    delete?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    update?: DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput | DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentChunkUpdateManyWithWhereWithoutDocumentInput | DocumentChunkUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+  }
+
+  export type DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput> | DocumentChunkCreateWithoutDocumentInput[] | DocumentChunkUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentChunkCreateOrConnectWithoutDocumentInput | DocumentChunkCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput | DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentChunkCreateManyDocumentInputEnvelope
+    set?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    disconnect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    delete?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    connect?: DocumentChunkWhereUniqueInput | DocumentChunkWhereUniqueInput[]
+    update?: DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput | DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentChunkUpdateManyWithWhereWithoutDocumentInput | DocumentChunkUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutActivityLogsInput = {
@@ -24823,6 +35275,7 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChatMessagesInput, UserUpdateWithoutChatMessagesInput>, UserUncheckedUpdateWithoutChatMessagesInput>
   }
 
+<<<<<<< HEAD
   export type UserCreateNestedOneWithoutSocialConnectionsInput = {
     create?: XOR<UserCreateWithoutSocialConnectionsInput, UserUncheckedCreateWithoutSocialConnectionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSocialConnectionsInput
@@ -24849,6 +35302,20 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAnalyticsDataInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAnalyticsDataInput, UserUpdateWithoutAnalyticsDataInput>, UserUncheckedUpdateWithoutAnalyticsDataInput>
+=======
+  export type UserCreateNestedOneWithoutAccountsInput = {
+    create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
+    create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
+    upsert?: UserUpsertWithoutAccountsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountsInput, UserUpdateWithoutAccountsInput>, UserUncheckedUpdateWithoutAccountsInput>
+>>>>>>> dc5b49b699953fdd2df3908644993cdcca844c6f
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -25001,19 +35468,6 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -25037,6 +35491,33 @@ export namespace Prisma {
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -25059,6 +35540,19 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -25111,6 +35605,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -25136,6 +35632,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -25162,6 +35660,44 @@ export namespace Prisma {
 
   export type SessionCreateManyUserInputEnvelope = {
     data: SessionCreateManyUserInput | SessionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountCreateWithoutUserInput = {
+    id?: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+  }
+
+  export type AccountUncheckedCreateWithoutUserInput = {
+    id?: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+  }
+
+  export type AccountCreateOrConnectWithoutUserInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput>
+  }
+
+  export type AccountCreateManyUserInputEnvelope = {
+    data: AccountCreateManyUserInput | AccountCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -25463,6 +35999,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -25488,6 +36026,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -25514,6 +36054,40 @@ export namespace Prisma {
     userId?: StringFilter<"Session"> | string
     expiresAt?: DateTimeFilter<"Session"> | Date | string
     createdAt?: DateTimeFilter<"Session"> | Date | string
+  }
+
+  export type AccountUpsertWithWhereUniqueWithoutUserInput = {
+    where: AccountWhereUniqueInput
+    update: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
+    create: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput>
+  }
+
+  export type AccountUpdateWithWhereUniqueWithoutUserInput = {
+    where: AccountWhereUniqueInput
+    data: XOR<AccountUpdateWithoutUserInput, AccountUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AccountUpdateManyWithWhereWithoutUserInput = {
+    where: AccountScalarWhereInput
+    data: XOR<AccountUpdateManyMutationInput, AccountUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AccountScalarWhereInput = {
+    AND?: AccountScalarWhereInput | AccountScalarWhereInput[]
+    OR?: AccountScalarWhereInput[]
+    NOT?: AccountScalarWhereInput | AccountScalarWhereInput[]
+    id?: StringFilter<"Account"> | string
+    userId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
+    providerAccountId?: StringFilter<"Account"> | string
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
   }
 
   export type ContentItemUpsertWithWhereUniqueWithoutUserInput = {
@@ -25778,6 +36352,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -25800,6 +36375,7 @@ export namespace Prisma {
     companyId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -25838,6 +36414,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -25860,6 +36437,7 @@ export namespace Prisma {
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -25882,6 +36460,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -25904,6 +36483,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -26007,7 +36587,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentUncheckedCreateWithoutCompanyInput = {
@@ -26017,7 +36600,10 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: DocumentChunkUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type DocumentCreateOrConnectWithoutCompanyInput = {
@@ -26118,18 +36704,26 @@ export namespace Prisma {
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductPhotographySessionCreateNestedOneWithoutImagesInput
   }
 
   export type ProductImageUncheckedCreateWithoutCompanyInput = {
     id?: string
+    sessionId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
     status: string
+    isSelected?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ProductImageCreateOrConnectWithoutCompanyInput = {
@@ -26139,6 +36733,72 @@ export namespace Prisma {
 
   export type ProductImageCreateManyCompanyInputEnvelope = {
     data: ProductImageCreateManyCompanyInput | ProductImageCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductPhotographySessionCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    images?: ProductImageUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type ProductPhotographySessionCreateOrConnectWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    create: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionCreateManyCompanyInputEnvelope = {
+    data: ProductPhotographySessionCreateManyCompanyInput | ProductPhotographySessionCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DocumentProcessingJobCreateWithoutCompanyInput = {
+    id?: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutDocumentProcessingJobsInput
+  }
+
+  export type DocumentProcessingJobUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobCreateOrConnectWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    create: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobCreateManyCompanyInputEnvelope = {
+    data: DocumentProcessingJobCreateManyCompanyInput | DocumentProcessingJobCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -26234,7 +36894,9 @@ export namespace Prisma {
     fileType?: StringFilter<"Document"> | string
     content?: StringNullableFilter<"Document"> | string | null
     status?: StringFilter<"Document"> | string
+    vectorStoreId?: StringNullableFilter<"Document"> | string | null
     createdAt?: DateTimeFilter<"Document"> | Date | string
+    updatedAt?: DateTimeFilter<"Document"> | Date | string
   }
 
   export type ActivityLogUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -26306,13 +36968,62 @@ export namespace Prisma {
     OR?: ProductImageScalarWhereInput[]
     NOT?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
     id?: StringFilter<"ProductImage"> | string
+    sessionId?: StringFilter<"ProductImage"> | string
     companyId?: StringFilter<"ProductImage"> | string
     originalUrl?: StringFilter<"ProductImage"> | string
     generatedUrls?: StringNullableListFilter<"ProductImage">
     style?: StringFilter<"ProductImage"> | string
     background?: StringFilter<"ProductImage"> | string
+    prompt?: StringNullableFilter<"ProductImage"> | string | null
     status?: StringFilter<"ProductImage"> | string
+    isSelected?: BoolFilter<"ProductImage"> | boolean
     createdAt?: DateTimeFilter<"ProductImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductImage"> | Date | string
+  }
+
+  export type ProductPhotographySessionUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    update: XOR<ProductPhotographySessionUpdateWithoutCompanyInput, ProductPhotographySessionUncheckedUpdateWithoutCompanyInput>
+    create: XOR<ProductPhotographySessionCreateWithoutCompanyInput, ProductPhotographySessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    data: XOR<ProductPhotographySessionUpdateWithoutCompanyInput, ProductPhotographySessionUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput = {
+    where: ProductPhotographySessionScalarWhereInput
+    data: XOR<ProductPhotographySessionUpdateManyMutationInput, ProductPhotographySessionUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type ProductPhotographySessionScalarWhereInput = {
+    AND?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+    OR?: ProductPhotographySessionScalarWhereInput[]
+    NOT?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+    id?: StringFilter<"ProductPhotographySession"> | string
+    companyId?: StringFilter<"ProductPhotographySession"> | string
+    productType?: StringFilter<"ProductPhotographySession"> | string
+    style?: StringFilter<"ProductPhotographySession"> | string
+    status?: StringFilter<"ProductPhotographySession"> | string
+    createdAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
+  }
+
+  export type DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    update: XOR<DocumentProcessingJobUpdateWithoutCompanyInput, DocumentProcessingJobUncheckedUpdateWithoutCompanyInput>
+    create: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: DocumentProcessingJobWhereUniqueInput
+    data: XOR<DocumentProcessingJobUpdateWithoutCompanyInput, DocumentProcessingJobUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput = {
+    where: DocumentProcessingJobScalarWhereInput
+    data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyWithoutCompanyInput>
   }
 
   export type CompanyCreateWithoutContentItemsInput = {
@@ -26338,6 +37049,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutContentItemsInput = {
@@ -26363,6 +37076,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutContentItemsInput = {
@@ -26383,6 +37098,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
@@ -26405,6 +37121,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
@@ -26453,6 +37170,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutContentItemsInput = {
@@ -26478,6 +37197,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutContentItemsInput = {
@@ -26504,6 +37225,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
@@ -26526,6 +37248,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
@@ -26558,6 +37281,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVoiceAgentsInput = {
@@ -26583,6 +37308,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVoiceAgentsInput = {
@@ -26628,6 +37355,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
@@ -26650,6 +37378,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
@@ -26730,6 +37459,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -26755,6 +37486,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ScriptUpsertWithoutVoiceAgentsInput = {
@@ -26812,6 +37545,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
@@ -26834,6 +37568,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
@@ -26994,6 +37729,209 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CompanyCreateWithoutPhotographySessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutPhotographySessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutPhotographySessionsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+  }
+
+  export type ProductImageCreateWithoutSessionInput = {
+    id?: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutProductImagesInput
+  }
+
+  export type ProductImageUncheckedCreateWithoutSessionInput = {
+    id?: string
+    companyId: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductImageCreateOrConnectWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    create: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput>
+  }
+
+  export type ProductImageCreateManySessionInputEnvelope = {
+    data: ProductImageCreateManySessionInput | ProductImageCreateManySessionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyUpsertWithoutPhotographySessionsInput = {
+    update: XOR<CompanyUpdateWithoutPhotographySessionsInput, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+    create: XOR<CompanyCreateWithoutPhotographySessionsInput, CompanyUncheckedCreateWithoutPhotographySessionsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutPhotographySessionsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutPhotographySessionsInput, CompanyUncheckedUpdateWithoutPhotographySessionsInput>
+  }
+
+  export type CompanyUpdateWithoutPhotographySessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutPhotographySessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type ProductImageUpsertWithWhereUniqueWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    update: XOR<ProductImageUpdateWithoutSessionInput, ProductImageUncheckedUpdateWithoutSessionInput>
+    create: XOR<ProductImageCreateWithoutSessionInput, ProductImageUncheckedCreateWithoutSessionInput>
+  }
+
+  export type ProductImageUpdateWithWhereUniqueWithoutSessionInput = {
+    where: ProductImageWhereUniqueInput
+    data: XOR<ProductImageUpdateWithoutSessionInput, ProductImageUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type ProductImageUpdateManyWithWhereWithoutSessionInput = {
+    where: ProductImageScalarWhereInput
+    data: XOR<ProductImageUpdateManyMutationInput, ProductImageUncheckedUpdateManyWithoutSessionInput>
+  }
+
+  export type ProductPhotographySessionCreateWithoutImagesInput = {
+    id?: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutPhotographySessionsInput
+  }
+
+  export type ProductPhotographySessionUncheckedCreateWithoutImagesInput = {
+    id?: string
+    companyId: string
+    productType: string
+    style: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionCreateOrConnectWithoutImagesInput = {
+    where: ProductPhotographySessionWhereUniqueInput
+    create: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+  }
+
   export type CompanyCreateWithoutProductImagesInput = {
     id?: string
     name: string
@@ -27017,6 +37955,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProductImagesInput = {
@@ -27042,11 +37982,44 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProductImagesInput = {
     where: CompanyWhereUniqueInput
     create: XOR<CompanyCreateWithoutProductImagesInput, CompanyUncheckedCreateWithoutProductImagesInput>
+  }
+
+  export type ProductPhotographySessionUpsertWithoutImagesInput = {
+    update: XOR<ProductPhotographySessionUpdateWithoutImagesInput, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
+    create: XOR<ProductPhotographySessionCreateWithoutImagesInput, ProductPhotographySessionUncheckedCreateWithoutImagesInput>
+    where?: ProductPhotographySessionWhereInput
+  }
+
+  export type ProductPhotographySessionUpdateToOneWithWhereWithoutImagesInput = {
+    where?: ProductPhotographySessionWhereInput
+    data: XOR<ProductPhotographySessionUpdateWithoutImagesInput, ProductPhotographySessionUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type ProductPhotographySessionUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutPhotographySessionsNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CompanyUpsertWithoutProductImagesInput = {
@@ -27083,6 +38056,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProductImagesInput = {
@@ -27108,6 +38083,296 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutDocumentProcessingJobsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutDocumentProcessingJobsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    companyId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutDocumentProcessingJobsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type CompanyUpsertWithoutDocumentProcessingJobsInput = {
+    update: XOR<CompanyUpdateWithoutDocumentProcessingJobsInput, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+    create: XOR<CompanyCreateWithoutDocumentProcessingJobsInput, CompanyUncheckedCreateWithoutDocumentProcessingJobsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutDocumentProcessingJobsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutDocumentProcessingJobsInput, CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type CompanyUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type UserUpsertWithoutDocumentProcessingJobsInput = {
+    update: XOR<UserUpdateWithoutDocumentProcessingJobsInput, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+    create: XOR<UserCreateWithoutDocumentProcessingJobsInput, UserUncheckedCreateWithoutDocumentProcessingJobsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutDocumentProcessingJobsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutDocumentProcessingJobsInput, UserUncheckedUpdateWithoutDocumentProcessingJobsInput>
+  }
+
+  export type UserUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutDocumentProcessingJobsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type DocumentCreateWithoutChunksInput = {
+    id?: string
+    name: string
+    fileUrl: string
+    fileType: string
+    content?: string | null
+    status: string
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDocumentsInput
+  }
+
+  export type DocumentUncheckedCreateWithoutChunksInput = {
+    id?: string
+    companyId: string
+    name: string
+    fileUrl: string
+    fileType: string
+    content?: string | null
+    status: string
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentCreateOrConnectWithoutChunksInput = {
+    where: DocumentWhereUniqueInput
+    create: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+  }
+
+  export type DocumentUpsertWithoutChunksInput = {
+    update: XOR<DocumentUpdateWithoutChunksInput, DocumentUncheckedUpdateWithoutChunksInput>
+    create: XOR<DocumentCreateWithoutChunksInput, DocumentUncheckedCreateWithoutChunksInput>
+    where?: DocumentWhereInput
+  }
+
+  export type DocumentUpdateToOneWithWhereWithoutChunksInput = {
+    where?: DocumentWhereInput
+    data: XOR<DocumentUpdateWithoutChunksInput, DocumentUncheckedUpdateWithoutChunksInput>
+  }
+
+  export type DocumentUpdateWithoutChunksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDocumentsNestedInput
+  }
+
+  export type DocumentUncheckedUpdateWithoutChunksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CompanyCreateWithoutDocumentsInput = {
@@ -27133,6 +38398,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -27158,11 +38425,39 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentsInput = {
     where: CompanyWhereUniqueInput
     create: XOR<CompanyCreateWithoutDocumentsInput, CompanyUncheckedCreateWithoutDocumentsInput>
+  }
+
+  export type DocumentChunkCreateWithoutDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUncheckedCreateWithoutDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkCreateOrConnectWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    create: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkCreateManyDocumentInputEnvelope = {
+    data: DocumentChunkCreateManyDocumentInput | DocumentChunkCreateManyDocumentInput[]
+    skipDuplicates?: boolean
   }
 
   export type CompanyUpsertWithoutDocumentsInput = {
@@ -27199,6 +38494,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -27224,6 +38521,36 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    update: XOR<DocumentChunkUpdateWithoutDocumentInput, DocumentChunkUncheckedUpdateWithoutDocumentInput>
+    create: XOR<DocumentChunkCreateWithoutDocumentInput, DocumentChunkUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentChunkWhereUniqueInput
+    data: XOR<DocumentChunkUpdateWithoutDocumentInput, DocumentChunkUncheckedUpdateWithoutDocumentInput>
+  }
+
+  export type DocumentChunkUpdateManyWithWhereWithoutDocumentInput = {
+    where: DocumentChunkScalarWhereInput
+    data: XOR<DocumentChunkUpdateManyMutationInput, DocumentChunkUncheckedUpdateManyWithoutDocumentInput>
+  }
+
+  export type DocumentChunkScalarWhereInput = {
+    AND?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+    OR?: DocumentChunkScalarWhereInput[]
+    NOT?: DocumentChunkScalarWhereInput | DocumentChunkScalarWhereInput[]
+    id?: StringFilter<"DocumentChunk"> | string
+    documentId?: StringFilter<"DocumentChunk"> | string
+    content?: StringFilter<"DocumentChunk"> | string
+    embedding?: FloatNullableListFilter<"DocumentChunk">
+    metadata?: JsonNullableFilter<"DocumentChunk">
+    createdAt?: DateTimeFilter<"DocumentChunk"> | Date | string
   }
 
   export type UserCreateWithoutActivityLogsInput = {
@@ -27239,6 +38566,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -27261,6 +38589,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -27298,6 +38627,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutActivityLogsInput = {
@@ -27323,6 +38654,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutActivityLogsInput = {
@@ -27354,6 +38687,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -27376,6 +38710,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -27419,6 +38754,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutActivityLogsInput = {
@@ -27444,6 +38781,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutAnalyticsEventsInput = {
@@ -27459,6 +38798,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -27481,6 +38821,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -27518,6 +38859,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -27543,6 +38886,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -27574,6 +38919,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -27596,6 +38942,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -27639,6 +38986,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -27664,6 +39013,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutChatConversationsInput = {
@@ -27679,6 +39030,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
@@ -27701,6 +39053,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
@@ -27738,6 +39091,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutChatConversationsInput = {
@@ -27763,6 +39118,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutChatConversationsInput = {
@@ -27820,6 +39177,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -27842,6 +39200,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -27885,6 +39244,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutChatConversationsInput = {
@@ -27910,6 +39271,8 @@ export namespace Prisma {
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ChatMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -27964,6 +39327,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutUsersInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
     contentItems?: ContentItemCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
@@ -27986,6 +39350,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
     voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
@@ -28053,6 +39418,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutUsersNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
@@ -28075,6 +39441,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
@@ -28298,6 +39665,20 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type AccountCreateManyUserInput = {
+    id?: string
+    type: string
+    provider: string
+    providerAccountId: string
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
+  }
+
   export type ContentItemCreateManyUserInput = {
     id?: string
     companyId: string
@@ -28404,6 +39785,48 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AccountUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AccountUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    providerAccountId?: StringFieldUpdateOperationsInput | string
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ContentItemUpdateWithoutUserInput = {
@@ -28727,7 +40150,9 @@ export namespace Prisma {
     fileType: string
     content?: string | null
     status: string
+    vectorStoreId?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ActivityLogCreateManyCompanyInput = {
@@ -28757,12 +40182,38 @@ export namespace Prisma {
 
   export type ProductImageCreateManyCompanyInput = {
     id?: string
+    sessionId: string
     originalUrl: string
     generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
     style: string
     background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductPhotographySessionCreateManyCompanyInput = {
+    id?: string
+    productType: string
+    style: string
     status: string
     createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentProcessingJobCreateManyCompanyInput = {
+    id?: string
+    userId: string
+    filePath: string
+    fileName: string
+    fileType: string
+    status: string
+    error?: string | null
+    vectorStoreId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type UserUpdateWithoutCompanyInput = {
@@ -28777,6 +40228,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
@@ -28799,6 +40251,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
     voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
@@ -28912,7 +40365,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateWithoutCompanyInput = {
@@ -28922,7 +40378,10 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: DocumentChunkUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type DocumentUncheckedUpdateManyWithoutCompanyInput = {
@@ -28932,7 +40391,9 @@ export namespace Prisma {
     fileType?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ActivityLogUpdateWithoutCompanyInput = {
@@ -29018,28 +40479,108 @@ export namespace Prisma {
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductPhotographySessionUpdateOneRequiredWithoutImagesNestedInput
   }
 
   export type ProductImageUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProductImageUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     originalUrl?: StringFieldUpdateOperationsInput | string
     generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
     style?: StringFieldUpdateOperationsInput | string
     background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPhotographySessionUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    images?: ProductImageUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type ProductPhotographySessionUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutDocumentProcessingJobsNestedInput
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentProcessingJobUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CallCreateManyAgentInput = {
@@ -29134,6 +40675,94 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductImageCreateManySessionInput = {
+    id?: string
+    companyId: string
+    originalUrl: string
+    generatedUrls?: ProductImageCreategeneratedUrlsInput | string[]
+    style: string
+    background: string
+    prompt?: string | null
+    status: string
+    isSelected?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductImageUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutProductImagesNestedInput
+  }
+
+  export type ProductImageUncheckedUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductImageUncheckedUpdateManyWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalUrl?: StringFieldUpdateOperationsInput | string
+    generatedUrls?: ProductImageUpdategeneratedUrlsInput | string[]
+    style?: StringFieldUpdateOperationsInput | string
+    background?: StringFieldUpdateOperationsInput | string
+    prompt?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkCreateManyDocumentInput = {
+    id?: string
+    content: string
+    embedding?: DocumentChunkCreateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type DocumentChunkUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentChunkUncheckedUpdateManyWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    embedding?: DocumentChunkUpdateembeddingInput | number[]
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ChatMessageCreateManyConversationInput = {

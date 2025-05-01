@@ -15,6 +15,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { motion } from "framer-motion";
+import { signIn } from "next-auth/react";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address" }),
@@ -46,16 +47,14 @@ export function LoginForm() {
     setError(null);
 
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+      const result = await signIn("credentials", {
+        email: data.email,
+        password: data.password,
+        redirect: false,
       });
 
-      const responseData = await response.json();
-
-      if (!response.ok) {
-        setError(responseData.message || "Invalid email or password");
+      if (result?.error) {
+        setError(result.error);
         setIsLoading(false);
         return;
       }
@@ -84,7 +83,7 @@ export function LoginForm() {
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
-            
+
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
@@ -102,12 +101,12 @@ export function LoginForm() {
                 <p className="text-sm text-red-500">{errors.email.message}</p>
               )}
             </div>
-            
+
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password">Password</Label>
-                <Link 
-                  href="/auth/forgot-password" 
+                <Link
+                  href="/auth/forgot-password"
                   className="text-xs text-purple-600 hover:underline"
                 >
                   Forgot password?
@@ -138,26 +137,28 @@ export function LoginForm() {
                 <p className="text-sm text-red-500">{errors.password.message}</p>
               )}
             </div>
-            
-            <Button 
-              type="submit" 
+
+            <Button
+              type="submit"
               className="w-full py-6 bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign in"}
             </Button>
-            
+
             <div className="relative flex items-center py-2">
               <div className="flex-grow border-t border-gray-200"></div>
               <span className="flex-shrink mx-3 text-gray-400 text-sm">or continue with</span>
               <div className="flex-grow border-t border-gray-200"></div>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
-              <Button 
-                variant="outline" 
-                type="button" 
+              <Button
+                variant="outline"
+                type="button"
                 className="flex items-center justify-center gap-2 py-5 font-normal"
+                onClick={() => signIn("google", { redirect: true, callbackUrl: "/dashboard" })}
+                disabled={isLoading}
               >
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.64 9.20455C17.64 8.56636 17.5827 7.95273 17.4764 7.36364H9V10.845H13.8436C13.635 11.97 13.0009 12.9232 12.0477 13.5614V15.8195H14.9564C16.6582 14.2527 17.64 11.9455 17.64 9.20455Z" fill="#4285F4"/>
@@ -167,10 +168,10 @@ export function LoginForm() {
                 </svg>
                 Google
               </Button>
-              
-              <Button 
-                variant="outline" 
-                type="button" 
+
+              <Button
+                variant="outline"
+                type="button"
                 className="flex items-center justify-center gap-2 py-5 font-normal"
               >
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
