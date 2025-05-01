@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { refreshSessionCookie, verifyJwtToken } from "@/lib/auth/auth";
+// export { auth as middleware } from "@/auth";
 
 export async function middleware(request: NextRequest) {
   // Paths that don't require authentication
@@ -14,8 +15,8 @@ export async function middleware(request: NextRequest) {
     "/api/auth/register",
   ];
 
-  const isPublicPath = publicPaths.some((path) => 
-    request.nextUrl.pathname === path || 
+  const isPublicPath = publicPaths.some((path) =>
+    request.nextUrl.pathname === path ||
     request.nextUrl.pathname.startsWith("/api/auth/") ||
     request.nextUrl.pathname.startsWith("/_next/")
   );
@@ -38,8 +39,8 @@ export async function middleware(request: NextRequest) {
   const sessionCookie = request.cookies.get("session");
 
   // Check if user is authenticated
-  const isAuthenticated = sessionCookie ? 
-    !!(await verifyJwtToken(sessionCookie.value)) : 
+  const isAuthenticated = sessionCookie ?
+    !!(await verifyJwtToken(sessionCookie.value)) :
     false;
 
   // If the path requires authentication and user is not authenticated
@@ -49,8 +50,8 @@ export async function middleware(request: NextRequest) {
 
   // If the path doesn't require authentication and user is authenticated
   if (
-    (request.nextUrl.pathname === "/auth/login" || 
-     request.nextUrl.pathname === "/auth/register") && 
+    (request.nextUrl.pathname === "/auth/login" ||
+     request.nextUrl.pathname === "/auth/register") &&
     isAuthenticated
   ) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
