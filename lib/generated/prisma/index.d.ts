@@ -78,6 +78,16 @@ export type ChatConversation = $Result.DefaultSelection<Prisma.$ChatConversation
  * 
  */
 export type ChatMessage = $Result.DefaultSelection<Prisma.$ChatMessagePayload>
+/**
+ * Model SocialConnection
+ * 
+ */
+export type SocialConnection = $Result.DefaultSelection<Prisma.$SocialConnectionPayload>
+/**
+ * Model AnalyticsData
+ * 
+ */
+export type AnalyticsData = $Result.DefaultSelection<Prisma.$AnalyticsDataPayload>
 
 /**
  * Enums
@@ -350,6 +360,26 @@ export class PrismaClient<
     * ```
     */
   get chatMessage(): Prisma.ChatMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.socialConnection`: Exposes CRUD operations for the **SocialConnection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SocialConnections
+    * const socialConnections = await prisma.socialConnection.findMany()
+    * ```
+    */
+  get socialConnection(): Prisma.SocialConnectionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.analyticsData`: Exposes CRUD operations for the **AnalyticsData** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AnalyticsData
+    * const analyticsData = await prisma.analyticsData.findMany()
+    * ```
+    */
+  get analyticsData(): Prisma.AnalyticsDataDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -802,7 +832,9 @@ export namespace Prisma {
     ActivityLog: 'ActivityLog',
     AnalyticsEvent: 'AnalyticsEvent',
     ChatConversation: 'ChatConversation',
-    ChatMessage: 'ChatMessage'
+    ChatMessage: 'ChatMessage',
+    SocialConnection: 'SocialConnection',
+    AnalyticsData: 'AnalyticsData'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -821,7 +853,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productImage" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage"
+      modelProps: "user" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productImage" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1787,6 +1819,154 @@ export namespace Prisma {
           }
         }
       }
+      SocialConnection: {
+        payload: Prisma.$SocialConnectionPayload<ExtArgs>
+        fields: Prisma.SocialConnectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SocialConnectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SocialConnectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          findFirst: {
+            args: Prisma.SocialConnectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SocialConnectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          findMany: {
+            args: Prisma.SocialConnectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>[]
+          }
+          create: {
+            args: Prisma.SocialConnectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          createMany: {
+            args: Prisma.SocialConnectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SocialConnectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>[]
+          }
+          delete: {
+            args: Prisma.SocialConnectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          update: {
+            args: Prisma.SocialConnectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.SocialConnectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SocialConnectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SocialConnectionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>[]
+          }
+          upsert: {
+            args: Prisma.SocialConnectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialConnectionPayload>
+          }
+          aggregate: {
+            args: Prisma.SocialConnectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSocialConnection>
+          }
+          groupBy: {
+            args: Prisma.SocialConnectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SocialConnectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SocialConnectionCountArgs<ExtArgs>
+            result: $Utils.Optional<SocialConnectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      AnalyticsData: {
+        payload: Prisma.$AnalyticsDataPayload<ExtArgs>
+        fields: Prisma.AnalyticsDataFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AnalyticsDataFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AnalyticsDataFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          findFirst: {
+            args: Prisma.AnalyticsDataFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AnalyticsDataFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          findMany: {
+            args: Prisma.AnalyticsDataFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>[]
+          }
+          create: {
+            args: Prisma.AnalyticsDataCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          createMany: {
+            args: Prisma.AnalyticsDataCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AnalyticsDataCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>[]
+          }
+          delete: {
+            args: Prisma.AnalyticsDataDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          update: {
+            args: Prisma.AnalyticsDataUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          deleteMany: {
+            args: Prisma.AnalyticsDataDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AnalyticsDataUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AnalyticsDataUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>[]
+          }
+          upsert: {
+            args: Prisma.AnalyticsDataUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnalyticsDataPayload>
+          }
+          aggregate: {
+            args: Prisma.AnalyticsDataAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAnalyticsData>
+          }
+          groupBy: {
+            args: Prisma.AnalyticsDataGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AnalyticsDataGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AnalyticsDataCountArgs<ExtArgs>
+            result: $Utils.Optional<AnalyticsDataCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1884,6 +2064,8 @@ export namespace Prisma {
     analyticsEvent?: AnalyticsEventOmit
     chatConversation?: ChatConversationOmit
     chatMessage?: ChatMessageOmit
+    socialConnection?: SocialConnectionOmit
+    analyticsData?: AnalyticsDataOmit
   }
 
   /* Types for Logging */
@@ -1985,6 +2167,8 @@ export namespace Prisma {
     analyticsEvents: number
     activityLogs: number
     chatConversations: number
+    socialConnections: number
+    analyticsData: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1995,6 +2179,8 @@ export namespace Prisma {
     analyticsEvents?: boolean | UserCountOutputTypeCountAnalyticsEventsArgs
     activityLogs?: boolean | UserCountOutputTypeCountActivityLogsArgs
     chatConversations?: boolean | UserCountOutputTypeCountChatConversationsArgs
+    socialConnections?: boolean | UserCountOutputTypeCountSocialConnectionsArgs
+    analyticsData?: boolean | UserCountOutputTypeCountAnalyticsDataArgs
   }
 
   // Custom InputTypes
@@ -2055,6 +2241,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountChatConversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ChatConversationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSocialConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SocialConnectionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAnalyticsDataArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AnalyticsDataWhereInput
   }
 
 
@@ -2262,6 +2462,7 @@ export namespace Prisma {
   export type UserMinAggregateOutputType = {
     id: string | null
     name: string | null
+    bio: string | null
     email: string | null
     password: string | null
     emailVerified: Date | null
@@ -2275,6 +2476,7 @@ export namespace Prisma {
   export type UserMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    bio: string | null
     email: string | null
     password: string | null
     emailVerified: Date | null
@@ -2288,6 +2490,7 @@ export namespace Prisma {
   export type UserCountAggregateOutputType = {
     id: number
     name: number
+    bio: number
     email: number
     password: number
     emailVerified: number
@@ -2303,6 +2506,7 @@ export namespace Prisma {
   export type UserMinAggregateInputType = {
     id?: true
     name?: true
+    bio?: true
     email?: true
     password?: true
     emailVerified?: true
@@ -2316,6 +2520,7 @@ export namespace Prisma {
   export type UserMaxAggregateInputType = {
     id?: true
     name?: true
+    bio?: true
     email?: true
     password?: true
     emailVerified?: true
@@ -2329,6 +2534,7 @@ export namespace Prisma {
   export type UserCountAggregateInputType = {
     id?: true
     name?: true
+    bio?: true
     email?: true
     password?: true
     emailVerified?: true
@@ -2415,6 +2621,7 @@ export namespace Prisma {
   export type UserGroupByOutputType = {
     id: string
     name: string | null
+    bio: string | null
     email: string
     password: string | null
     emailVerified: Date | null
@@ -2445,6 +2652,7 @@ export namespace Prisma {
   export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    bio?: boolean
     email?: boolean
     password?: boolean
     emailVerified?: boolean
@@ -2461,12 +2669,15 @@ export namespace Prisma {
     analyticsEvents?: boolean | User$analyticsEventsArgs<ExtArgs>
     activityLogs?: boolean | User$activityLogsArgs<ExtArgs>
     chatConversations?: boolean | User$chatConversationsArgs<ExtArgs>
+    socialConnections?: boolean | User$socialConnectionsArgs<ExtArgs>
+    analyticsData?: boolean | User$analyticsDataArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    bio?: boolean
     email?: boolean
     password?: boolean
     emailVerified?: boolean
@@ -2481,6 +2692,7 @@ export namespace Prisma {
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    bio?: boolean
     email?: boolean
     password?: boolean
     emailVerified?: boolean
@@ -2495,6 +2707,7 @@ export namespace Prisma {
   export type UserSelectScalar = {
     id?: boolean
     name?: boolean
+    bio?: boolean
     email?: boolean
     password?: boolean
     emailVerified?: boolean
@@ -2505,7 +2718,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "emailVerified" | "image" | "role" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "bio" | "email" | "password" | "emailVerified" | "image" | "role" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | User$companyArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -2515,6 +2728,8 @@ export namespace Prisma {
     analyticsEvents?: boolean | User$analyticsEventsArgs<ExtArgs>
     activityLogs?: boolean | User$activityLogsArgs<ExtArgs>
     chatConversations?: boolean | User$chatConversationsArgs<ExtArgs>
+    socialConnections?: boolean | User$socialConnectionsArgs<ExtArgs>
+    analyticsData?: boolean | User$analyticsDataArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2535,10 +2750,13 @@ export namespace Prisma {
       analyticsEvents: Prisma.$AnalyticsEventPayload<ExtArgs>[]
       activityLogs: Prisma.$ActivityLogPayload<ExtArgs>[]
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
+      socialConnections: Prisma.$SocialConnectionPayload<ExtArgs>[]
+      analyticsData: Prisma.$AnalyticsDataPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string | null
+      bio: string | null
       email: string
       password: string | null
       emailVerified: Date | null
@@ -2949,6 +3167,8 @@ export namespace Prisma {
     analyticsEvents<T extends User$analyticsEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$analyticsEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     activityLogs<T extends User$activityLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$activityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chatConversations<T extends User$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, User$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    socialConnections<T extends User$socialConnectionsArgs<ExtArgs> = {}>(args?: Subset<T, User$socialConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    analyticsData<T extends User$analyticsDataArgs<ExtArgs> = {}>(args?: Subset<T, User$analyticsDataArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2980,6 +3200,7 @@ export namespace Prisma {
   interface UserFieldRefs {
     readonly id: FieldRef<"User", 'String'>
     readonly name: FieldRef<"User", 'String'>
+    readonly bio: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
     readonly emailVerified: FieldRef<"User", 'DateTime'>
@@ -3568,6 +3789,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ChatConversationScalarFieldEnum | ChatConversationScalarFieldEnum[]
+  }
+
+  /**
+   * User.socialConnections
+   */
+  export type User$socialConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    where?: SocialConnectionWhereInput
+    orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+    cursor?: SocialConnectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * User.analyticsData
+   */
+  export type User$analyticsDataArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    where?: AnalyticsDataWhereInput
+    orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+    cursor?: AnalyticsDataWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
   }
 
   /**
@@ -17181,6 +17450,2326 @@ export namespace Prisma {
 
 
   /**
+   * Model SocialConnection
+   */
+
+  export type AggregateSocialConnection = {
+    _count: SocialConnectionCountAggregateOutputType | null
+    _min: SocialConnectionMinAggregateOutputType | null
+    _max: SocialConnectionMaxAggregateOutputType | null
+  }
+
+  export type SocialConnectionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    platform: string | null
+    platformUserId: string | null
+    platformUsername: string | null
+    isEnabled: boolean | null
+    isVerified: boolean | null
+    accessToken: string | null
+    refreshToken: string | null
+    tokenType: string | null
+    tokenExpiry: Date | null
+    scope: string | null
+    accountType: string | null
+    lastFetch: Date | null
+    lastAnalyticsFetch: Date | null
+    lastDemographicsFetch: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SocialConnectionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    platform: string | null
+    platformUserId: string | null
+    platformUsername: string | null
+    isEnabled: boolean | null
+    isVerified: boolean | null
+    accessToken: string | null
+    refreshToken: string | null
+    tokenType: string | null
+    tokenExpiry: Date | null
+    scope: string | null
+    accountType: string | null
+    lastFetch: Date | null
+    lastAnalyticsFetch: Date | null
+    lastDemographicsFetch: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SocialConnectionCountAggregateOutputType = {
+    id: number
+    userId: number
+    platform: number
+    platformUserId: number
+    platformUsername: number
+    isEnabled: number
+    isVerified: number
+    accessToken: number
+    refreshToken: number
+    tokenType: number
+    tokenExpiry: number
+    scope: number
+    accountType: number
+    lastFetch: number
+    lastAnalyticsFetch: number
+    lastDemographicsFetch: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SocialConnectionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    platformUserId?: true
+    platformUsername?: true
+    isEnabled?: true
+    isVerified?: true
+    accessToken?: true
+    refreshToken?: true
+    tokenType?: true
+    tokenExpiry?: true
+    scope?: true
+    accountType?: true
+    lastFetch?: true
+    lastAnalyticsFetch?: true
+    lastDemographicsFetch?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SocialConnectionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    platformUserId?: true
+    platformUsername?: true
+    isEnabled?: true
+    isVerified?: true
+    accessToken?: true
+    refreshToken?: true
+    tokenType?: true
+    tokenExpiry?: true
+    scope?: true
+    accountType?: true
+    lastFetch?: true
+    lastAnalyticsFetch?: true
+    lastDemographicsFetch?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SocialConnectionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    platformUserId?: true
+    platformUsername?: true
+    isEnabled?: true
+    isVerified?: true
+    accessToken?: true
+    refreshToken?: true
+    tokenType?: true
+    tokenExpiry?: true
+    scope?: true
+    accountType?: true
+    lastFetch?: true
+    lastAnalyticsFetch?: true
+    lastDemographicsFetch?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SocialConnectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SocialConnection to aggregate.
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialConnections to fetch.
+     */
+    orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SocialConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SocialConnections
+    **/
+    _count?: true | SocialConnectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SocialConnectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SocialConnectionMaxAggregateInputType
+  }
+
+  export type GetSocialConnectionAggregateType<T extends SocialConnectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateSocialConnection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSocialConnection[P]>
+      : GetScalarType<T[P], AggregateSocialConnection[P]>
+  }
+
+
+
+
+  export type SocialConnectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SocialConnectionWhereInput
+    orderBy?: SocialConnectionOrderByWithAggregationInput | SocialConnectionOrderByWithAggregationInput[]
+    by: SocialConnectionScalarFieldEnum[] | SocialConnectionScalarFieldEnum
+    having?: SocialConnectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SocialConnectionCountAggregateInputType | true
+    _min?: SocialConnectionMinAggregateInputType
+    _max?: SocialConnectionMaxAggregateInputType
+  }
+
+  export type SocialConnectionGroupByOutputType = {
+    id: string
+    userId: string
+    platform: string
+    platformUserId: string
+    platformUsername: string | null
+    isEnabled: boolean
+    isVerified: boolean
+    accessToken: string | null
+    refreshToken: string | null
+    tokenType: string | null
+    tokenExpiry: Date | null
+    scope: string | null
+    accountType: string | null
+    lastFetch: Date | null
+    lastAnalyticsFetch: Date | null
+    lastDemographicsFetch: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SocialConnectionCountAggregateOutputType | null
+    _min: SocialConnectionMinAggregateOutputType | null
+    _max: SocialConnectionMaxAggregateOutputType | null
+  }
+
+  type GetSocialConnectionGroupByPayload<T extends SocialConnectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SocialConnectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SocialConnectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SocialConnectionGroupByOutputType[P]>
+            : GetScalarType<T[P], SocialConnectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SocialConnectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    platformUserId?: boolean
+    platformUsername?: boolean
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: boolean
+    refreshToken?: boolean
+    tokenType?: boolean
+    tokenExpiry?: boolean
+    scope?: boolean
+    accountType?: boolean
+    lastFetch?: boolean
+    lastAnalyticsFetch?: boolean
+    lastDemographicsFetch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["socialConnection"]>
+
+  export type SocialConnectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    platformUserId?: boolean
+    platformUsername?: boolean
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: boolean
+    refreshToken?: boolean
+    tokenType?: boolean
+    tokenExpiry?: boolean
+    scope?: boolean
+    accountType?: boolean
+    lastFetch?: boolean
+    lastAnalyticsFetch?: boolean
+    lastDemographicsFetch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["socialConnection"]>
+
+  export type SocialConnectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    platformUserId?: boolean
+    platformUsername?: boolean
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: boolean
+    refreshToken?: boolean
+    tokenType?: boolean
+    tokenExpiry?: boolean
+    scope?: boolean
+    accountType?: boolean
+    lastFetch?: boolean
+    lastAnalyticsFetch?: boolean
+    lastDemographicsFetch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["socialConnection"]>
+
+  export type SocialConnectionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    platformUserId?: boolean
+    platformUsername?: boolean
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: boolean
+    refreshToken?: boolean
+    tokenType?: boolean
+    tokenExpiry?: boolean
+    scope?: boolean
+    accountType?: boolean
+    lastFetch?: boolean
+    lastAnalyticsFetch?: boolean
+    lastDemographicsFetch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SocialConnectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "platform" | "platformUserId" | "platformUsername" | "isEnabled" | "isVerified" | "accessToken" | "refreshToken" | "tokenType" | "tokenExpiry" | "scope" | "accountType" | "lastFetch" | "lastAnalyticsFetch" | "lastDemographicsFetch" | "createdAt" | "updatedAt", ExtArgs["result"]["socialConnection"]>
+  export type SocialConnectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SocialConnectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SocialConnectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SocialConnectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SocialConnection"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      platform: string
+      platformUserId: string
+      platformUsername: string | null
+      isEnabled: boolean
+      isVerified: boolean
+      accessToken: string | null
+      refreshToken: string | null
+      tokenType: string | null
+      tokenExpiry: Date | null
+      scope: string | null
+      accountType: string | null
+      lastFetch: Date | null
+      lastAnalyticsFetch: Date | null
+      lastDemographicsFetch: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["socialConnection"]>
+    composites: {}
+  }
+
+  type SocialConnectionGetPayload<S extends boolean | null | undefined | SocialConnectionDefaultArgs> = $Result.GetResult<Prisma.$SocialConnectionPayload, S>
+
+  type SocialConnectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SocialConnectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SocialConnectionCountAggregateInputType | true
+    }
+
+  export interface SocialConnectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SocialConnection'], meta: { name: 'SocialConnection' } }
+    /**
+     * Find zero or one SocialConnection that matches the filter.
+     * @param {SocialConnectionFindUniqueArgs} args - Arguments to find a SocialConnection
+     * @example
+     * // Get one SocialConnection
+     * const socialConnection = await prisma.socialConnection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SocialConnectionFindUniqueArgs>(args: SelectSubset<T, SocialConnectionFindUniqueArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SocialConnection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SocialConnectionFindUniqueOrThrowArgs} args - Arguments to find a SocialConnection
+     * @example
+     * // Get one SocialConnection
+     * const socialConnection = await prisma.socialConnection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SocialConnectionFindUniqueOrThrowArgs>(args: SelectSubset<T, SocialConnectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SocialConnection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionFindFirstArgs} args - Arguments to find a SocialConnection
+     * @example
+     * // Get one SocialConnection
+     * const socialConnection = await prisma.socialConnection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SocialConnectionFindFirstArgs>(args?: SelectSubset<T, SocialConnectionFindFirstArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SocialConnection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionFindFirstOrThrowArgs} args - Arguments to find a SocialConnection
+     * @example
+     * // Get one SocialConnection
+     * const socialConnection = await prisma.socialConnection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SocialConnectionFindFirstOrThrowArgs>(args?: SelectSubset<T, SocialConnectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SocialConnections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SocialConnections
+     * const socialConnections = await prisma.socialConnection.findMany()
+     * 
+     * // Get first 10 SocialConnections
+     * const socialConnections = await prisma.socialConnection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const socialConnectionWithIdOnly = await prisma.socialConnection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SocialConnectionFindManyArgs>(args?: SelectSubset<T, SocialConnectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SocialConnection.
+     * @param {SocialConnectionCreateArgs} args - Arguments to create a SocialConnection.
+     * @example
+     * // Create one SocialConnection
+     * const SocialConnection = await prisma.socialConnection.create({
+     *   data: {
+     *     // ... data to create a SocialConnection
+     *   }
+     * })
+     * 
+     */
+    create<T extends SocialConnectionCreateArgs>(args: SelectSubset<T, SocialConnectionCreateArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SocialConnections.
+     * @param {SocialConnectionCreateManyArgs} args - Arguments to create many SocialConnections.
+     * @example
+     * // Create many SocialConnections
+     * const socialConnection = await prisma.socialConnection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SocialConnectionCreateManyArgs>(args?: SelectSubset<T, SocialConnectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SocialConnections and returns the data saved in the database.
+     * @param {SocialConnectionCreateManyAndReturnArgs} args - Arguments to create many SocialConnections.
+     * @example
+     * // Create many SocialConnections
+     * const socialConnection = await prisma.socialConnection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SocialConnections and only return the `id`
+     * const socialConnectionWithIdOnly = await prisma.socialConnection.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SocialConnectionCreateManyAndReturnArgs>(args?: SelectSubset<T, SocialConnectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SocialConnection.
+     * @param {SocialConnectionDeleteArgs} args - Arguments to delete one SocialConnection.
+     * @example
+     * // Delete one SocialConnection
+     * const SocialConnection = await prisma.socialConnection.delete({
+     *   where: {
+     *     // ... filter to delete one SocialConnection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SocialConnectionDeleteArgs>(args: SelectSubset<T, SocialConnectionDeleteArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SocialConnection.
+     * @param {SocialConnectionUpdateArgs} args - Arguments to update one SocialConnection.
+     * @example
+     * // Update one SocialConnection
+     * const socialConnection = await prisma.socialConnection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SocialConnectionUpdateArgs>(args: SelectSubset<T, SocialConnectionUpdateArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SocialConnections.
+     * @param {SocialConnectionDeleteManyArgs} args - Arguments to filter SocialConnections to delete.
+     * @example
+     * // Delete a few SocialConnections
+     * const { count } = await prisma.socialConnection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SocialConnectionDeleteManyArgs>(args?: SelectSubset<T, SocialConnectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SocialConnections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SocialConnections
+     * const socialConnection = await prisma.socialConnection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SocialConnectionUpdateManyArgs>(args: SelectSubset<T, SocialConnectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SocialConnections and returns the data updated in the database.
+     * @param {SocialConnectionUpdateManyAndReturnArgs} args - Arguments to update many SocialConnections.
+     * @example
+     * // Update many SocialConnections
+     * const socialConnection = await prisma.socialConnection.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SocialConnections and only return the `id`
+     * const socialConnectionWithIdOnly = await prisma.socialConnection.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SocialConnectionUpdateManyAndReturnArgs>(args: SelectSubset<T, SocialConnectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SocialConnection.
+     * @param {SocialConnectionUpsertArgs} args - Arguments to update or create a SocialConnection.
+     * @example
+     * // Update or create a SocialConnection
+     * const socialConnection = await prisma.socialConnection.upsert({
+     *   create: {
+     *     // ... data to create a SocialConnection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SocialConnection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SocialConnectionUpsertArgs>(args: SelectSubset<T, SocialConnectionUpsertArgs<ExtArgs>>): Prisma__SocialConnectionClient<$Result.GetResult<Prisma.$SocialConnectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SocialConnections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionCountArgs} args - Arguments to filter SocialConnections to count.
+     * @example
+     * // Count the number of SocialConnections
+     * const count = await prisma.socialConnection.count({
+     *   where: {
+     *     // ... the filter for the SocialConnections we want to count
+     *   }
+     * })
+    **/
+    count<T extends SocialConnectionCountArgs>(
+      args?: Subset<T, SocialConnectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SocialConnectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SocialConnection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SocialConnectionAggregateArgs>(args: Subset<T, SocialConnectionAggregateArgs>): Prisma.PrismaPromise<GetSocialConnectionAggregateType<T>>
+
+    /**
+     * Group by SocialConnection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialConnectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SocialConnectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SocialConnectionGroupByArgs['orderBy'] }
+        : { orderBy?: SocialConnectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SocialConnectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSocialConnectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SocialConnection model
+   */
+  readonly fields: SocialConnectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SocialConnection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SocialConnectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SocialConnection model
+   */
+  interface SocialConnectionFieldRefs {
+    readonly id: FieldRef<"SocialConnection", 'String'>
+    readonly userId: FieldRef<"SocialConnection", 'String'>
+    readonly platform: FieldRef<"SocialConnection", 'String'>
+    readonly platformUserId: FieldRef<"SocialConnection", 'String'>
+    readonly platformUsername: FieldRef<"SocialConnection", 'String'>
+    readonly isEnabled: FieldRef<"SocialConnection", 'Boolean'>
+    readonly isVerified: FieldRef<"SocialConnection", 'Boolean'>
+    readonly accessToken: FieldRef<"SocialConnection", 'String'>
+    readonly refreshToken: FieldRef<"SocialConnection", 'String'>
+    readonly tokenType: FieldRef<"SocialConnection", 'String'>
+    readonly tokenExpiry: FieldRef<"SocialConnection", 'DateTime'>
+    readonly scope: FieldRef<"SocialConnection", 'String'>
+    readonly accountType: FieldRef<"SocialConnection", 'String'>
+    readonly lastFetch: FieldRef<"SocialConnection", 'DateTime'>
+    readonly lastAnalyticsFetch: FieldRef<"SocialConnection", 'DateTime'>
+    readonly lastDemographicsFetch: FieldRef<"SocialConnection", 'DateTime'>
+    readonly createdAt: FieldRef<"SocialConnection", 'DateTime'>
+    readonly updatedAt: FieldRef<"SocialConnection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SocialConnection findUnique
+   */
+  export type SocialConnectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialConnection to fetch.
+     */
+    where: SocialConnectionWhereUniqueInput
+  }
+
+  /**
+   * SocialConnection findUniqueOrThrow
+   */
+  export type SocialConnectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialConnection to fetch.
+     */
+    where: SocialConnectionWhereUniqueInput
+  }
+
+  /**
+   * SocialConnection findFirst
+   */
+  export type SocialConnectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialConnection to fetch.
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialConnections to fetch.
+     */
+    orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SocialConnections.
+     */
+    cursor?: SocialConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SocialConnections.
+     */
+    distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * SocialConnection findFirstOrThrow
+   */
+  export type SocialConnectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialConnection to fetch.
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialConnections to fetch.
+     */
+    orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SocialConnections.
+     */
+    cursor?: SocialConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SocialConnections.
+     */
+    distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * SocialConnection findMany
+   */
+  export type SocialConnectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialConnections to fetch.
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialConnections to fetch.
+     */
+    orderBy?: SocialConnectionOrderByWithRelationInput | SocialConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SocialConnections.
+     */
+    cursor?: SocialConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialConnections.
+     */
+    skip?: number
+    distinct?: SocialConnectionScalarFieldEnum | SocialConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * SocialConnection create
+   */
+  export type SocialConnectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SocialConnection.
+     */
+    data: XOR<SocialConnectionCreateInput, SocialConnectionUncheckedCreateInput>
+  }
+
+  /**
+   * SocialConnection createMany
+   */
+  export type SocialConnectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SocialConnections.
+     */
+    data: SocialConnectionCreateManyInput | SocialConnectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SocialConnection createManyAndReturn
+   */
+  export type SocialConnectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * The data used to create many SocialConnections.
+     */
+    data: SocialConnectionCreateManyInput | SocialConnectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SocialConnection update
+   */
+  export type SocialConnectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SocialConnection.
+     */
+    data: XOR<SocialConnectionUpdateInput, SocialConnectionUncheckedUpdateInput>
+    /**
+     * Choose, which SocialConnection to update.
+     */
+    where: SocialConnectionWhereUniqueInput
+  }
+
+  /**
+   * SocialConnection updateMany
+   */
+  export type SocialConnectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SocialConnections.
+     */
+    data: XOR<SocialConnectionUpdateManyMutationInput, SocialConnectionUncheckedUpdateManyInput>
+    /**
+     * Filter which SocialConnections to update
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * Limit how many SocialConnections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SocialConnection updateManyAndReturn
+   */
+  export type SocialConnectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * The data used to update SocialConnections.
+     */
+    data: XOR<SocialConnectionUpdateManyMutationInput, SocialConnectionUncheckedUpdateManyInput>
+    /**
+     * Filter which SocialConnections to update
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * Limit how many SocialConnections to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SocialConnection upsert
+   */
+  export type SocialConnectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SocialConnection to update in case it exists.
+     */
+    where: SocialConnectionWhereUniqueInput
+    /**
+     * In case the SocialConnection found by the `where` argument doesn't exist, create a new SocialConnection with this data.
+     */
+    create: XOR<SocialConnectionCreateInput, SocialConnectionUncheckedCreateInput>
+    /**
+     * In case the SocialConnection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SocialConnectionUpdateInput, SocialConnectionUncheckedUpdateInput>
+  }
+
+  /**
+   * SocialConnection delete
+   */
+  export type SocialConnectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+    /**
+     * Filter which SocialConnection to delete.
+     */
+    where: SocialConnectionWhereUniqueInput
+  }
+
+  /**
+   * SocialConnection deleteMany
+   */
+  export type SocialConnectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SocialConnections to delete
+     */
+    where?: SocialConnectionWhereInput
+    /**
+     * Limit how many SocialConnections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SocialConnection without action
+   */
+  export type SocialConnectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialConnection
+     */
+    select?: SocialConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SocialConnection
+     */
+    omit?: SocialConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialConnectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AnalyticsData
+   */
+
+  export type AggregateAnalyticsData = {
+    _count: AnalyticsDataCountAggregateOutputType | null
+    _min: AnalyticsDataMinAggregateOutputType | null
+    _max: AnalyticsDataMaxAggregateOutputType | null
+  }
+
+  export type AnalyticsDataMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    platform: string | null
+    dataType: string | null
+    expiry: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AnalyticsDataMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    platform: string | null
+    dataType: string | null
+    expiry: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AnalyticsDataCountAggregateOutputType = {
+    id: number
+    userId: number
+    platform: number
+    dataType: number
+    data: number
+    expiry: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AnalyticsDataMinAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    dataType?: true
+    expiry?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AnalyticsDataMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    dataType?: true
+    expiry?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AnalyticsDataCountAggregateInputType = {
+    id?: true
+    userId?: true
+    platform?: true
+    dataType?: true
+    data?: true
+    expiry?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AnalyticsDataAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AnalyticsData to aggregate.
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AnalyticsData to fetch.
+     */
+    orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AnalyticsDataWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AnalyticsData from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AnalyticsData.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AnalyticsData
+    **/
+    _count?: true | AnalyticsDataCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AnalyticsDataMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AnalyticsDataMaxAggregateInputType
+  }
+
+  export type GetAnalyticsDataAggregateType<T extends AnalyticsDataAggregateArgs> = {
+        [P in keyof T & keyof AggregateAnalyticsData]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAnalyticsData[P]>
+      : GetScalarType<T[P], AggregateAnalyticsData[P]>
+  }
+
+
+
+
+  export type AnalyticsDataGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AnalyticsDataWhereInput
+    orderBy?: AnalyticsDataOrderByWithAggregationInput | AnalyticsDataOrderByWithAggregationInput[]
+    by: AnalyticsDataScalarFieldEnum[] | AnalyticsDataScalarFieldEnum
+    having?: AnalyticsDataScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AnalyticsDataCountAggregateInputType | true
+    _min?: AnalyticsDataMinAggregateInputType
+    _max?: AnalyticsDataMaxAggregateInputType
+  }
+
+  export type AnalyticsDataGroupByOutputType = {
+    id: string
+    userId: string
+    platform: string
+    dataType: string
+    data: JsonValue
+    expiry: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: AnalyticsDataCountAggregateOutputType | null
+    _min: AnalyticsDataMinAggregateOutputType | null
+    _max: AnalyticsDataMaxAggregateOutputType | null
+  }
+
+  type GetAnalyticsDataGroupByPayload<T extends AnalyticsDataGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AnalyticsDataGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AnalyticsDataGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AnalyticsDataGroupByOutputType[P]>
+            : GetScalarType<T[P], AnalyticsDataGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AnalyticsDataSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    dataType?: boolean
+    data?: boolean
+    expiry?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["analyticsData"]>
+
+  export type AnalyticsDataSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    dataType?: boolean
+    data?: boolean
+    expiry?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["analyticsData"]>
+
+  export type AnalyticsDataSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    dataType?: boolean
+    data?: boolean
+    expiry?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["analyticsData"]>
+
+  export type AnalyticsDataSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    platform?: boolean
+    dataType?: boolean
+    data?: boolean
+    expiry?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AnalyticsDataOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "platform" | "dataType" | "data" | "expiry" | "createdAt" | "updatedAt", ExtArgs["result"]["analyticsData"]>
+  export type AnalyticsDataInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AnalyticsDataIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AnalyticsDataIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AnalyticsDataPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AnalyticsData"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      platform: string
+      dataType: string
+      data: Prisma.JsonValue
+      expiry: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["analyticsData"]>
+    composites: {}
+  }
+
+  type AnalyticsDataGetPayload<S extends boolean | null | undefined | AnalyticsDataDefaultArgs> = $Result.GetResult<Prisma.$AnalyticsDataPayload, S>
+
+  type AnalyticsDataCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AnalyticsDataFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AnalyticsDataCountAggregateInputType | true
+    }
+
+  export interface AnalyticsDataDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AnalyticsData'], meta: { name: 'AnalyticsData' } }
+    /**
+     * Find zero or one AnalyticsData that matches the filter.
+     * @param {AnalyticsDataFindUniqueArgs} args - Arguments to find a AnalyticsData
+     * @example
+     * // Get one AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AnalyticsDataFindUniqueArgs>(args: SelectSubset<T, AnalyticsDataFindUniqueArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AnalyticsData that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AnalyticsDataFindUniqueOrThrowArgs} args - Arguments to find a AnalyticsData
+     * @example
+     * // Get one AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AnalyticsDataFindUniqueOrThrowArgs>(args: SelectSubset<T, AnalyticsDataFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AnalyticsData that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataFindFirstArgs} args - Arguments to find a AnalyticsData
+     * @example
+     * // Get one AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AnalyticsDataFindFirstArgs>(args?: SelectSubset<T, AnalyticsDataFindFirstArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AnalyticsData that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataFindFirstOrThrowArgs} args - Arguments to find a AnalyticsData
+     * @example
+     * // Get one AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AnalyticsDataFindFirstOrThrowArgs>(args?: SelectSubset<T, AnalyticsDataFindFirstOrThrowArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AnalyticsData that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findMany()
+     * 
+     * // Get first 10 AnalyticsData
+     * const analyticsData = await prisma.analyticsData.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const analyticsDataWithIdOnly = await prisma.analyticsData.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AnalyticsDataFindManyArgs>(args?: SelectSubset<T, AnalyticsDataFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AnalyticsData.
+     * @param {AnalyticsDataCreateArgs} args - Arguments to create a AnalyticsData.
+     * @example
+     * // Create one AnalyticsData
+     * const AnalyticsData = await prisma.analyticsData.create({
+     *   data: {
+     *     // ... data to create a AnalyticsData
+     *   }
+     * })
+     * 
+     */
+    create<T extends AnalyticsDataCreateArgs>(args: SelectSubset<T, AnalyticsDataCreateArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AnalyticsData.
+     * @param {AnalyticsDataCreateManyArgs} args - Arguments to create many AnalyticsData.
+     * @example
+     * // Create many AnalyticsData
+     * const analyticsData = await prisma.analyticsData.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AnalyticsDataCreateManyArgs>(args?: SelectSubset<T, AnalyticsDataCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AnalyticsData and returns the data saved in the database.
+     * @param {AnalyticsDataCreateManyAndReturnArgs} args - Arguments to create many AnalyticsData.
+     * @example
+     * // Create many AnalyticsData
+     * const analyticsData = await prisma.analyticsData.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AnalyticsData and only return the `id`
+     * const analyticsDataWithIdOnly = await prisma.analyticsData.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AnalyticsDataCreateManyAndReturnArgs>(args?: SelectSubset<T, AnalyticsDataCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AnalyticsData.
+     * @param {AnalyticsDataDeleteArgs} args - Arguments to delete one AnalyticsData.
+     * @example
+     * // Delete one AnalyticsData
+     * const AnalyticsData = await prisma.analyticsData.delete({
+     *   where: {
+     *     // ... filter to delete one AnalyticsData
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AnalyticsDataDeleteArgs>(args: SelectSubset<T, AnalyticsDataDeleteArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AnalyticsData.
+     * @param {AnalyticsDataUpdateArgs} args - Arguments to update one AnalyticsData.
+     * @example
+     * // Update one AnalyticsData
+     * const analyticsData = await prisma.analyticsData.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AnalyticsDataUpdateArgs>(args: SelectSubset<T, AnalyticsDataUpdateArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AnalyticsData.
+     * @param {AnalyticsDataDeleteManyArgs} args - Arguments to filter AnalyticsData to delete.
+     * @example
+     * // Delete a few AnalyticsData
+     * const { count } = await prisma.analyticsData.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AnalyticsDataDeleteManyArgs>(args?: SelectSubset<T, AnalyticsDataDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AnalyticsData.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AnalyticsData
+     * const analyticsData = await prisma.analyticsData.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AnalyticsDataUpdateManyArgs>(args: SelectSubset<T, AnalyticsDataUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AnalyticsData and returns the data updated in the database.
+     * @param {AnalyticsDataUpdateManyAndReturnArgs} args - Arguments to update many AnalyticsData.
+     * @example
+     * // Update many AnalyticsData
+     * const analyticsData = await prisma.analyticsData.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AnalyticsData and only return the `id`
+     * const analyticsDataWithIdOnly = await prisma.analyticsData.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AnalyticsDataUpdateManyAndReturnArgs>(args: SelectSubset<T, AnalyticsDataUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AnalyticsData.
+     * @param {AnalyticsDataUpsertArgs} args - Arguments to update or create a AnalyticsData.
+     * @example
+     * // Update or create a AnalyticsData
+     * const analyticsData = await prisma.analyticsData.upsert({
+     *   create: {
+     *     // ... data to create a AnalyticsData
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AnalyticsData we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AnalyticsDataUpsertArgs>(args: SelectSubset<T, AnalyticsDataUpsertArgs<ExtArgs>>): Prisma__AnalyticsDataClient<$Result.GetResult<Prisma.$AnalyticsDataPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AnalyticsData.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataCountArgs} args - Arguments to filter AnalyticsData to count.
+     * @example
+     * // Count the number of AnalyticsData
+     * const count = await prisma.analyticsData.count({
+     *   where: {
+     *     // ... the filter for the AnalyticsData we want to count
+     *   }
+     * })
+    **/
+    count<T extends AnalyticsDataCountArgs>(
+      args?: Subset<T, AnalyticsDataCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AnalyticsDataCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AnalyticsData.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AnalyticsDataAggregateArgs>(args: Subset<T, AnalyticsDataAggregateArgs>): Prisma.PrismaPromise<GetAnalyticsDataAggregateType<T>>
+
+    /**
+     * Group by AnalyticsData.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnalyticsDataGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AnalyticsDataGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AnalyticsDataGroupByArgs['orderBy'] }
+        : { orderBy?: AnalyticsDataGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AnalyticsDataGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAnalyticsDataGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AnalyticsData model
+   */
+  readonly fields: AnalyticsDataFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AnalyticsData.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AnalyticsDataClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AnalyticsData model
+   */
+  interface AnalyticsDataFieldRefs {
+    readonly id: FieldRef<"AnalyticsData", 'String'>
+    readonly userId: FieldRef<"AnalyticsData", 'String'>
+    readonly platform: FieldRef<"AnalyticsData", 'String'>
+    readonly dataType: FieldRef<"AnalyticsData", 'String'>
+    readonly data: FieldRef<"AnalyticsData", 'Json'>
+    readonly expiry: FieldRef<"AnalyticsData", 'DateTime'>
+    readonly createdAt: FieldRef<"AnalyticsData", 'DateTime'>
+    readonly updatedAt: FieldRef<"AnalyticsData", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AnalyticsData findUnique
+   */
+  export type AnalyticsDataFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter, which AnalyticsData to fetch.
+     */
+    where: AnalyticsDataWhereUniqueInput
+  }
+
+  /**
+   * AnalyticsData findUniqueOrThrow
+   */
+  export type AnalyticsDataFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter, which AnalyticsData to fetch.
+     */
+    where: AnalyticsDataWhereUniqueInput
+  }
+
+  /**
+   * AnalyticsData findFirst
+   */
+  export type AnalyticsDataFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter, which AnalyticsData to fetch.
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AnalyticsData to fetch.
+     */
+    orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AnalyticsData.
+     */
+    cursor?: AnalyticsDataWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AnalyticsData from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AnalyticsData.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AnalyticsData.
+     */
+    distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
+  }
+
+  /**
+   * AnalyticsData findFirstOrThrow
+   */
+  export type AnalyticsDataFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter, which AnalyticsData to fetch.
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AnalyticsData to fetch.
+     */
+    orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AnalyticsData.
+     */
+    cursor?: AnalyticsDataWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AnalyticsData from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AnalyticsData.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AnalyticsData.
+     */
+    distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
+  }
+
+  /**
+   * AnalyticsData findMany
+   */
+  export type AnalyticsDataFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter, which AnalyticsData to fetch.
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AnalyticsData to fetch.
+     */
+    orderBy?: AnalyticsDataOrderByWithRelationInput | AnalyticsDataOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AnalyticsData.
+     */
+    cursor?: AnalyticsDataWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AnalyticsData from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AnalyticsData.
+     */
+    skip?: number
+    distinct?: AnalyticsDataScalarFieldEnum | AnalyticsDataScalarFieldEnum[]
+  }
+
+  /**
+   * AnalyticsData create
+   */
+  export type AnalyticsDataCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AnalyticsData.
+     */
+    data: XOR<AnalyticsDataCreateInput, AnalyticsDataUncheckedCreateInput>
+  }
+
+  /**
+   * AnalyticsData createMany
+   */
+  export type AnalyticsDataCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AnalyticsData.
+     */
+    data: AnalyticsDataCreateManyInput | AnalyticsDataCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AnalyticsData createManyAndReturn
+   */
+  export type AnalyticsDataCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * The data used to create many AnalyticsData.
+     */
+    data: AnalyticsDataCreateManyInput | AnalyticsDataCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AnalyticsData update
+   */
+  export type AnalyticsDataUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AnalyticsData.
+     */
+    data: XOR<AnalyticsDataUpdateInput, AnalyticsDataUncheckedUpdateInput>
+    /**
+     * Choose, which AnalyticsData to update.
+     */
+    where: AnalyticsDataWhereUniqueInput
+  }
+
+  /**
+   * AnalyticsData updateMany
+   */
+  export type AnalyticsDataUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AnalyticsData.
+     */
+    data: XOR<AnalyticsDataUpdateManyMutationInput, AnalyticsDataUncheckedUpdateManyInput>
+    /**
+     * Filter which AnalyticsData to update
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * Limit how many AnalyticsData to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AnalyticsData updateManyAndReturn
+   */
+  export type AnalyticsDataUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * The data used to update AnalyticsData.
+     */
+    data: XOR<AnalyticsDataUpdateManyMutationInput, AnalyticsDataUncheckedUpdateManyInput>
+    /**
+     * Filter which AnalyticsData to update
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * Limit how many AnalyticsData to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AnalyticsData upsert
+   */
+  export type AnalyticsDataUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AnalyticsData to update in case it exists.
+     */
+    where: AnalyticsDataWhereUniqueInput
+    /**
+     * In case the AnalyticsData found by the `where` argument doesn't exist, create a new AnalyticsData with this data.
+     */
+    create: XOR<AnalyticsDataCreateInput, AnalyticsDataUncheckedCreateInput>
+    /**
+     * In case the AnalyticsData was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AnalyticsDataUpdateInput, AnalyticsDataUncheckedUpdateInput>
+  }
+
+  /**
+   * AnalyticsData delete
+   */
+  export type AnalyticsDataDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+    /**
+     * Filter which AnalyticsData to delete.
+     */
+    where: AnalyticsDataWhereUniqueInput
+  }
+
+  /**
+   * AnalyticsData deleteMany
+   */
+  export type AnalyticsDataDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AnalyticsData to delete
+     */
+    where?: AnalyticsDataWhereInput
+    /**
+     * Limit how many AnalyticsData to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AnalyticsData without action
+   */
+  export type AnalyticsDataDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AnalyticsData
+     */
+    select?: AnalyticsDataSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AnalyticsData
+     */
+    omit?: AnalyticsDataOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnalyticsDataInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -17197,6 +19786,7 @@ export namespace Prisma {
   export const UserScalarFieldEnum: {
     id: 'id',
     name: 'name',
+    bio: 'bio',
     email: 'email',
     password: 'password',
     emailVerified: 'emailVerified',
@@ -17381,6 +19971,44 @@ export namespace Prisma {
   export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
+  export const SocialConnectionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    platform: 'platform',
+    platformUserId: 'platformUserId',
+    platformUsername: 'platformUsername',
+    isEnabled: 'isEnabled',
+    isVerified: 'isVerified',
+    accessToken: 'accessToken',
+    refreshToken: 'refreshToken',
+    tokenType: 'tokenType',
+    tokenExpiry: 'tokenExpiry',
+    scope: 'scope',
+    accountType: 'accountType',
+    lastFetch: 'lastFetch',
+    lastAnalyticsFetch: 'lastAnalyticsFetch',
+    lastDemographicsFetch: 'lastDemographicsFetch',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SocialConnectionScalarFieldEnum = (typeof SocialConnectionScalarFieldEnum)[keyof typeof SocialConnectionScalarFieldEnum]
+
+
+  export const AnalyticsDataScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    platform: 'platform',
+    dataType: 'dataType',
+    data: 'data',
+    expiry: 'expiry',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AnalyticsDataScalarFieldEnum = (typeof AnalyticsDataScalarFieldEnum)[keyof typeof AnalyticsDataScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -17534,6 +20162,7 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     id?: StringFilter<"User"> | string
     name?: StringNullableFilter<"User"> | string | null
+    bio?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
     password?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -17550,11 +20179,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     activityLogs?: ActivityLogListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
+    socialConnections?: SocialConnectionListRelationFilter
+    analyticsData?: AnalyticsDataListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrderInput | SortOrder
+    bio?: SortOrderInput | SortOrder
     email?: SortOrder
     password?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
@@ -17571,6 +20203,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventOrderByRelationAggregateInput
     activityLogs?: ActivityLogOrderByRelationAggregateInput
     chatConversations?: ChatConversationOrderByRelationAggregateInput
+    socialConnections?: SocialConnectionOrderByRelationAggregateInput
+    analyticsData?: AnalyticsDataOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -17580,6 +20214,7 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringNullableFilter<"User"> | string | null
+    bio?: StringNullableFilter<"User"> | string | null
     password?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     image?: StringNullableFilter<"User"> | string | null
@@ -17595,11 +20230,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventListRelationFilter
     activityLogs?: ActivityLogListRelationFilter
     chatConversations?: ChatConversationListRelationFilter
+    socialConnections?: SocialConnectionListRelationFilter
+    analyticsData?: AnalyticsDataListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrderInput | SortOrder
+    bio?: SortOrderInput | SortOrder
     email?: SortOrder
     password?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
@@ -17619,6 +20257,7 @@ export namespace Prisma {
     NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"User"> | string
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
+    bio?: StringNullableWithAggregatesFilter<"User"> | string | null
     email?: StringWithAggregatesFilter<"User"> | string
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
     emailVerified?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -18534,9 +21173,201 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ChatMessage"> | Date | string
   }
 
+  export type SocialConnectionWhereInput = {
+    AND?: SocialConnectionWhereInput | SocialConnectionWhereInput[]
+    OR?: SocialConnectionWhereInput[]
+    NOT?: SocialConnectionWhereInput | SocialConnectionWhereInput[]
+    id?: StringFilter<"SocialConnection"> | string
+    userId?: StringFilter<"SocialConnection"> | string
+    platform?: StringFilter<"SocialConnection"> | string
+    platformUserId?: StringFilter<"SocialConnection"> | string
+    platformUsername?: StringNullableFilter<"SocialConnection"> | string | null
+    isEnabled?: BoolFilter<"SocialConnection"> | boolean
+    isVerified?: BoolFilter<"SocialConnection"> | boolean
+    accessToken?: StringNullableFilter<"SocialConnection"> | string | null
+    refreshToken?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenType?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenExpiry?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    scope?: StringNullableFilter<"SocialConnection"> | string | null
+    accountType?: StringNullableFilter<"SocialConnection"> | string | null
+    lastFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastAnalyticsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastDemographicsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    createdAt?: DateTimeFilter<"SocialConnection"> | Date | string
+    updatedAt?: DateTimeFilter<"SocialConnection"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SocialConnectionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    platformUserId?: SortOrder
+    platformUsername?: SortOrderInput | SortOrder
+    isEnabled?: SortOrder
+    isVerified?: SortOrder
+    accessToken?: SortOrderInput | SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    tokenType?: SortOrderInput | SortOrder
+    tokenExpiry?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    accountType?: SortOrderInput | SortOrder
+    lastFetch?: SortOrderInput | SortOrder
+    lastAnalyticsFetch?: SortOrderInput | SortOrder
+    lastDemographicsFetch?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SocialConnectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_platform?: SocialConnectionUserIdPlatformCompoundUniqueInput
+    AND?: SocialConnectionWhereInput | SocialConnectionWhereInput[]
+    OR?: SocialConnectionWhereInput[]
+    NOT?: SocialConnectionWhereInput | SocialConnectionWhereInput[]
+    userId?: StringFilter<"SocialConnection"> | string
+    platform?: StringFilter<"SocialConnection"> | string
+    platformUserId?: StringFilter<"SocialConnection"> | string
+    platformUsername?: StringNullableFilter<"SocialConnection"> | string | null
+    isEnabled?: BoolFilter<"SocialConnection"> | boolean
+    isVerified?: BoolFilter<"SocialConnection"> | boolean
+    accessToken?: StringNullableFilter<"SocialConnection"> | string | null
+    refreshToken?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenType?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenExpiry?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    scope?: StringNullableFilter<"SocialConnection"> | string | null
+    accountType?: StringNullableFilter<"SocialConnection"> | string | null
+    lastFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastAnalyticsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastDemographicsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    createdAt?: DateTimeFilter<"SocialConnection"> | Date | string
+    updatedAt?: DateTimeFilter<"SocialConnection"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId_platform">
+
+  export type SocialConnectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    platformUserId?: SortOrder
+    platformUsername?: SortOrderInput | SortOrder
+    isEnabled?: SortOrder
+    isVerified?: SortOrder
+    accessToken?: SortOrderInput | SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    tokenType?: SortOrderInput | SortOrder
+    tokenExpiry?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    accountType?: SortOrderInput | SortOrder
+    lastFetch?: SortOrderInput | SortOrder
+    lastAnalyticsFetch?: SortOrderInput | SortOrder
+    lastDemographicsFetch?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SocialConnectionCountOrderByAggregateInput
+    _max?: SocialConnectionMaxOrderByAggregateInput
+    _min?: SocialConnectionMinOrderByAggregateInput
+  }
+
+  export type SocialConnectionScalarWhereWithAggregatesInput = {
+    AND?: SocialConnectionScalarWhereWithAggregatesInput | SocialConnectionScalarWhereWithAggregatesInput[]
+    OR?: SocialConnectionScalarWhereWithAggregatesInput[]
+    NOT?: SocialConnectionScalarWhereWithAggregatesInput | SocialConnectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SocialConnection"> | string
+    userId?: StringWithAggregatesFilter<"SocialConnection"> | string
+    platform?: StringWithAggregatesFilter<"SocialConnection"> | string
+    platformUserId?: StringWithAggregatesFilter<"SocialConnection"> | string
+    platformUsername?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    isEnabled?: BoolWithAggregatesFilter<"SocialConnection"> | boolean
+    isVerified?: BoolWithAggregatesFilter<"SocialConnection"> | boolean
+    accessToken?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    refreshToken?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    tokenType?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    tokenExpiry?: DateTimeNullableWithAggregatesFilter<"SocialConnection"> | Date | string | null
+    scope?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    accountType?: StringNullableWithAggregatesFilter<"SocialConnection"> | string | null
+    lastFetch?: DateTimeNullableWithAggregatesFilter<"SocialConnection"> | Date | string | null
+    lastAnalyticsFetch?: DateTimeNullableWithAggregatesFilter<"SocialConnection"> | Date | string | null
+    lastDemographicsFetch?: DateTimeNullableWithAggregatesFilter<"SocialConnection"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SocialConnection"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SocialConnection"> | Date | string
+  }
+
+  export type AnalyticsDataWhereInput = {
+    AND?: AnalyticsDataWhereInput | AnalyticsDataWhereInput[]
+    OR?: AnalyticsDataWhereInput[]
+    NOT?: AnalyticsDataWhereInput | AnalyticsDataWhereInput[]
+    id?: StringFilter<"AnalyticsData"> | string
+    userId?: StringFilter<"AnalyticsData"> | string
+    platform?: StringFilter<"AnalyticsData"> | string
+    dataType?: StringFilter<"AnalyticsData"> | string
+    data?: JsonFilter<"AnalyticsData">
+    expiry?: DateTimeFilter<"AnalyticsData"> | Date | string
+    createdAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+    updatedAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AnalyticsDataOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    dataType?: SortOrder
+    data?: SortOrder
+    expiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AnalyticsDataWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AnalyticsDataWhereInput | AnalyticsDataWhereInput[]
+    OR?: AnalyticsDataWhereInput[]
+    NOT?: AnalyticsDataWhereInput | AnalyticsDataWhereInput[]
+    userId?: StringFilter<"AnalyticsData"> | string
+    platform?: StringFilter<"AnalyticsData"> | string
+    dataType?: StringFilter<"AnalyticsData"> | string
+    data?: JsonFilter<"AnalyticsData">
+    expiry?: DateTimeFilter<"AnalyticsData"> | Date | string
+    createdAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+    updatedAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AnalyticsDataOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    dataType?: SortOrder
+    data?: SortOrder
+    expiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AnalyticsDataCountOrderByAggregateInput
+    _max?: AnalyticsDataMaxOrderByAggregateInput
+    _min?: AnalyticsDataMinOrderByAggregateInput
+  }
+
+  export type AnalyticsDataScalarWhereWithAggregatesInput = {
+    AND?: AnalyticsDataScalarWhereWithAggregatesInput | AnalyticsDataScalarWhereWithAggregatesInput[]
+    OR?: AnalyticsDataScalarWhereWithAggregatesInput[]
+    NOT?: AnalyticsDataScalarWhereWithAggregatesInput | AnalyticsDataScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AnalyticsData"> | string
+    userId?: StringWithAggregatesFilter<"AnalyticsData"> | string
+    platform?: StringWithAggregatesFilter<"AnalyticsData"> | string
+    dataType?: StringWithAggregatesFilter<"AnalyticsData"> | string
+    data?: JsonWithAggregatesFilter<"AnalyticsData">
+    expiry?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AnalyticsData"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -18552,11 +21383,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -18572,11 +21406,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18592,11 +21429,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18612,11 +21452,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -18630,6 +21473,7 @@ export namespace Prisma {
   export type UserUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18642,6 +21486,7 @@ export namespace Prisma {
   export type UserUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19624,6 +22469,228 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SocialConnectionCreateInput = {
+    id?: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutSocialConnectionsInput
+  }
+
+  export type SocialConnectionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SocialConnectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSocialConnectionsNestedInput
+  }
+
+  export type SocialConnectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialConnectionCreateManyInput = {
+    id?: string
+    userId: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SocialConnectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialConnectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataCreateInput = {
+    id?: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAnalyticsDataInput
+  }
+
+  export type AnalyticsDataUncheckedCreateInput = {
+    id?: string
+    userId: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AnalyticsDataUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAnalyticsDataNestedInput
+  }
+
+  export type AnalyticsDataUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataCreateManyInput = {
+    id?: string
+    userId: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AnalyticsDataUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19730,6 +22797,18 @@ export namespace Prisma {
     none?: ChatConversationWhereInput
   }
 
+  export type SocialConnectionListRelationFilter = {
+    every?: SocialConnectionWhereInput
+    some?: SocialConnectionWhereInput
+    none?: SocialConnectionWhereInput
+  }
+
+  export type AnalyticsDataListRelationFilter = {
+    every?: AnalyticsDataWhereInput
+    some?: AnalyticsDataWhereInput
+    none?: AnalyticsDataWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -19763,9 +22842,18 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type SocialConnectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AnalyticsDataOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    bio?: SortOrder
     email?: SortOrder
     password?: SortOrder
     emailVerified?: SortOrder
@@ -19779,6 +22867,7 @@ export namespace Prisma {
   export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    bio?: SortOrder
     email?: SortOrder
     password?: SortOrder
     emailVerified?: SortOrder
@@ -19792,6 +22881,7 @@ export namespace Prisma {
   export type UserMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    bio?: SortOrder
     email?: SortOrder
     password?: SortOrder
     emailVerified?: SortOrder
@@ -20495,6 +23585,105 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type SocialConnectionUserIdPlatformCompoundUniqueInput = {
+    userId: string
+    platform: string
+  }
+
+  export type SocialConnectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    platformUserId?: SortOrder
+    platformUsername?: SortOrder
+    isEnabled?: SortOrder
+    isVerified?: SortOrder
+    accessToken?: SortOrder
+    refreshToken?: SortOrder
+    tokenType?: SortOrder
+    tokenExpiry?: SortOrder
+    scope?: SortOrder
+    accountType?: SortOrder
+    lastFetch?: SortOrder
+    lastAnalyticsFetch?: SortOrder
+    lastDemographicsFetch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SocialConnectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    platformUserId?: SortOrder
+    platformUsername?: SortOrder
+    isEnabled?: SortOrder
+    isVerified?: SortOrder
+    accessToken?: SortOrder
+    refreshToken?: SortOrder
+    tokenType?: SortOrder
+    tokenExpiry?: SortOrder
+    scope?: SortOrder
+    accountType?: SortOrder
+    lastFetch?: SortOrder
+    lastAnalyticsFetch?: SortOrder
+    lastDemographicsFetch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SocialConnectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    platformUserId?: SortOrder
+    platformUsername?: SortOrder
+    isEnabled?: SortOrder
+    isVerified?: SortOrder
+    accessToken?: SortOrder
+    refreshToken?: SortOrder
+    tokenType?: SortOrder
+    tokenExpiry?: SortOrder
+    scope?: SortOrder
+    accountType?: SortOrder
+    lastFetch?: SortOrder
+    lastAnalyticsFetch?: SortOrder
+    lastDemographicsFetch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AnalyticsDataCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    dataType?: SortOrder
+    data?: SortOrder
+    expiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AnalyticsDataMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    dataType?: SortOrder
+    expiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AnalyticsDataMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    platform?: SortOrder
+    dataType?: SortOrder
+    expiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type CompanyCreateNestedOneWithoutUsersInput = {
     create?: XOR<CompanyCreateWithoutUsersInput, CompanyUncheckedCreateWithoutUsersInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutUsersInput
@@ -20550,6 +23739,20 @@ export namespace Prisma {
     connect?: ChatConversationWhereUniqueInput | ChatConversationWhereUniqueInput[]
   }
 
+  export type SocialConnectionCreateNestedManyWithoutUserInput = {
+    create?: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput> | SocialConnectionCreateWithoutUserInput[] | SocialConnectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SocialConnectionCreateOrConnectWithoutUserInput | SocialConnectionCreateOrConnectWithoutUserInput[]
+    createMany?: SocialConnectionCreateManyUserInputEnvelope
+    connect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+  }
+
+  export type AnalyticsDataCreateNestedManyWithoutUserInput = {
+    create?: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput> | AnalyticsDataCreateWithoutUserInput[] | AnalyticsDataUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AnalyticsDataCreateOrConnectWithoutUserInput | AnalyticsDataCreateOrConnectWithoutUserInput[]
+    createMany?: AnalyticsDataCreateManyUserInputEnvelope
+    connect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -20597,6 +23800,20 @@ export namespace Prisma {
     connectOrCreate?: ChatConversationCreateOrConnectWithoutUserInput | ChatConversationCreateOrConnectWithoutUserInput[]
     createMany?: ChatConversationCreateManyUserInputEnvelope
     connect?: ChatConversationWhereUniqueInput | ChatConversationWhereUniqueInput[]
+  }
+
+  export type SocialConnectionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput> | SocialConnectionCreateWithoutUserInput[] | SocialConnectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SocialConnectionCreateOrConnectWithoutUserInput | SocialConnectionCreateOrConnectWithoutUserInput[]
+    createMany?: SocialConnectionCreateManyUserInputEnvelope
+    connect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+  }
+
+  export type AnalyticsDataUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput> | AnalyticsDataCreateWithoutUserInput[] | AnalyticsDataUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AnalyticsDataCreateOrConnectWithoutUserInput | AnalyticsDataCreateOrConnectWithoutUserInput[]
+    createMany?: AnalyticsDataCreateManyUserInputEnvelope
+    connect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -20727,6 +23944,34 @@ export namespace Prisma {
     deleteMany?: ChatConversationScalarWhereInput | ChatConversationScalarWhereInput[]
   }
 
+  export type SocialConnectionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput> | SocialConnectionCreateWithoutUserInput[] | SocialConnectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SocialConnectionCreateOrConnectWithoutUserInput | SocialConnectionCreateOrConnectWithoutUserInput[]
+    upsert?: SocialConnectionUpsertWithWhereUniqueWithoutUserInput | SocialConnectionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SocialConnectionCreateManyUserInputEnvelope
+    set?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    disconnect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    delete?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    connect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    update?: SocialConnectionUpdateWithWhereUniqueWithoutUserInput | SocialConnectionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SocialConnectionUpdateManyWithWhereWithoutUserInput | SocialConnectionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SocialConnectionScalarWhereInput | SocialConnectionScalarWhereInput[]
+  }
+
+  export type AnalyticsDataUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput> | AnalyticsDataCreateWithoutUserInput[] | AnalyticsDataUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AnalyticsDataCreateOrConnectWithoutUserInput | AnalyticsDataCreateOrConnectWithoutUserInput[]
+    upsert?: AnalyticsDataUpsertWithWhereUniqueWithoutUserInput | AnalyticsDataUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AnalyticsDataCreateManyUserInputEnvelope
+    set?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    disconnect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    delete?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    connect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    update?: AnalyticsDataUpdateWithWhereUniqueWithoutUserInput | AnalyticsDataUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AnalyticsDataUpdateManyWithWhereWithoutUserInput | AnalyticsDataUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AnalyticsDataScalarWhereInput | AnalyticsDataScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -20823,6 +24068,34 @@ export namespace Prisma {
     update?: ChatConversationUpdateWithWhereUniqueWithoutUserInput | ChatConversationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ChatConversationUpdateManyWithWhereWithoutUserInput | ChatConversationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ChatConversationScalarWhereInput | ChatConversationScalarWhereInput[]
+  }
+
+  export type SocialConnectionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput> | SocialConnectionCreateWithoutUserInput[] | SocialConnectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SocialConnectionCreateOrConnectWithoutUserInput | SocialConnectionCreateOrConnectWithoutUserInput[]
+    upsert?: SocialConnectionUpsertWithWhereUniqueWithoutUserInput | SocialConnectionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SocialConnectionCreateManyUserInputEnvelope
+    set?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    disconnect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    delete?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    connect?: SocialConnectionWhereUniqueInput | SocialConnectionWhereUniqueInput[]
+    update?: SocialConnectionUpdateWithWhereUniqueWithoutUserInput | SocialConnectionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SocialConnectionUpdateManyWithWhereWithoutUserInput | SocialConnectionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SocialConnectionScalarWhereInput | SocialConnectionScalarWhereInput[]
+  }
+
+  export type AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput> | AnalyticsDataCreateWithoutUserInput[] | AnalyticsDataUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AnalyticsDataCreateOrConnectWithoutUserInput | AnalyticsDataCreateOrConnectWithoutUserInput[]
+    upsert?: AnalyticsDataUpsertWithWhereUniqueWithoutUserInput | AnalyticsDataUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AnalyticsDataCreateManyUserInputEnvelope
+    set?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    disconnect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    delete?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    connect?: AnalyticsDataWhereUniqueInput | AnalyticsDataWhereUniqueInput[]
+    update?: AnalyticsDataUpdateWithWhereUniqueWithoutUserInput | AnalyticsDataUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AnalyticsDataUpdateManyWithWhereWithoutUserInput | AnalyticsDataUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AnalyticsDataScalarWhereInput | AnalyticsDataScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -21550,6 +24823,34 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChatMessagesInput, UserUpdateWithoutChatMessagesInput>, UserUncheckedUpdateWithoutChatMessagesInput>
   }
 
+  export type UserCreateNestedOneWithoutSocialConnectionsInput = {
+    create?: XOR<UserCreateWithoutSocialConnectionsInput, UserUncheckedCreateWithoutSocialConnectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSocialConnectionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutSocialConnectionsNestedInput = {
+    create?: XOR<UserCreateWithoutSocialConnectionsInput, UserUncheckedCreateWithoutSocialConnectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSocialConnectionsInput
+    upsert?: UserUpsertWithoutSocialConnectionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSocialConnectionsInput, UserUpdateWithoutSocialConnectionsInput>, UserUncheckedUpdateWithoutSocialConnectionsInput>
+  }
+
+  export type UserCreateNestedOneWithoutAnalyticsDataInput = {
+    create?: XOR<UserCreateWithoutAnalyticsDataInput, UserUncheckedCreateWithoutAnalyticsDataInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAnalyticsDataInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAnalyticsDataNestedInput = {
+    create?: XOR<UserCreateWithoutAnalyticsDataInput, UserUncheckedCreateWithoutAnalyticsDataInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAnalyticsDataInput
+    upsert?: UserUpsertWithoutAnalyticsDataInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAnalyticsDataInput, UserUpdateWithoutAnalyticsDataInput>, UserUncheckedUpdateWithoutAnalyticsDataInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -22048,6 +25349,86 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SocialConnectionCreateWithoutUserInput = {
+    id?: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SocialConnectionUncheckedCreateWithoutUserInput = {
+    id?: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SocialConnectionCreateOrConnectWithoutUserInput = {
+    where: SocialConnectionWhereUniqueInput
+    create: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput>
+  }
+
+  export type SocialConnectionCreateManyUserInputEnvelope = {
+    data: SocialConnectionCreateManyUserInput | SocialConnectionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AnalyticsDataCreateWithoutUserInput = {
+    id?: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AnalyticsDataUncheckedCreateWithoutUserInput = {
+    id?: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AnalyticsDataCreateOrConnectWithoutUserInput = {
+    where: AnalyticsDataWhereUniqueInput
+    create: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput>
+  }
+
+  export type AnalyticsDataCreateManyUserInputEnvelope = {
+    data: AnalyticsDataCreateManyUserInput | AnalyticsDataCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyUpsertWithoutUsersInput = {
     update: XOR<CompanyUpdateWithoutUsersInput, CompanyUncheckedUpdateWithoutUsersInput>
     create: XOR<CompanyCreateWithoutUsersInput, CompanyUncheckedCreateWithoutUsersInput>
@@ -22315,9 +25696,80 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ChatConversation"> | Date | string
   }
 
+  export type SocialConnectionUpsertWithWhereUniqueWithoutUserInput = {
+    where: SocialConnectionWhereUniqueInput
+    update: XOR<SocialConnectionUpdateWithoutUserInput, SocialConnectionUncheckedUpdateWithoutUserInput>
+    create: XOR<SocialConnectionCreateWithoutUserInput, SocialConnectionUncheckedCreateWithoutUserInput>
+  }
+
+  export type SocialConnectionUpdateWithWhereUniqueWithoutUserInput = {
+    where: SocialConnectionWhereUniqueInput
+    data: XOR<SocialConnectionUpdateWithoutUserInput, SocialConnectionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SocialConnectionUpdateManyWithWhereWithoutUserInput = {
+    where: SocialConnectionScalarWhereInput
+    data: XOR<SocialConnectionUpdateManyMutationInput, SocialConnectionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SocialConnectionScalarWhereInput = {
+    AND?: SocialConnectionScalarWhereInput | SocialConnectionScalarWhereInput[]
+    OR?: SocialConnectionScalarWhereInput[]
+    NOT?: SocialConnectionScalarWhereInput | SocialConnectionScalarWhereInput[]
+    id?: StringFilter<"SocialConnection"> | string
+    userId?: StringFilter<"SocialConnection"> | string
+    platform?: StringFilter<"SocialConnection"> | string
+    platformUserId?: StringFilter<"SocialConnection"> | string
+    platformUsername?: StringNullableFilter<"SocialConnection"> | string | null
+    isEnabled?: BoolFilter<"SocialConnection"> | boolean
+    isVerified?: BoolFilter<"SocialConnection"> | boolean
+    accessToken?: StringNullableFilter<"SocialConnection"> | string | null
+    refreshToken?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenType?: StringNullableFilter<"SocialConnection"> | string | null
+    tokenExpiry?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    scope?: StringNullableFilter<"SocialConnection"> | string | null
+    accountType?: StringNullableFilter<"SocialConnection"> | string | null
+    lastFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastAnalyticsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    lastDemographicsFetch?: DateTimeNullableFilter<"SocialConnection"> | Date | string | null
+    createdAt?: DateTimeFilter<"SocialConnection"> | Date | string
+    updatedAt?: DateTimeFilter<"SocialConnection"> | Date | string
+  }
+
+  export type AnalyticsDataUpsertWithWhereUniqueWithoutUserInput = {
+    where: AnalyticsDataWhereUniqueInput
+    update: XOR<AnalyticsDataUpdateWithoutUserInput, AnalyticsDataUncheckedUpdateWithoutUserInput>
+    create: XOR<AnalyticsDataCreateWithoutUserInput, AnalyticsDataUncheckedCreateWithoutUserInput>
+  }
+
+  export type AnalyticsDataUpdateWithWhereUniqueWithoutUserInput = {
+    where: AnalyticsDataWhereUniqueInput
+    data: XOR<AnalyticsDataUpdateWithoutUserInput, AnalyticsDataUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AnalyticsDataUpdateManyWithWhereWithoutUserInput = {
+    where: AnalyticsDataScalarWhereInput
+    data: XOR<AnalyticsDataUpdateManyMutationInput, AnalyticsDataUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AnalyticsDataScalarWhereInput = {
+    AND?: AnalyticsDataScalarWhereInput | AnalyticsDataScalarWhereInput[]
+    OR?: AnalyticsDataScalarWhereInput[]
+    NOT?: AnalyticsDataScalarWhereInput | AnalyticsDataScalarWhereInput[]
+    id?: StringFilter<"AnalyticsData"> | string
+    userId?: StringFilter<"AnalyticsData"> | string
+    platform?: StringFilter<"AnalyticsData"> | string
+    dataType?: StringFilter<"AnalyticsData"> | string
+    data?: JsonFilter<"AnalyticsData">
+    expiry?: DateTimeFilter<"AnalyticsData"> | Date | string
+    createdAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+    updatedAt?: DateTimeFilter<"AnalyticsData"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22332,11 +25784,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22351,6 +25806,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -22372,6 +25829,7 @@ export namespace Prisma {
   export type UserUpdateWithoutSessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22386,11 +25844,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22405,11 +25866,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCompanyInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22424,11 +25888,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCompanyInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22443,6 +25910,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCompanyInput = {
@@ -22695,6 +26164,7 @@ export namespace Prisma {
     NOT?: UserScalarWhereInput | UserScalarWhereInput[]
     id?: StringFilter<"User"> | string
     name?: StringNullableFilter<"User"> | string | null
+    bio?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
     password?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -22903,6 +26373,7 @@ export namespace Prisma {
   export type UserCreateWithoutContentItemsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22917,11 +26388,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutContentItemsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -22936,6 +26410,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutContentItemsInput = {
@@ -23018,6 +26494,7 @@ export namespace Prisma {
   export type UserUpdateWithoutContentItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23032,11 +26509,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutContentItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23051,6 +26531,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyCreateWithoutVoiceAgentsInput = {
@@ -23136,6 +26618,7 @@ export namespace Prisma {
   export type UserCreateWithoutVoiceAgentsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23150,11 +26633,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVoiceAgentsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23169,6 +26655,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVoiceAgentsInput = {
@@ -23314,6 +26802,7 @@ export namespace Prisma {
   export type UserUpdateWithoutVoiceAgentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23328,11 +26817,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23347,6 +26839,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CallUpsertWithWhereUniqueWithoutAgentInput = {
@@ -23735,6 +27229,7 @@ export namespace Prisma {
   export type UserCreateWithoutActivityLogsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23749,11 +27244,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutActivityLogsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23768,6 +27266,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -23844,6 +27344,7 @@ export namespace Prisma {
   export type UserUpdateWithoutActivityLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23858,11 +27359,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutActivityLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23877,6 +27381,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutActivityLogsInput = {
@@ -23943,6 +27449,7 @@ export namespace Prisma {
   export type UserCreateWithoutAnalyticsEventsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23957,11 +27464,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAnalyticsEventsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -23976,6 +27486,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -24052,6 +27564,7 @@ export namespace Prisma {
   export type UserUpdateWithoutAnalyticsEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24066,11 +27579,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAnalyticsEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24085,6 +27601,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutAnalyticsEventsInput = {
@@ -24151,6 +27669,7 @@ export namespace Prisma {
   export type UserCreateWithoutChatConversationsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -24165,11 +27684,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatConversationsInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -24184,6 +27706,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatConversationsInput = {
@@ -24286,6 +27810,7 @@ export namespace Prisma {
   export type UserUpdateWithoutChatConversationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24300,11 +27825,14 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatConversationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24319,6 +27847,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutChatConversationsInput = {
@@ -24424,6 +27954,7 @@ export namespace Prisma {
   export type UserCreateWithoutChatMessagesInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -24438,11 +27969,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatMessagesInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -24457,6 +27991,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
     activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -24507,6 +28043,7 @@ export namespace Prisma {
   export type UserUpdateWithoutChatMessagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24521,11 +28058,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatMessagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24540,6 +28080,216 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutSocialConnectionsInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSocialConnectionsInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    companyId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSocialConnectionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSocialConnectionsInput, UserUncheckedCreateWithoutSocialConnectionsInput>
+  }
+
+  export type UserUpsertWithoutSocialConnectionsInput = {
+    update: XOR<UserUpdateWithoutSocialConnectionsInput, UserUncheckedUpdateWithoutSocialConnectionsInput>
+    create: XOR<UserCreateWithoutSocialConnectionsInput, UserUncheckedCreateWithoutSocialConnectionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSocialConnectionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSocialConnectionsInput, UserUncheckedUpdateWithoutSocialConnectionsInput>
+  }
+
+  export type UserUpdateWithoutSocialConnectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSocialConnectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAnalyticsDataInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAnalyticsDataInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    companyId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAnalyticsDataInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAnalyticsDataInput, UserUncheckedCreateWithoutAnalyticsDataInput>
+  }
+
+  export type UserUpsertWithoutAnalyticsDataInput = {
+    update: XOR<UserUpdateWithoutAnalyticsDataInput, UserUncheckedUpdateWithoutAnalyticsDataInput>
+    create: XOR<UserCreateWithoutAnalyticsDataInput, UserUncheckedCreateWithoutAnalyticsDataInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAnalyticsDataInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAnalyticsDataInput, UserUncheckedUpdateWithoutAnalyticsDataInput>
+  }
+
+  export type UserUpdateWithoutAnalyticsDataInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAnalyticsDataInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -24604,6 +28354,36 @@ export namespace Prisma {
     id?: string
     title: string
     companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SocialConnectionCreateManyUserInput = {
+    id?: string
+    platform: string
+    platformUserId: string
+    platformUsername?: string | null
+    isEnabled?: boolean
+    isVerified?: boolean
+    accessToken?: string | null
+    refreshToken?: string | null
+    tokenType?: string | null
+    tokenExpiry?: Date | string | null
+    scope?: string | null
+    accountType?: string | null
+    lastFetch?: Date | string | null
+    lastAnalyticsFetch?: Date | string | null
+    lastDemographicsFetch?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AnalyticsDataCreateManyUserInput = {
+    id?: string
+    platform: string
+    dataType: string
+    data: JsonNullValueInput | InputJsonValue
+    expiry: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -24810,9 +28590,100 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SocialConnectionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialConnectionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialConnectionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    platformUserId?: StringFieldUpdateOperationsInput | string
+    platformUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenType?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: NullableStringFieldUpdateOperationsInput | string | null
+    lastFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastAnalyticsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastDemographicsFetch?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnalyticsDataUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    dataType?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    expiry?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyCompanyInput = {
     id?: string
     name?: string | null
+    bio?: string | null
     email: string
     password?: string | null
     emailVerified?: Date | string | null
@@ -24897,6 +28768,7 @@ export namespace Prisma {
   export type UserUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24911,11 +28783,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24930,11 +28805,14 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
     activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

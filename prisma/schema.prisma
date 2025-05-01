@@ -18,6 +18,7 @@ datasource db {
 model User {
   id                 String              @id @default(cuid())
   name               String?
+  bio                String?
   email              String              @unique
   password           String?             // Hashed
   emailVerified      DateTime?
@@ -34,6 +35,8 @@ model User {
   analyticsEvents    AnalyticsEvent[]    // Added for analytics tracking
   activityLogs       ActivityLog[]       // Added relation to ActivityLog
   chatConversations  ChatConversation[]  // Added relation to ChatConversation
+  socialConnections SocialConnection[]
+  analyticsData     AnalyticsData[]
 }
 
 model Session {
@@ -76,16 +79,15 @@ model Company {
   updatedAt           DateTime            @updatedAt
 }
 
-// Content Generation Models
 model ContentItem {
   id            String    @id @default(cuid())
   companyId     String
   company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  type          String    // "blog", "social", "email", etc.
+  type          String    // "blog-post", "instagram", "twitter", "linkedin", "facebook", "email", "product-description", "ad-copy"
   platform      String?   // For social: "instagram", "twitter", etc.
   title         String
   content       String    @db.Text
-  rawContent    Json?     // Editor JSON state
+  rawContent    Json?     // Metadata about the content generation
   imageUrl      String?   // Featured image URL
   status        String    // "draft", "published", "scheduled"
   publishDate   DateTime?
@@ -210,3 +212,47 @@ model ChatMessage {
   content         String           @db.Text
   createdAt       DateTime         @default(now())
 }
+
+
+// Add these models to your existing schema.prisma file
+
+// Social connection model
+model SocialConnection {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform       String    // "youtube", "instagram", "linkedin"
+  platformUserId String
+  platformUsername String?
+  isEnabled      Boolean   @default(true)
+  isVerified     Boolean   @default(true)
+  accessToken    String?
+  refreshToken   String?
+  tokenType      String?
+  tokenExpiry    DateTime?
+  scope          String?
+  accountType    String?  // For distinguishing business/personal accounts
+  lastFetch      DateTime?
+  lastAnalyticsFetch DateTime?
+  lastDemographicsFetch DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  @@unique([userId, platform])
+}
+
+// Analytics data model for caching
+model AnalyticsData {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform       String    // "youtube", "instagram", "linkedin"
+  dataType       String    // "profile", "posts", "demographics", "insights", etc.
+  data           Json      // The cached analytics data
+  expiry         DateTime  // When this cache should expire
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  @@index([userId, platform, dataType])
+}
+

@@ -16,9 +16,9 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="bg-[#161616]">
       {children}
       <Toaster position="top-right" />
-    </>
+    </div>
   );
 }
