@@ -13,7 +13,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, Fingerprint, LogIn } from "lucide-react";
 import { motion } from "framer-motion";
 import { signIn } from "next-auth/react";
 
@@ -59,7 +59,13 @@ export function LoginForm() {
         return;
       }
 
-      toast.success("Logged in successfully");
+      toast.success("Logged in successfully", {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
       router.push("/dashboard");
       router.refresh();
     } catch (error) {
@@ -75,55 +81,58 @@ export function LoginForm() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.1 }}
     >
-      <Card className="border border-gray-100 shadow-sm">
+      <Card className="border-[#323232] bg-[#1a1a1a] shadow-lg shadow-black/20 rounded-xl overflow-hidden relative">
+        {/* Top illuminated border */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+        
         <CardContent className="pt-6">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {error && (
-              <Alert variant="destructive" className="mb-6">
+              <Alert variant="destructive" className="mb-6 bg-[#321a1a] border-red-900/50 text-red-200">
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-gray-300">Email</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
                 <Input
                   id="email"
                   type="email"
                   placeholder="name@example.com"
-                  className="pl-10"
+                  className="pl-10 border-[#323232] bg-[#232323] text-gray-200 focus:border-[#bcee45]/50 focus:ring-[#bcee45]/10 transition-all"
                   disabled={isLoading}
                   {...register("email")}
                 />
               </div>
               {errors.email && (
-                <p className="text-sm text-red-500">{errors.email.message}</p>
+                <p className="text-sm text-red-400">{errors.email.message}</p>
               )}
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="text-gray-300">Password</Label>
                 <Link
                   href="/auth/forgot-password"
-                  className="text-xs text-purple-600 hover:underline"
+                  className="text-xs text-[#bcee45] hover:text-[#dcff65] hover:underline"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  className="pl-10"
+                  className="pl-10 border-[#323232] bg-[#232323] text-gray-200 focus:border-[#bcee45]/50 focus:ring-[#bcee45]/10 transition-all"
                   disabled={isLoading}
                   {...register("password")}
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-3 text-gray-500 hover:text-gray-300"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -134,29 +143,33 @@ export function LoginForm() {
                 </button>
               </div>
               {errors.password && (
-                <p className="text-sm text-red-500">{errors.password.message}</p>
+                <p className="text-sm text-red-400">{errors.password.message}</p>
               )}
             </div>
 
             <Button
               type="submit"
-              className="w-full py-6 bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600"
+              className="w-full py-6 bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] text-base font-medium relative overflow-hidden group"
               disabled={isLoading}
             >
-              {isLoading ? "Signing in..." : "Sign in"}
+              <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+              <span className="relative z-10 flex items-center justify-center">
+                {isLoading ? "Authenticating..." : "Sign In"}
+                <LogIn className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </span>
             </Button>
 
             <div className="relative flex items-center py-2">
-              <div className="flex-grow border-t border-gray-200"></div>
-              <span className="flex-shrink mx-3 text-gray-400 text-sm">or continue with</span>
-              <div className="flex-grow border-t border-gray-200"></div>
+              <div className="flex-grow border-t border-[#323232]"></div>
+              <span className="flex-shrink mx-3 text-gray-500 text-sm">or continue with</span>
+              <div className="flex-grow border-t border-[#323232]"></div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4">
               <Button
                 variant="outline"
                 type="button"
-                className="flex items-center justify-center gap-2 py-5 font-normal"
+                className="flex items-center justify-center gap-2 py-5 font-normal border-[#323232] text-gray-300 bg-[#232323] hover:border-[#bcee45]/30"
                 onClick={() => signIn("google", { redirect: true, callbackUrl: "/dashboard" })}
                 disabled={isLoading}
               >
@@ -166,20 +179,10 @@ export function LoginForm() {
                   <path d="M3.96409 10.71C3.78409 10.17 3.68182 9.59318 3.68182 9C3.68182 8.40682 3.78409 7.83 3.96409 7.29V4.95818H0.957273C0.347727 6.17318 0 7.54773 0 9C0 10.4523 0.347727 11.8268 0.957273 13.0418L3.96409 10.71Z" fill="#FBBC05"/>
                   <path d="M9 3.57955C10.3214 3.57955 11.5077 4.03364 12.4405 4.92545L15.0218 2.34409C13.4632 0.891818 11.4259 0 9 0C5.48182 0 2.43818 2.01682 0.957275 4.95818L3.96409 7.29C4.67182 5.16273 6.65591 3.57955 9 3.57955Z" fill="#EA4335"/>
                 </svg>
-                Google
+               Sign in with Google
               </Button>
 
-              <Button
-                variant="outline"
-                type="button"
-                className="flex items-center justify-center gap-2 py-5 font-normal"
-              >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M15.6 0H2.4C1.08 0 0 1.08 0 2.4V15.6C0 16.92 1.08 18 2.4 18H15.6C16.92 18 18 16.92 18 15.6V2.4C18 1.08 16.92 0 15.6 0Z" fill="#0288D1"/>
-                  <path d="M15 15H12.375V10.5C12.375 9.45 11.925 8.85 11.025 8.85C10.125 8.85 9.75 9.525 9.75 10.5V15H7.125V7.125H9.75V8.175C9.75 8.175 10.425 6.9 11.925 6.9C13.425 6.9 15 7.8 15 9.975V15ZM3.375 6C2.55 6 1.875 5.325 1.875 4.5C1.875 3.675 2.55 3 3.375 3C4.2 3 4.875 3.675 4.875 4.5C4.875 5.325 4.2 6 3.375 6ZM4.725 15H2.025V7.125H4.725V15Z" fill="white"/>
-                </svg>
-                LinkedIn
-              </Button>
+          
             </div>
           </form>
         </CardContent>

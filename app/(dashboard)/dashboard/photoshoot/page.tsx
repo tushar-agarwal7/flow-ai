@@ -2,10 +2,22 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useAnimation } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { UploadCloud, Image as ImageIcon, CheckCircle2, X } from "lucide-react";
+import { 
+  UploadCloud, 
+  Image as ImageIcon, 
+  CheckCircle2, 
+  X, 
+  Terminal, 
+  Zap,
+  Camera,
+  Code,
+  Package,
+  Layers,
+  MousePointer
+} from "lucide-react";
 import { createPhotographySession, selectImage, getPreviousPhotographySessions } from "@/app/actions/product-photography";
 import { useToast } from "@/components/ui/use-toast";
 import Image from "next/image";
@@ -26,26 +38,26 @@ const PHOTOGRAPHY_STYLES = [
   {
     id: "minimal",
     name: "Minimal",
-    description: "Clean white background with perfect lighting",
-    icon: "🎨"
+    description: "Clean dark background with precision lighting",
+    icon: <Layers className="h-6 w-6 text-[#161616]" />
   },
   {
     id: "lifestyle",
     name: "Lifestyle",
-    description: "Natural setting with contextual elements",
-    icon: "🌿"
+    description: "Contextual environment with natural elements",
+    icon: <Camera className="h-6 w-6 text-[#161616]" />
   },
   {
     id: "luxury",
     name: "Luxury",
-    description: "Premium lighting and sophisticated styling",
-    icon: "💎"
+    description: "Premium effect with sophisticated styling",
+    icon: <Zap className="h-6 w-6 text-[#161616]" />
   },
   {
     id: "studio",
     name: "Studio",
-    description: "Professional studio quality with controlled lighting",
-    icon: "📸"
+    description: "Professional studio with controlled lighting",
+    icon: <Terminal className="h-6 w-6 text-[#161616]" />
   }
 ];
 
@@ -64,6 +76,10 @@ export default function PhotoshootPage() {
   const [showOriginal, setShowOriginal] = useState<string | null>(null);
   const holdTimeout = useRef<NodeJS.Timeout | null>(null);
   const [dynamicText, setDynamicText] = useState('Generating your stunning product photos...');
+  
+  // Ref for glowing border animation
+  const glowRef = useRef<HTMLDivElement>(null);
+  const glowControls = useAnimation();
 
   // Fetch previous generations
   useEffect(() => {
@@ -72,16 +88,29 @@ export default function PhotoshootPage() {
       if (res.success) setPreviousSessions(res.sessions || []);
       setPrevLoading(false);
     });
-  }, []);
+    
+    // Animate the glow effect
+    const animateGlow = async () => {
+      while (true) {
+        await glowControls.start({
+          opacity: [0.3, 0.5, 0.3],
+          transition: { duration: 3, ease: "easeInOut" }
+        });
+      }
+    };
+    
+    animateGlow();
+  }, [glowControls]);
 
   // Dynamic loading text
   useEffect(() => {
     if (!loading) return;
     const texts = [
-      'Generating your stunning product photos...',
-      'Applying professional lighting and backgrounds...',
-      'Crafting the perfect marketing image...',
-      'Almost there! Polishing your product shot...'
+      'Generating enhanced product imagery...',
+      'Applying neural rendering algorithms...',
+      'Optimizing visual marketing parameters...',
+      'Calibrating lighting vectors...',
+      'Finalizing product enhancement...'
     ];
     let i = 0;
     const interval = setInterval(() => {
@@ -129,12 +158,28 @@ export default function PhotoshootPage() {
           id: img.id,
           url: img.url
         })));
+        
+        toast({
+          title: "Success",
+          description: "Images generated successfully",
+          variant: "default",
+          style: {
+            background: "#232323",
+            color: "white",
+            border: "1px solid #323232"
+          }
+        });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to generate images. Please try again.",
-        variant: "destructive"
+        variant: "destructive",
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
       });
     } finally {
       setLoading(false);
@@ -146,13 +191,23 @@ export default function PhotoshootPage() {
       await selectImage(imageId);
       toast({
         title: "Success",
-        description: "Image selected successfully"
+        description: "Image selected successfully",
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
       });
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to select image",
-        variant: "destructive"
+        variant: "destructive",
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
       });
     }
   };
@@ -187,59 +242,139 @@ export default function PhotoshootPage() {
   }, [modalOpen]);
 
   return (
-    <div className="flex flex-col space-y-6">
+    <div className="flex flex-col space-y-6 text-gray-200 min-h-screen px-4 sm:px-6 py-6 relative">
+      {/* Ambient background elements */}
+      <div className="fixed inset-0">
+        <div className="absolute inset-0 bg-[#161616]"></div>
+        <div className="absolute inset-0 grid-pattern opacity-5"></div>
+        
+        {/* Animated glow spots */}
+        <motion.div 
+          ref={glowRef}
+          animate={glowControls}
+          className="absolute top-40 left-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30"
+        ></motion.div>
+        <div className="absolute bottom-40 right-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30"></div>
+      </div>
+      
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <motion.div 
+            className="flex items-center"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="mr-3 h-8 w-8 rounded-md bg-[#bcee45] flex items-center justify-center">
+              <ImageIcon className="h-4 w-4 text-[#161616]" />
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-white">
+              Product <span className="text-[#bcee45]">Photoshoot</span>
+            </h1>
+          </motion.div>
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
+          >
+            <p className="text-gray-400 ml-11">Transform product photos with neural rendering</p>
+            {/* Typewriter blinking cursor effect */}
+            <div className="absolute top-1/2 -right-4 transform -translate-y-1/2 w-2 h-4 bg-[#bcee45] animate-blink"></div>
+          </motion.div>
+        </div>
+      </div>
+      
       {/* Previous Generations Section (show only if not in photoshoot steps) */}
       {step === 0 && (
         <div>
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-bold tracking-tight">AI Product Photoshoot</h1>
+          <div className="flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
+            <p className="text-gray-400">
+              Use AI to enhance product visuals for marketing and e-commerce
+            </p>
             <Button
-              className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg hover:scale-105 transition-transform"
+              className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group px-6 py-6"
               onClick={() => setStep(1)}
             >
-              + Start New Photoshoot
+              <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+              <span className="relative  flex items-center">
+                <Zap className="mr-2 h-4 w-4" />
+                Start New Photoshoot
+              </span>
             </Button>
           </div>
-          <p className="text-muted-foreground mb-6">
-            Transform your product photos into professional marketing images
-          </p>
+          
           <div>
             {prevLoading ? (
-              <div className="w-full flex justify-center py-12 animate-pulse text-xl text-muted-foreground">Loading your previous masterpieces...</div>
+              <div className="w-full flex justify-center py-12 animate-pulse text-xl text-gray-400">
+                <div className="flex items-center">
+                  <Terminal className="mr-2 h-5 w-5 text-[#bcee45]" /> 
+                  Loading image database...
+                </div>
+              </div>
             ) : previousSessions.length === 0 ? (
-              <div className="w-full flex justify-center py-12 text-muted-foreground">No previous photoshoots yet. Start your first one!</div>
+              <div className="w-full flex flex-col items-center justify-center py-20 text-gray-400 gap-4">
+                <div className="p-6 rounded-full bg-[#232323] mb-2">
+                  <Camera className="h-10 w-10 text-[#bcee45]" />
+                </div>
+                <p>No previous photoshoots yet. Start your first one!</p>
+                <div className="mt-4 bg-[#232323]/80 rounded-lg border border-[#323232] relative overflow-hidden group px-8 py-4 hover:border-[#bcee45]/30 transition-all">
+                  {/* Edge glow effect */}
+                  <div className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#bcee45]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <div className="flex items-start gap-3">
+                    <Code className="h-4 w-4 text-[#bcee45] mt-1" />
+                    <p className="text-sm text-gray-400">
+                      Our neural rendering engine can transform basic product photos into professional marketing visuals
+                    </p>
+                  </div>
+                </div>
+              </div>
             ) : (
-              <Masonry
-                breakpointCols={breakpointColumnsObj}
-                className="flex gap-6"
-                columnClassName="masonry-column flex flex-col gap-6"
-              >
-                {previousSessions.map(session => session.images.map((img: any) => (
-                  <motion.div
-                    key={img.id}
-                    className="relative group rounded-xl overflow-hidden shadow-lg cursor-pointer bg-background"
-                    whileHover={{ scale: 1.03 }}
-                    onClick={() => openModal({ ...img, session })}
-                    onMouseDown={() => handleHoldStart(img.originalUrl)}
-                    onMouseUp={handleHoldEnd}
-                    onMouseLeave={handleHoldEnd}
-                    onTouchStart={() => handleHoldStart(img.originalUrl)}
-                    onTouchEnd={handleHoldEnd}
-                  >
-                    <Image
-                      src={showOriginal === img.originalUrl ? img.originalUrl : img.generatedUrls[0]}
-                      alt="Generated product"
-                      width={400}
-                      height={400}
-                      className={`object-cover w-full aspect-square transition-all duration-300 ${showOriginal === img.originalUrl ? 'grayscale blur-sm' : ''}`}
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex flex-col gap-1">
-                      <span className="text-white font-semibold text-lg capitalize">{session.productType}</span>
-                      <span className="text-xs text-white/80">{session.style}</span>
-                    </div>
-                  </motion.div>
-                )))}
-              </Masonry>
+              <div className="bg-[#1a1a1a]/80 backdrop-blur-sm rounded-xl p-6 border border-[#323232] relative group overflow-hidden shadow-lg shadow-black/20">
+                {/* Top illuminated border */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+              
+                <Masonry
+                  breakpointCols={breakpointColumnsObj}
+                  className="flex gap-6"
+                  columnClassName="masonry-column flex flex-col gap-6"
+                >
+                  {previousSessions.map(session => session.images.map((img: any) => (
+                    <motion.div
+                      key={img.id}
+                      className="relative group rounded-xl overflow-hidden shadow-lg cursor-pointer bg-[#232323] border border-[#323232] group hover:border-[#bcee45]/30 transition-all"
+                      whileHover={{ scale: 1.03 }}
+                      onClick={() => openModal({ ...img, session })}
+                      onMouseDown={() => handleHoldStart(img.originalUrl)}
+                      onMouseUp={handleHoldEnd}
+                      onMouseLeave={handleHoldEnd}
+                      onTouchStart={() => handleHoldStart(img.originalUrl)}
+                      onTouchEnd={handleHoldEnd}
+                    >
+                      <Image
+                        src={showOriginal === img.originalUrl ? img.originalUrl : img.generatedUrls[0]}
+                        alt="Generated product"
+                        width={400}
+                        height={400}
+                        className={`object-cover w-full aspect-square transition-all duration-300 ${showOriginal === img.originalUrl ? 'grayscale blur-sm' : ''}`}
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex flex-col gap-1">
+                        <div className="flex justify-between items-center">
+                          <span className="text-white font-semibold text-lg capitalize">{session.productType}</span>
+                          <div className="p-1 rounded bg-[#bcee45]/20 text-[#bcee45] text-xs">
+                            {session.style}
+                          </div>
+                        </div>
+                        <span className="text-xs text-white/60">{new Date(session.createdAt).toLocaleDateString()}</span>
+                      </div>
+                      <div className="absolute top-2 right-2 bg-[#232323] text-[#bcee45] rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <MousePointer className="h-3 w-3" />
+                      </div>
+                    </motion.div>
+                  )))}
+                </Masonry>
+              </div>
             )}
           </div>
         </div>
@@ -248,14 +383,17 @@ export default function PhotoshootPage() {
       {/* Modal for image analysis */}
       {modalOpen && modalImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in"
           onClick={closeModal}
         >
           <div
-            className="bg-background rounded-xl shadow-2xl p-0 max-w-lg w-full relative flex flex-col max-h-[90vh] overflow-hidden"
+            className="bg-[#1a1a1a] rounded-xl shadow-2xl p-0 max-w-lg w-full relative flex flex-col max-h-[90vh] overflow-hidden border border-[#323232]"
             onClick={e => e.stopPropagation()}
           >
-            <button className="absolute top-3 right-3 text-muted-foreground hover:text-foreground z-10" onClick={closeModal}>
+            {/* Top illuminated border */}
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+            
+            <button className="absolute top-3 right-3 text-gray-400 hover:text-white " onClick={closeModal}>
               <X className="w-6 h-6" />
             </button>
             <div className="overflow-y-auto p-6 flex-1 flex flex-col items-center">
@@ -267,10 +405,14 @@ export default function PhotoshootPage() {
                 className="object-contain w-full rounded-lg mb-4"
               />
               <div className="space-y-2 w-full">
-                <div className="font-bold text-lg capitalize">{modalImage.session?.productType}</div>
-                <div className="text-sm text-muted-foreground">Style: {modalImage.session?.style}</div>
-                <div className="text-xs text-muted-foreground break-all">Session ID: {modalImage.session?.id}</div>
-                <div className="text-xs text-muted-foreground">Created: {new Date(modalImage.session?.createdAt).toLocaleString()}</div>
+                <div className="font-bold text-lg capitalize text-white">{modalImage.session?.productType}</div>
+                <div className="text-sm text-gray-400">Style: {modalImage.session?.style}</div>
+                <div className="text-xs text-gray-500 break-all">Session ID: {modalImage.session?.id}</div>
+                <div className="text-xs text-gray-500">Created: {new Date(modalImage.session?.createdAt).toLocaleString()}</div>
+                <div className="mt-4 p-3 bg-[#232323] rounded border border-[#323232] flex items-center justify-between">
+                  <span className="text-xs text-gray-400">Hold to preview original image</span>
+                  <div className="px-2 py-1 rounded bg-[#bcee45]/20 text-[#bcee45] text-xs">Neural enhanced</div>
+                </div>
               </div>
             </div>
           </div>
@@ -286,11 +428,17 @@ export default function PhotoshootPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
             >
-              <Card>
+              <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                {/* Top illuminated border */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                
                 <CardHeader>
-                  <CardTitle>Select Product Type</CardTitle>
-                  <CardDescription>
-                    Choose the type of product you want to photograph
+                  <CardTitle className="text-white flex items-center">
+                    <Package className="h-4 w-4 mr-2 text-[#bcee45]" />
+                    Select Asset Category
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">
+                    Define product classification for optimal rendering
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -299,7 +447,11 @@ export default function PhotoshootPage() {
                       <Button
                         key={type}
                         variant={productType === type ? "default" : "outline"}
-                        className="h-24 flex flex-col gap-2"
+                        className={`h-24 flex flex-col gap-2 ${
+                          productType === type 
+                            ? 'bg-[#bcee45] text-[#161616] hover:bg-[#dcff65]' 
+                            : 'border-[#323232] bg-[#232323]  text-gray-300 hover:bg-[#232323] hover:text-[#bcee45] hover:border-[#bcee45]/30'
+                        }`}
                         onClick={() => setProductType(type)}
                       >
                         <span className="text-2xl">
@@ -318,7 +470,16 @@ export default function PhotoshootPage() {
                   </div>
                   {productType && (
                     <div className="mt-4 flex justify-end">
-                      <Button onClick={() => setStep(2)}>Next</Button>
+                      <Button 
+                        onClick={() => setStep(2)}
+                        className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
+                      >
+                        <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                        <span className="relative  flex items-center">
+                          Next
+                          <Terminal className="ml-2 h-4 w-4" />
+                        </span>
+                      </Button>
                     </div>
                   )}
                 </CardContent>
@@ -331,11 +492,17 @@ export default function PhotoshootPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
               >
-                <Card>
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                  {/* Top illuminated border */}
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                  
                   <CardHeader>
-                    <CardTitle>Choose Photography Style</CardTitle>
-                    <CardDescription>
-                      Select the style you want for your product photos
+                    <CardTitle className="text-white flex items-center">
+                      <Layers className="h-4 w-4 mr-2 text-[#bcee45]" />
+                      Set Visual Parameters
+                    </CardTitle>
+                    <CardDescription className="text-gray-400">
+                      Define the rendering style for your product
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -344,10 +511,16 @@ export default function PhotoshootPage() {
                         <Button
                           key={style.id}
                           variant={selectedStyle === style.id ? "default" : "outline"}
-                          className="h-32 flex flex-col gap-2"
+                          className={`h-32 flex flex-col gap-2 ${
+                            selectedStyle === style.id 
+                              ? 'bg-[#bcee45] text-[#161616] hover:bg-[#dcff65]' 
+                              : 'border-[#323232] bg-[#232323] text-gray-300 hover:bg-[#232323] hover:text-[#bcee45] hover:border-[#bcee45]/30'
+                          }`}
                           onClick={() => setSelectedStyle(style.id)}
                         >
-                          <span className="text-3xl">{style.icon}</span>
+                          <div className={`p-2 rounded-md ${selectedStyle === style.id ? 'bg-[#161616]/20' : 'bg-[#bcee45]/20'}`}>
+                            {style.icon}
+                          </div>
                           <span className="font-semibold">{style.name}</span>
                           <span className="text-sm text-muted-foreground">
                             {style.description}
@@ -357,7 +530,16 @@ export default function PhotoshootPage() {
                     </div>
                     {selectedStyle && (
                       <div className="mt-4 flex justify-end">
-                        <Button onClick={() => setStep(3)}>Next</Button>
+                        <Button 
+                          onClick={() => setStep(3)}
+                          className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
+                        >
+                          <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                          <span className="relative  flex items-center">
+                            Next
+                            <Terminal className="ml-2 h-4 w-4" />
+                          </span>
+                        </Button>
                       </div>
                     )}
                   </CardContent>
@@ -371,15 +553,21 @@ export default function PhotoshootPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
               >
-                <Card>
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                  {/* Top illuminated border */}
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                  
                   <CardHeader>
-                    <CardTitle>Upload Product Image</CardTitle>
-                    <CardDescription>
-                      Upload a clear photo of your product
+                    <CardTitle className="text-white flex items-center">
+                      <Camera className="h-4 w-4 mr-2 text-[#bcee45]" />
+                      Upload Source Asset
+                    </CardTitle>
+                    <CardDescription className="text-gray-400">
+                      Upload a clear photo for neural enhancement
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed rounded-lg">
+                    <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-[#323232] rounded-lg bg-[#232323]/50 hover:bg-[#232323] transition-colors">
                       {image ? (
                         <div className="relative w-full max-w-md aspect-square">
                           <Image
@@ -390,7 +578,7 @@ export default function PhotoshootPage() {
                           />
                           <Button
                             variant="outline"
-                            className="absolute top-2 right-2"
+                            className="absolute top-2 right-2 border-[#323232] text-gray-300 hover:bg-[#232323] hover:text-[#bcee45] hover:border-[#bcee45]/30"
                             onClick={() => setImage(null)}
                           >
                             Change
@@ -398,11 +586,13 @@ export default function PhotoshootPage() {
                         </div>
                       ) : (
                         <>
-                          <UploadCloud className="h-12 w-12 text-muted-foreground mb-4" />
-                          <p className="text-muted-foreground mb-2">
+                          <div className="p-4 rounded-full bg-[#bcee45]/20 mb-4">
+                            <UploadCloud className="h-10 w-10 text-[#bcee45]" />
+                          </div>
+                          <p className="text-gray-400 mb-2">
                             Drag and drop your product photo here
                           </p>
-                          <p className="text-xs text-muted-foreground mb-4">
+                          <p className="text-xs text-gray-500 mb-4">
                             Supports JPG, PNG, WEBP - max 10MB
                           </p>
                           <input
@@ -412,27 +602,49 @@ export default function PhotoshootPage() {
                             className="hidden"
                             id="image-upload"
                           />
-                          <label htmlFor="image-upload">
-                            <Button asChild>
-                              <span>Select File</span>
-                            </Button>
-                          </label>
+                        <label htmlFor="image-upload">
+  <Button asChild className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616]">
+    <span>Select File</span>
+  </Button>
+</label>
                         </>
                       )}
                     </div>
                     {image && (
-                      <div className="mt-4 flex justify-end">
-                        <Button onClick={handleGenerate} disabled={loading}>
-                          {loading ? "Generating..." : "Generate Images"}
+                      <div className="mt-6 flex justify-between items-center">
+                        <div className="p-3 bg-[#232323]/80 rounded-lg border border-[#323232] flex items-center">
+                          <Code className="h-4 w-4 text-[#bcee45] mr-2" />
+                          <p className="text-xs text-gray-400">
+                            AI will enhance while preserving product details
+                          </p>
+                        </div>
+                        <Button 
+                          onClick={handleGenerate} 
+                          disabled={loading}
+                          className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
+                        >
+                          <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                          <span className="relative  flex items-center">
+                            {loading ? "Processing..." : "Generate Assets"}
+                            <Zap className="ml-2 h-4 w-4" />
+                          </span>
                         </Button>
                       </div>
                     )}
                   </CardContent>
                 </Card>
                 {loading && (
-                  <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-black/60">
-                    <div className="w-24 h-24 border-8 border-blue-500 border-t-transparent rounded-full animate-spin mb-6"></div>
-                    <div className="text-2xl font-bold text-white animate-pulse">{dynamicText}</div>
+                  <div className="fixed inset-0  flex flex-col items-center justify-center bg-[#161616]/90 backdrop-blur-sm">
+                    <div className="relative w-32 h-32">
+                      <div className="absolute inset-0 border-4 border-[#bcee45]/20 rounded-full"></div>
+                      <div className="absolute inset-0 border-4 border-[#bcee45] border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                    <div className="mt-8 text-2xl font-bold text-[#bcee45] animate-pulse">{dynamicText}</div>
+                    <div className="mt-4 max-w-md">
+                      <p className="text-sm text-center text-gray-400">
+                        <Code className="inline-block h-4 w-4 mr-1 text-[#bcee45]" /> Neural network analyzing your product characteristics and optimizing visual parameters...
+                      </p>
+                    </div>
                   </div>
                 )}
               </motion.div>
@@ -444,11 +656,17 @@ export default function PhotoshootPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
               >
-                <Card>
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                  {/* Top illuminated border */}
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                  
                   <CardHeader>
-                    <CardTitle>Generated Images</CardTitle>
-                    <CardDescription>
-                      Select the images you want to keep
+                    <CardTitle className="text-white flex items-center">
+                      <Zap className="h-4 w-4 mr-2 text-[#bcee45]" />
+                      Enhanced Assets
+                    </CardTitle>
+                    <CardDescription className="text-gray-400">
+                      Select the optimized images for your marketing
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -456,9 +674,9 @@ export default function PhotoshootPage() {
                       {loading ? (
                         // Loading skeleton
                         Array.from({ length: 3 }).map((_, i) => (
-                          <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-muted animate-pulse">
+                          <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-[#232323] animate-pulse">
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <ImageIcon className="h-8 w-8 text-muted-foreground" />
+                              <ImageIcon className="h-8 w-8 text-[#323232]" />
                             </div>
                           </div>
                         ))
@@ -466,7 +684,7 @@ export default function PhotoshootPage() {
                         // Generated images
                         generatedImages.map((img) => (
                           <div key={img.id} className="relative group">
-                            <div className="relative aspect-square rounded-lg overflow-hidden">
+                            <div className="relative aspect-square rounded-lg overflow-hidden border border-[#323232] group-hover:border-[#bcee45]/30 transition-all">
                               <Image
                                 src={img.url}
                                 alt="Generated product"
@@ -474,25 +692,57 @@ export default function PhotoshootPage() {
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                               />
-                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                              {/* <div className="absolute inset-0 bg-[#161616]/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                 <Button
-                                  variant="secondary"
+                                  className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
                                   onClick={() => handleSelectImage(img.id)}
                                 >
-                                  <CheckCircle2 className="w-4 h-4 mr-2" />
-                                  Select
+                                  <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                                  <span className="relative  flex items-center">
+                                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                                    Select
+                                  </span>
                                 </Button>
+                              </div> */}
+                              {/* Cyberpunk corner accent */}
+                              <div className="absolute top-0 right-0 w-10 h-10 overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="absolute top-0 right-0 w-20 h-1 bg-[#bcee45] rotate-45 transform origin-bottom-right"></div>
                               </div>
                             </div>
                           </div>
                         ))
                       ) : (
                         // No images state
-                        <div className="col-span-full text-center py-8">
-                          <p className="text-muted-foreground">No images generated yet</p>
+                        <div className="col-span-full flex flex-col items-center justify-center py-12 gap-4">
+                          <div className="p-4 rounded-full bg-[#232323]">
+                            <Code className="h-8 w-8 text-[#bcee45]" />
+                          </div>
+                          <p className="text-gray-400">No images generated yet</p>
                         </div>
                       )}
                     </div>
+                    
+                    {generatedImages.length > 0 && (
+                      <div className="mt-6 p-4 bg-[#232323]/80 rounded-lg border border-[#323232] relative overflow-hidden">
+                        <div className="flex items-start gap-3">
+                          <Terminal className="h-4 w-4 text-[#bcee45] mt-1" />
+                          <div>
+                            <p className="text-sm text-gray-300 mb-1">Asset Generation Complete</p>
+                            <p className="text-xs text-gray-400">
+                              Your product has been enhanced with our neural rendering engine. Select your preferred assets or return to the dashboard to start a new session.
+                            </p>
+                            <div className="mt-4 flex justify-end">
+                              <Button 
+                                onClick={() => setStep(0)}
+                                className="bg-[#232323] border border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+                              >
+                                Return to Dashboard
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -500,6 +750,41 @@ export default function PhotoshootPage() {
           </>
         )}
       </AnimatePresence>
+      
+      {/* CSS for animations */}
+      <style jsx global>{`
+        .grid-pattern {
+          background-size: 25px 25px;
+          background-image: 
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+        
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+        
+        .animate-blink {
+          animation: blink 1s infinite;
+        }
+        
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        .animate-fade-in {
+          animation: fade-in 0.3s ease-in;
+        }
+        
+        .masonry-column {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+          background-clip: padding-box;
+        }
+      `}</style>
     </div>
   );
 }

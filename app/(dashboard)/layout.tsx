@@ -86,12 +86,8 @@ export default function DashboardLayout({
         <div className="container flex h-16 items-center justify-between py-4">
           <div className="flex items-center gap-8">
             <Link href="/dashboard" className="flex items-center gap-2 group">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-r from-[#bcee45] to-[#9bc42c] flex items-center justify-center shadow-lg shadow-[#bcee45]/20 group-hover:shadow-[#bcee45]/30 transition-all">
-                <span className="text-[#161616] font-bold">F</span>
-              </div>
-              <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#bcee45] to-[#dcff65] group-hover:from-[#dcff65] group-hover:to-[#bcee45] transition-all">
-                FlowAI
-              </h1>
+                <img src="/logo.png" alt="Logo" height={80} width={80} className="ml-4"/>
+            
             </Link>
           </div>
           

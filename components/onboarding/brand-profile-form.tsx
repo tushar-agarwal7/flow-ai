@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { UploadCloud, X, Image, Palette, MessageSquare, Users } from "lucide-react";
+import { UploadCloud, X, Image, Palette, MessageSquare, Users, Terminal, Shield, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface BrandProfileData {
@@ -46,11 +46,11 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label className="text-sm font-medium flex items-center">
-          <Image className="h-4 w-4 mr-2 text-gray-500" />
-          Logo Upload
+        <Label className="text-sm font-medium flex items-center text-gray-200">
+          <Image className="h-4 w-4 mr-2 text-[#bcee45]" />
+          Interface Icon
         </Label>
-        <div className="flex items-center justify-center border-2 border-dashed border-gray-200 rounded-xl h-40 relative bg-gray-50 hover:bg-gray-100 transition-colors">
+        <div className="flex items-center justify-center border-2 border-dashed border-[#323232] rounded-xl h-40 relative bg-[#232323]/50 hover:bg-[#232323] transition-colors">
           {logoPreview ? (
             <div className="relative w-full h-full p-2">
               <img 
@@ -61,10 +61,10 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
               <Button 
                 variant="destructive" 
                 size="sm" 
-                className="absolute top-1 right-1 h-8 w-8 p-0 rounded-full" 
+                className="absolute top-1 right-1 h-8 w-8 p-0 rounded-full bg-[#232323] hover:bg-red-900 border border-[#323232]" 
                 onClick={removeLogo}
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4 text-white" />
               </Button>
             </div>
           ) : (
@@ -73,11 +73,11 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <div className="p-3 rounded-full bg-purple-100 mb-2">
-                  <UploadCloud className="h-6 w-6 text-purple-600" />
+                <div className="p-3 rounded-full bg-[#bcee45]/20 mb-2">
+                  <UploadCloud className="h-6 w-6 text-[#bcee45]" />
                 </div>
-                <span className="text-sm text-gray-600 font-medium">
-                  Click to upload your logo
+                <span className="text-sm text-gray-300 font-medium">
+                  Click to upload your icon
                 </span>
                 <p className="text-xs text-gray-500 mt-1">
                   PNG, JPG up to 5MB
@@ -92,17 +92,17 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
             </label>
           )}
         </div>
-        <p className="text-xs text-gray-500">Your logo will be used in AI-generated content</p>
+        <p className="text-xs text-gray-500">Your icon will be used in AI-generated content</p>
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="primary-color" className="text-sm font-medium flex items-center">
-          <Palette className="h-4 w-4 mr-2 text-gray-500" />
-          Primary Brand Color
+        <Label htmlFor="primary-color" className="text-sm font-medium flex items-center text-gray-200">
+          <Palette className="h-4 w-4 mr-2 text-[#bcee45]" />
+          System Color
         </Label>
         <div className="flex gap-3">
           <div 
-            className="w-12 h-10 rounded-md border cursor-pointer flex items-center justify-center overflow-hidden"
+            className="w-12 h-10 rounded-md border border-[#323232] cursor-pointer flex items-center justify-center overflow-hidden"
             style={{ backgroundColor: data.primaryColor }}
           >
             <Input 
@@ -117,16 +117,16 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
             type="text" 
             value={data.primaryColor}
             onChange={(e) => updateData({ primaryColor: e.target.value })}
-            className="flex-1 transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            className="flex-1 bg-[#232323] border-[#323232] text-white focus:border-[#bcee45] focus:ring-[#bcee45]/20"
           />
         </div>
         <p className="text-xs text-gray-500">This color will be used in your AI-generated visuals</p>
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="mission-statement" className="text-sm font-medium flex items-center">
-          <MessageSquare className="h-4 w-4 mr-2 text-gray-500" />
-          Mission Statement
+        <Label htmlFor="mission-statement" className="text-sm font-medium flex items-center text-gray-200">
+          <Terminal className="h-4 w-4 mr-2 text-[#bcee45]" />
+          System Directive
         </Label>
         <Textarea 
           id="mission-statement" 
@@ -134,26 +134,28 @@ export function BrandProfileForm({ data, updateData }: BrandProfileFormProps) {
           rows={3}
           value={data.missionStatement}
           onChange={(e) => updateData({ missionStatement: e.target.value })}
-          className="resize-none transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+          className="resize-none bg-[#232323] border-[#323232] text-white focus:border-[#bcee45] focus:ring-[#bcee45]/20"
         />
-        <p className="text-xs text-gray-500">This helps our AI understand your brand voice</p>
+        <p className="text-xs text-gray-500">This helps our AI understand your core purpose</p>
       </div>
       
       <div className="space-y-2">
-        <Label htmlFor="target-audience" className="text-sm font-medium flex items-center">
-          <Users className="h-4 w-4 mr-2 text-gray-500" />
-          Target Audience
+        <Label htmlFor="target-audience" className="text-sm font-medium flex items-center text-gray-200">
+          <Users className="h-4 w-4 mr-2 text-[#bcee45]" />
+          Target Demographic
         </Label>
         <Textarea 
           id="target-audience" 
-          placeholder="Describe your target customers/audience (e.g. age, interests, pain points)" 
+          placeholder="Describe your target users/audience (e.g. age, interests, pain points)" 
           rows={3}
           value={data.targetAudience}
           onChange={(e) => updateData({ targetAudience: e.target.value })}
-          className="resize-none transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+          className="resize-none bg-[#232323] border-[#323232] text-white focus:border-[#bcee45] focus:ring-[#bcee45]/20"
         />
         <p className="text-xs text-gray-500">AI will target content specifically for this audience</p>
       </div>
+      
+    
     </div>
   );
 }

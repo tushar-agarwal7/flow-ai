@@ -42,22 +42,62 @@ cloudinary.config({
 
 const PHOTOGRAPHY_STYLES = {
   minimal: {
-    prompt: "Create a minimalist product photography image with a clean white background. The product should be the main focus, with perfect lighting and shadows. The image should be suitable for e-commerce and product listings.",
     background: "white"
   },
   lifestyle: {
-    prompt: "Generate a lifestyle product photography image showing the product in a natural, real-world setting. Include appropriate props and context that enhance the product's appeal while maintaining focus on the product itself.",
     background: "contextual"
   },
   luxury: {
-    prompt: "Create a luxury product photography image with premium lighting, elegant composition, and sophisticated styling. The image should convey exclusivity and high-end quality through careful attention to detail and refined aesthetics.",
     background: "dark"
   },
   studio: {
-    prompt: "Generate a professional studio product photography image with controlled lighting, perfect composition, and commercial-grade quality. The image should be optimized for marketing materials and product showcases.",
     background: "gradient"
   }
 };
+
+// Enhanced prompts for each style
+function getEnhancedPrompt(style: string): string {
+  const enhancedPrompts = {
+    minimal: `Create a professional product photography image with a pristine white background. 
+      Ensure perfect lighting that highlights the product's detailed features and texture. 
+      Use balanced shadows for dimension without distraction.
+      The composition should be centered with sufficient margins.
+      Maintain exceptional clarity with sharp focus and high resolution.
+      The final image should have a crisp, commercial-quality appearance suitable for premium e-commerce listings.
+      Do not alter the original product in any way - maintain exact color, shape, and all details.
+      Focus on enhancing the presentation while preserving the product's authentic appearance.`,
+      
+    lifestyle: `Transform this product into a premium lifestyle photography image.
+      Place the product in a natural, contextually relevant environment that enhances its appeal.
+      Use soft, diffused lighting with natural ambiance.
+      Add tasteful props that complement the product without overwhelming it.
+      Ensure the product remains the focal point while conveying its real-world usage.
+      The final image should evoke emotional connection while maintaining professional quality.
+      Do not alter the original product in any way - maintain exact color, shape, and all details.
+      Focus on enhancing the context while preserving the product's authentic appearance.`,
+      
+    luxury: `Create a luxurious product photography image with sophisticated elegance.
+      Use dramatic lighting with precise highlights to emphasize premium qualities.
+      Apply a dark or gradient background with subtle reflections.
+      Ensure meticulous attention to detail, highlighting craft and quality.
+      The composition should convey exclusivity and high-end positioning.
+      The final image should have a polished, editorial quality suitable for luxury marketing.
+      Do not alter the original product in any way - maintain exact color, shape, and all details.
+      Focus on enhancing the presentation while preserving the product's authentic appearance.`,
+      
+    studio: `Generate a professional studio product photography image with technical precision.
+      Apply controlled, multi-directional lighting to reveal all product features.
+      Use industry-standard studio techniques with proper exposure and color accuracy.
+      Create clean, consistent background treatment with subtle gradients if appropriate.
+      Ensure commercial-grade output with balanced composition and perfect focus.
+      The final image should meet professional advertising standards with flawless execution.
+      Do not alter the original product in any way - maintain exact color, shape, and all details.
+      Focus on enhancing the presentation while preserving the product's authentic appearance.`
+  };
+  
+  return enhancedPrompts[style as keyof typeof enhancedPrompts] || 
+    "Create a professional product photography image with optimal lighting, proper composition, and commercial-quality results.";
+}
 
 export async function createPhotographySession(
   productType: string,
@@ -80,7 +120,7 @@ export async function createPhotographySession(
     const photographySession = await prisma.productPhotographySession.create({
       data: {
         companyId: user.companyId,
-        productType,
+        productType, // Still store product type for UI/filtering purposes
         style,
         status: "processing"
       }
@@ -97,16 +137,18 @@ export async function createPhotographySession(
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-exp-image-generation",
       generationConfig: {
-        temperature: 0.7,
+        temperature: 0.6, // Slightly lower temperature for more predictable results
         // @ts-expect-error - this is a bug in the types
         responseModalities: ['Text', 'Image']
       },
     });
 
-    const styleConfig = PHOTOGRAPHY_STYLES[style];
+    // Use enhanced prompt without product type
+    const enhancedPrompt = getEnhancedPrompt(style);
+    
     const result = await model.generateContent([
       {
-        text: `${styleConfig.prompt} The product is a ${productType}. Ensure the image maintains professional quality, proper lighting, and accurate product representation.`
+        text: enhancedPrompt
       },
       {
         inlineData: {
@@ -117,7 +159,7 @@ export async function createPhotographySession(
     ]);
 
     const response = await result.response;
-    const generatedImage = response.candidates?.[0].content.parts[0].inlineData?.data;
+    const generatedImage = response.candidates?.[0].content.parts[1].inlineData?.data;
 
     if (!generatedImage) {
       throw new Error("Failed to generate image");
@@ -137,8 +179,8 @@ export async function createPhotographySession(
         originalUrl: originalUpload.secure_url,
         generatedUrls: [generatedUpload.secure_url],
         style,
-        background: styleConfig.background,
-        prompt: styleConfig.prompt,
+        background: PHOTOGRAPHY_STYLES[style].background,
+        prompt: enhancedPrompt, // Store the enhanced prompt used
         status: "completed"
       }
     });
@@ -217,4 +259,4 @@ export async function getPreviousPhotographySessions() {
     console.error("Error fetching previous sessions:", error);
     return { success: false, error: typeof error === 'object' && error && 'message' in error ? (error as any).message : String(error) };
   }
-} 
+}
