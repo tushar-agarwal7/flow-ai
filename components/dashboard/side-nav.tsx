@@ -33,41 +33,41 @@ const sidebarNavItems = [
     icon: <Image className="mr-2 h-4 w-4" />,
     isNew: true
   },
-  {
-    title: "Marketing Chat",
-    href: "/dashboard/chat",
-    icon: <MessageSquare className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Voice Agent",
-    href: "/dashboard/voice",
-    icon: <Phone className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Content Generator",
-    href: "/dashboard/content",
-    icon: <FileText className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Email Marketing",
-    href: "/dashboard/email",
-    icon: <Mail className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Analytics",
-    href: "/dashboard/analytics",
-    icon: <BarChart className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Competition",
-    href: "/dashboard/competition",
-    icon: <Users className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Settings",
-    href: "/dashboard/settings",
-    icon: <Settings className="mr-2 h-4 w-4" />,
-  },
+  // {
+  //   title: "Marketing Chat",
+  //   href: "/dashboard/chat",
+  //   icon: <MessageSquare className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Voice Agent",
+  //   href: "/dashboard/voice",
+  //   icon: <Phone className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Content Generator",
+  //   href: "/dashboard/content",
+  //   icon: <FileText className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Email Marketing",
+  //   href: "/dashboard/email",
+  //   icon: <Mail className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Analytics",
+  //   href: "/dashboard/analytics",
+  //   icon: <BarChart className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Competition",
+  //   href: "/dashboard/competition",
+  //   icon: <Users className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Settings",
+  //   href: "/dashboard/settings",
+  //   icon: <Settings className="mr-2 h-4 w-4" />,
+  // },
 ];
 
 export function SideNav() {
@@ -80,13 +80,13 @@ export function SideNav() {
           Main
         </h3>
       </div>
-      
+
       <div className="relative">
         {sidebarNavItems.map((item, index) => {
           const isActive = pathname === item.href;
-          
+
           return (
-            <motion.div 
+            <motion.div
               key={item.href}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -101,8 +101,8 @@ export function SideNav() {
                   variant="ghost"
                   className={cn(
                     "w-full justify-start py-2 relative group border border-transparent",
-                    isActive 
-                      ? "text-[#161616] bg-[#bcee45] font-medium shadow-md shadow-[#bcee45]/20" 
+                    isActive
+                      ? "text-[#161616] bg-[#bcee45] font-medium shadow-md shadow-[#bcee45]/20"
                       : "text-gray-400 hover:text-gray-200 hover:bg-[#232323] hover:border-[#323232]/60"
                   )}
                 >
@@ -110,11 +110,11 @@ export function SideNav() {
                   {isActive && (
                     <div className="absolute -inset-[1px] rounded-md bg-[#bcee45] opacity-30 blur-sm -z-10"></div>
                   )}
-                  
+
                   {isActive ? (
                     <>
                       <span className="text-[#161616]">{item.icon}</span>
-                      <motion.span 
+                      <motion.span
                         className="absolute right-2 opacity-0 group-hover:opacity-100 transition-opacity"
                         initial={{ x: -5, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
@@ -127,7 +127,7 @@ export function SideNav() {
                     <span className="group-hover:text-[#dcff65] transition-colors">{item.icon}</span>
                   )}
                   {item.title}
-                  
+
                   {item.isNew && (
                     <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-[#bcee45] text-[10px] font-medium text-[#161616] shadow-lg shadow-[#bcee45]/20">
                       <Sparkles className="h-3 w-3" />
@@ -139,12 +139,12 @@ export function SideNav() {
           );
         })}
       </div>
-      
+
       <div className="mt-auto px-3 py-4">
         <div className="rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] p-4 shadow-lg relative overflow-hidden group">
           {/* Animated glow effect */}
           <div className="absolute -inset-[50px] bg-[radial-gradient(circle_at_50%_120%,rgba(188,238,69,0.15),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          
+
           <h4 className="font-medium text-sm mb-2 text-white">Upgrade to Pro</h4>
           <p className="text-xs text-gray-400 mb-3">
             Unlock advanced features and increase usage limits

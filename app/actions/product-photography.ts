@@ -117,7 +117,7 @@ export async function createPhotographySession(
     ]);
 
     const response = await result.response;
-    const generatedImage = response.candidates?.[0].content.parts[0].inlineData?.data;
+    const generatedImage = response.candidates?.[0].content.parts[1].inlineData?.data;
 
     if (!generatedImage) {
       throw new Error("Failed to generate image");
@@ -149,9 +149,9 @@ export async function createPhotographySession(
       data: { status: "completed" }
     });
 
-    return { 
-      success: true, 
-      sessionId: photographySession.id, 
+    return {
+      success: true,
+      sessionId: photographySession.id,
       images: [{
         id: generatedUpload.public_id,
         url: generatedUpload.secure_url
@@ -181,17 +181,17 @@ function isValidBase64Image(base64String: string): boolean {
     if (!/^data:image\/(jpeg|png|jpg);base64,/.test(base64String)) {
       return false;
     }
-    
+
     const base64Data = base64String.split(',')[1];
     if (!base64Data || !/^[A-Za-z0-9+/=]+$/.test(base64Data)) {
       return false;
     }
-    
+
     const decodedSize = Math.ceil((base64Data.length * 3) / 4);
     if (decodedSize > 10 * 1024 * 1024) {
       return false;
     }
-    
+
     return true;
   } catch {
     return false;
@@ -217,4 +217,4 @@ export async function getPreviousPhotographySessions() {
     console.error("Error fetching previous sessions:", error);
     return { success: false, error: typeof error === 'object' && error && 'message' in error ? (error as any).message : String(error) };
   }
-} 
+}

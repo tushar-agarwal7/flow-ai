@@ -69,6 +69,16 @@ export type ProductPhotographySession = $Result.DefaultSelection<Prisma.$Product
  */
 export type ProductImage = $Result.DefaultSelection<Prisma.$ProductImagePayload>
 /**
+ * Model ProductVideoSession
+ * 
+ */
+export type ProductVideoSession = $Result.DefaultSelection<Prisma.$ProductVideoSessionPayload>
+/**
+ * Model ProductVideo
+ * 
+ */
+export type ProductVideo = $Result.DefaultSelection<Prisma.$ProductVideoPayload>
+/**
  * Model DocumentProcessingJob
  * 
  */
@@ -375,6 +385,26 @@ export class PrismaClient<
     * ```
     */
   get productImage(): Prisma.ProductImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productVideoSession`: Exposes CRUD operations for the **ProductVideoSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductVideoSessions
+    * const productVideoSessions = await prisma.productVideoSession.findMany()
+    * ```
+    */
+  get productVideoSession(): Prisma.ProductVideoSessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productVideo`: Exposes CRUD operations for the **ProductVideo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductVideos
+    * const productVideos = await prisma.productVideo.findMany()
+    * ```
+    */
+  get productVideo(): Prisma.ProductVideoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.documentProcessingJob`: Exposes CRUD operations for the **DocumentProcessingJob** model.
@@ -936,6 +966,8 @@ export namespace Prisma {
     Call: 'Call',
     ProductPhotographySession: 'ProductPhotographySession',
     ProductImage: 'ProductImage',
+    ProductVideoSession: 'ProductVideoSession',
+    ProductVideo: 'ProductVideo',
     DocumentProcessingJob: 'DocumentProcessingJob',
     DocumentChunk: 'DocumentChunk',
     Document: 'Document',
@@ -965,7 +997,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "campaign" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken"
+      modelProps: "user" | "campaign" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "productVideoSession" | "productVideo" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1780,6 +1812,154 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductImageCountArgs<ExtArgs>
             result: $Utils.Optional<ProductImageCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductVideoSession: {
+        payload: Prisma.$ProductVideoSessionPayload<ExtArgs>
+        fields: Prisma.ProductVideoSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductVideoSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductVideoSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductVideoSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductVideoSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          findMany: {
+            args: Prisma.ProductVideoSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>[]
+          }
+          create: {
+            args: Prisma.ProductVideoSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          createMany: {
+            args: Prisma.ProductVideoSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductVideoSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductVideoSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          update: {
+            args: Prisma.ProductVideoSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductVideoSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductVideoSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductVideoSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductVideoSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductVideoSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductVideoSession>
+          }
+          groupBy: {
+            args: Prisma.ProductVideoSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductVideoSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductVideoSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductVideoSessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductVideo: {
+        payload: Prisma.$ProductVideoPayload<ExtArgs>
+        fields: Prisma.ProductVideoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductVideoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductVideoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductVideoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductVideoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          findMany: {
+            args: Prisma.ProductVideoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>[]
+          }
+          create: {
+            args: Prisma.ProductVideoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          createMany: {
+            args: Prisma.ProductVideoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductVideoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductVideoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          update: {
+            args: Prisma.ProductVideoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductVideoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductVideoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductVideoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductVideoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductVideoPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductVideoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductVideo>
+          }
+          groupBy: {
+            args: Prisma.ProductVideoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductVideoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductVideoCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductVideoCountAggregateOutputType> | number
           }
         }
       }
@@ -2692,6 +2872,8 @@ export namespace Prisma {
     call?: CallOmit
     productPhotographySession?: ProductPhotographySessionOmit
     productImage?: ProductImageOmit
+    productVideoSession?: ProductVideoSessionOmit
+    productVideo?: ProductVideoOmit
     documentProcessingJob?: DocumentProcessingJobOmit
     documentChunk?: DocumentChunkOmit
     document?: DocumentOmit
@@ -2967,6 +3149,8 @@ export namespace Prisma {
     chatConversations: number
     productImages: number
     photographySessions: number
+    videoSessions: number
+    videos: number
     documentProcessingJobs: number
   }
 
@@ -2980,6 +3164,8 @@ export namespace Prisma {
     chatConversations?: boolean | CompanyCountOutputTypeCountChatConversationsArgs
     productImages?: boolean | CompanyCountOutputTypeCountProductImagesArgs
     photographySessions?: boolean | CompanyCountOutputTypeCountPhotographySessionsArgs
+    videoSessions?: boolean | CompanyCountOutputTypeCountVideoSessionsArgs
+    videos?: boolean | CompanyCountOutputTypeCountVideosArgs
     documentProcessingJobs?: boolean | CompanyCountOutputTypeCountDocumentProcessingJobsArgs
   }
 
@@ -3055,6 +3241,20 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountPhotographySessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductPhotographySessionWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountVideoSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductVideoSessionWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductVideoWhereInput
   }
 
   /**
@@ -8377,6 +8577,8 @@ export namespace Prisma {
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
     photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    videoSessions?: boolean | Company$videoSessionsArgs<ExtArgs>
+    videos?: boolean | Company$videosArgs<ExtArgs>
     documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
@@ -8446,6 +8648,8 @@ export namespace Prisma {
     chatConversations?: boolean | Company$chatConversationsArgs<ExtArgs>
     productImages?: boolean | Company$productImagesArgs<ExtArgs>
     photographySessions?: boolean | Company$photographySessionsArgs<ExtArgs>
+    videoSessions?: boolean | Company$videoSessionsArgs<ExtArgs>
+    videos?: boolean | Company$videosArgs<ExtArgs>
     documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -8464,6 +8668,8 @@ export namespace Prisma {
       chatConversations: Prisma.$ChatConversationPayload<ExtArgs>[]
       productImages: Prisma.$ProductImagePayload<ExtArgs>[]
       photographySessions: Prisma.$ProductPhotographySessionPayload<ExtArgs>[]
+      videoSessions: Prisma.$ProductVideoSessionPayload<ExtArgs>[]
+      videos: Prisma.$ProductVideoPayload<ExtArgs>[]
       documentProcessingJobs: Prisma.$DocumentProcessingJobPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -8885,6 +9091,8 @@ export namespace Prisma {
     chatConversations<T extends Company$chatConversationsArgs<ExtArgs> = {}>(args?: Subset<T, Company$chatConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productImages<T extends Company$productImagesArgs<ExtArgs> = {}>(args?: Subset<T, Company$productImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     photographySessions<T extends Company$photographySessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$photographySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPhotographySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    videoSessions<T extends Company$videoSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    videos<T extends Company$videosArgs<ExtArgs> = {}>(args?: Subset<T, Company$videosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documentProcessingJobs<T extends Company$documentProcessingJobsArgs<ExtArgs> = {}>(args?: Subset<T, Company$documentProcessingJobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9531,6 +9739,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductPhotographySessionScalarFieldEnum | ProductPhotographySessionScalarFieldEnum[]
+  }
+
+  /**
+   * Company.videoSessions
+   */
+  export type Company$videoSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    where?: ProductVideoSessionWhereInput
+    orderBy?: ProductVideoSessionOrderByWithRelationInput | ProductVideoSessionOrderByWithRelationInput[]
+    cursor?: ProductVideoSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductVideoSessionScalarFieldEnum | ProductVideoSessionScalarFieldEnum[]
+  }
+
+  /**
+   * Company.videos
+   */
+  export type Company$videosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    where?: ProductVideoWhereInput
+    orderBy?: ProductVideoOrderByWithRelationInput | ProductVideoOrderByWithRelationInput[]
+    cursor?: ProductVideoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductVideoScalarFieldEnum | ProductVideoScalarFieldEnum[]
   }
 
   /**
@@ -16430,6 +16686,2214 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductImageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductVideoSession
+   */
+
+  export type AggregateProductVideoSession = {
+    _count: ProductVideoSessionCountAggregateOutputType | null
+    _min: ProductVideoSessionMinAggregateOutputType | null
+    _max: ProductVideoSessionMaxAggregateOutputType | null
+  }
+
+  export type ProductVideoSessionMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductVideoSessionMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    productType: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductVideoSessionCountAggregateOutputType = {
+    id: number
+    companyId: number
+    productType: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductVideoSessionMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductVideoSessionMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductVideoSessionCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    productType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductVideoSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductVideoSession to aggregate.
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideoSessions to fetch.
+     */
+    orderBy?: ProductVideoSessionOrderByWithRelationInput | ProductVideoSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductVideoSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideoSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideoSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductVideoSessions
+    **/
+    _count?: true | ProductVideoSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductVideoSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductVideoSessionMaxAggregateInputType
+  }
+
+  export type GetProductVideoSessionAggregateType<T extends ProductVideoSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductVideoSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductVideoSession[P]>
+      : GetScalarType<T[P], AggregateProductVideoSession[P]>
+  }
+
+
+
+
+  export type ProductVideoSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductVideoSessionWhereInput
+    orderBy?: ProductVideoSessionOrderByWithAggregationInput | ProductVideoSessionOrderByWithAggregationInput[]
+    by: ProductVideoSessionScalarFieldEnum[] | ProductVideoSessionScalarFieldEnum
+    having?: ProductVideoSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductVideoSessionCountAggregateInputType | true
+    _min?: ProductVideoSessionMinAggregateInputType
+    _max?: ProductVideoSessionMaxAggregateInputType
+  }
+
+  export type ProductVideoSessionGroupByOutputType = {
+    id: string
+    companyId: string
+    productType: string
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProductVideoSessionCountAggregateOutputType | null
+    _min: ProductVideoSessionMinAggregateOutputType | null
+    _max: ProductVideoSessionMaxAggregateOutputType | null
+  }
+
+  type GetProductVideoSessionGroupByPayload<T extends ProductVideoSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductVideoSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductVideoSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductVideoSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductVideoSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductVideoSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    video?: boolean | ProductVideoSession$videoArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideoSession"]>
+
+  export type ProductVideoSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideoSession"]>
+
+  export type ProductVideoSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideoSession"]>
+
+  export type ProductVideoSessionSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    productType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductVideoSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "productType" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["productVideoSession"]>
+  export type ProductVideoSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    video?: boolean | ProductVideoSession$videoArgs<ExtArgs>
+  }
+  export type ProductVideoSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type ProductVideoSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductVideoSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductVideoSession"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      video: Prisma.$ProductVideoPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      productType: string
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productVideoSession"]>
+    composites: {}
+  }
+
+  type ProductVideoSessionGetPayload<S extends boolean | null | undefined | ProductVideoSessionDefaultArgs> = $Result.GetResult<Prisma.$ProductVideoSessionPayload, S>
+
+  type ProductVideoSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductVideoSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductVideoSessionCountAggregateInputType | true
+    }
+
+  export interface ProductVideoSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductVideoSession'], meta: { name: 'ProductVideoSession' } }
+    /**
+     * Find zero or one ProductVideoSession that matches the filter.
+     * @param {ProductVideoSessionFindUniqueArgs} args - Arguments to find a ProductVideoSession
+     * @example
+     * // Get one ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductVideoSessionFindUniqueArgs>(args: SelectSubset<T, ProductVideoSessionFindUniqueArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductVideoSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductVideoSessionFindUniqueOrThrowArgs} args - Arguments to find a ProductVideoSession
+     * @example
+     * // Get one ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductVideoSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductVideoSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductVideoSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionFindFirstArgs} args - Arguments to find a ProductVideoSession
+     * @example
+     * // Get one ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductVideoSessionFindFirstArgs>(args?: SelectSubset<T, ProductVideoSessionFindFirstArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductVideoSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionFindFirstOrThrowArgs} args - Arguments to find a ProductVideoSession
+     * @example
+     * // Get one ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductVideoSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductVideoSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductVideoSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductVideoSessions
+     * const productVideoSessions = await prisma.productVideoSession.findMany()
+     * 
+     * // Get first 10 ProductVideoSessions
+     * const productVideoSessions = await prisma.productVideoSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productVideoSessionWithIdOnly = await prisma.productVideoSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductVideoSessionFindManyArgs>(args?: SelectSubset<T, ProductVideoSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductVideoSession.
+     * @param {ProductVideoSessionCreateArgs} args - Arguments to create a ProductVideoSession.
+     * @example
+     * // Create one ProductVideoSession
+     * const ProductVideoSession = await prisma.productVideoSession.create({
+     *   data: {
+     *     // ... data to create a ProductVideoSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductVideoSessionCreateArgs>(args: SelectSubset<T, ProductVideoSessionCreateArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductVideoSessions.
+     * @param {ProductVideoSessionCreateManyArgs} args - Arguments to create many ProductVideoSessions.
+     * @example
+     * // Create many ProductVideoSessions
+     * const productVideoSession = await prisma.productVideoSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductVideoSessionCreateManyArgs>(args?: SelectSubset<T, ProductVideoSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductVideoSessions and returns the data saved in the database.
+     * @param {ProductVideoSessionCreateManyAndReturnArgs} args - Arguments to create many ProductVideoSessions.
+     * @example
+     * // Create many ProductVideoSessions
+     * const productVideoSession = await prisma.productVideoSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductVideoSessions and only return the `id`
+     * const productVideoSessionWithIdOnly = await prisma.productVideoSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductVideoSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductVideoSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductVideoSession.
+     * @param {ProductVideoSessionDeleteArgs} args - Arguments to delete one ProductVideoSession.
+     * @example
+     * // Delete one ProductVideoSession
+     * const ProductVideoSession = await prisma.productVideoSession.delete({
+     *   where: {
+     *     // ... filter to delete one ProductVideoSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductVideoSessionDeleteArgs>(args: SelectSubset<T, ProductVideoSessionDeleteArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductVideoSession.
+     * @param {ProductVideoSessionUpdateArgs} args - Arguments to update one ProductVideoSession.
+     * @example
+     * // Update one ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductVideoSessionUpdateArgs>(args: SelectSubset<T, ProductVideoSessionUpdateArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductVideoSessions.
+     * @param {ProductVideoSessionDeleteManyArgs} args - Arguments to filter ProductVideoSessions to delete.
+     * @example
+     * // Delete a few ProductVideoSessions
+     * const { count } = await prisma.productVideoSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductVideoSessionDeleteManyArgs>(args?: SelectSubset<T, ProductVideoSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductVideoSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductVideoSessions
+     * const productVideoSession = await prisma.productVideoSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductVideoSessionUpdateManyArgs>(args: SelectSubset<T, ProductVideoSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductVideoSessions and returns the data updated in the database.
+     * @param {ProductVideoSessionUpdateManyAndReturnArgs} args - Arguments to update many ProductVideoSessions.
+     * @example
+     * // Update many ProductVideoSessions
+     * const productVideoSession = await prisma.productVideoSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductVideoSessions and only return the `id`
+     * const productVideoSessionWithIdOnly = await prisma.productVideoSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductVideoSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductVideoSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductVideoSession.
+     * @param {ProductVideoSessionUpsertArgs} args - Arguments to update or create a ProductVideoSession.
+     * @example
+     * // Update or create a ProductVideoSession
+     * const productVideoSession = await prisma.productVideoSession.upsert({
+     *   create: {
+     *     // ... data to create a ProductVideoSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductVideoSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductVideoSessionUpsertArgs>(args: SelectSubset<T, ProductVideoSessionUpsertArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductVideoSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionCountArgs} args - Arguments to filter ProductVideoSessions to count.
+     * @example
+     * // Count the number of ProductVideoSessions
+     * const count = await prisma.productVideoSession.count({
+     *   where: {
+     *     // ... the filter for the ProductVideoSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductVideoSessionCountArgs>(
+      args?: Subset<T, ProductVideoSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductVideoSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductVideoSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductVideoSessionAggregateArgs>(args: Subset<T, ProductVideoSessionAggregateArgs>): Prisma.PrismaPromise<GetProductVideoSessionAggregateType<T>>
+
+    /**
+     * Group by ProductVideoSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductVideoSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductVideoSessionGroupByArgs['orderBy'] }
+        : { orderBy?: ProductVideoSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductVideoSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductVideoSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductVideoSession model
+   */
+  readonly fields: ProductVideoSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductVideoSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductVideoSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    video<T extends ProductVideoSession$videoArgs<ExtArgs> = {}>(args?: Subset<T, ProductVideoSession$videoArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductVideoSession model
+   */
+  interface ProductVideoSessionFieldRefs {
+    readonly id: FieldRef<"ProductVideoSession", 'String'>
+    readonly companyId: FieldRef<"ProductVideoSession", 'String'>
+    readonly productType: FieldRef<"ProductVideoSession", 'String'>
+    readonly status: FieldRef<"ProductVideoSession", 'String'>
+    readonly createdAt: FieldRef<"ProductVideoSession", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductVideoSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductVideoSession findUnique
+   */
+  export type ProductVideoSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideoSession to fetch.
+     */
+    where: ProductVideoSessionWhereUniqueInput
+  }
+
+  /**
+   * ProductVideoSession findUniqueOrThrow
+   */
+  export type ProductVideoSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideoSession to fetch.
+     */
+    where: ProductVideoSessionWhereUniqueInput
+  }
+
+  /**
+   * ProductVideoSession findFirst
+   */
+  export type ProductVideoSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideoSession to fetch.
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideoSessions to fetch.
+     */
+    orderBy?: ProductVideoSessionOrderByWithRelationInput | ProductVideoSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductVideoSessions.
+     */
+    cursor?: ProductVideoSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideoSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideoSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductVideoSessions.
+     */
+    distinct?: ProductVideoSessionScalarFieldEnum | ProductVideoSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideoSession findFirstOrThrow
+   */
+  export type ProductVideoSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideoSession to fetch.
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideoSessions to fetch.
+     */
+    orderBy?: ProductVideoSessionOrderByWithRelationInput | ProductVideoSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductVideoSessions.
+     */
+    cursor?: ProductVideoSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideoSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideoSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductVideoSessions.
+     */
+    distinct?: ProductVideoSessionScalarFieldEnum | ProductVideoSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideoSession findMany
+   */
+  export type ProductVideoSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideoSessions to fetch.
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideoSessions to fetch.
+     */
+    orderBy?: ProductVideoSessionOrderByWithRelationInput | ProductVideoSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductVideoSessions.
+     */
+    cursor?: ProductVideoSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideoSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideoSessions.
+     */
+    skip?: number
+    distinct?: ProductVideoSessionScalarFieldEnum | ProductVideoSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideoSession create
+   */
+  export type ProductVideoSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductVideoSession.
+     */
+    data: XOR<ProductVideoSessionCreateInput, ProductVideoSessionUncheckedCreateInput>
+  }
+
+  /**
+   * ProductVideoSession createMany
+   */
+  export type ProductVideoSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductVideoSessions.
+     */
+    data: ProductVideoSessionCreateManyInput | ProductVideoSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductVideoSession createManyAndReturn
+   */
+  export type ProductVideoSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductVideoSessions.
+     */
+    data: ProductVideoSessionCreateManyInput | ProductVideoSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductVideoSession update
+   */
+  export type ProductVideoSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductVideoSession.
+     */
+    data: XOR<ProductVideoSessionUpdateInput, ProductVideoSessionUncheckedUpdateInput>
+    /**
+     * Choose, which ProductVideoSession to update.
+     */
+    where: ProductVideoSessionWhereUniqueInput
+  }
+
+  /**
+   * ProductVideoSession updateMany
+   */
+  export type ProductVideoSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductVideoSessions.
+     */
+    data: XOR<ProductVideoSessionUpdateManyMutationInput, ProductVideoSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductVideoSessions to update
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * Limit how many ProductVideoSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductVideoSession updateManyAndReturn
+   */
+  export type ProductVideoSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductVideoSessions.
+     */
+    data: XOR<ProductVideoSessionUpdateManyMutationInput, ProductVideoSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductVideoSessions to update
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * Limit how many ProductVideoSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductVideoSession upsert
+   */
+  export type ProductVideoSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductVideoSession to update in case it exists.
+     */
+    where: ProductVideoSessionWhereUniqueInput
+    /**
+     * In case the ProductVideoSession found by the `where` argument doesn't exist, create a new ProductVideoSession with this data.
+     */
+    create: XOR<ProductVideoSessionCreateInput, ProductVideoSessionUncheckedCreateInput>
+    /**
+     * In case the ProductVideoSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductVideoSessionUpdateInput, ProductVideoSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductVideoSession delete
+   */
+  export type ProductVideoSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+    /**
+     * Filter which ProductVideoSession to delete.
+     */
+    where: ProductVideoSessionWhereUniqueInput
+  }
+
+  /**
+   * ProductVideoSession deleteMany
+   */
+  export type ProductVideoSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductVideoSessions to delete
+     */
+    where?: ProductVideoSessionWhereInput
+    /**
+     * Limit how many ProductVideoSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductVideoSession.video
+   */
+  export type ProductVideoSession$videoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    where?: ProductVideoWhereInput
+  }
+
+  /**
+   * ProductVideoSession without action
+   */
+  export type ProductVideoSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideoSession
+     */
+    select?: ProductVideoSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideoSession
+     */
+    omit?: ProductVideoSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductVideo
+   */
+
+  export type AggregateProductVideo = {
+    _count: ProductVideoCountAggregateOutputType | null
+    _min: ProductVideoMinAggregateOutputType | null
+    _max: ProductVideoMaxAggregateOutputType | null
+  }
+
+  export type ProductVideoMinAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    companyId: string | null
+    originalImageUrl: string | null
+    videoUrl: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductVideoMaxAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    companyId: string | null
+    originalImageUrl: string | null
+    videoUrl: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductVideoCountAggregateOutputType = {
+    id: number
+    sessionId: number
+    companyId: number
+    originalImageUrl: number
+    generatedImageUrls: number
+    videoUrl: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductVideoMinAggregateInputType = {
+    id?: true
+    sessionId?: true
+    companyId?: true
+    originalImageUrl?: true
+    videoUrl?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductVideoMaxAggregateInputType = {
+    id?: true
+    sessionId?: true
+    companyId?: true
+    originalImageUrl?: true
+    videoUrl?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProductVideoCountAggregateInputType = {
+    id?: true
+    sessionId?: true
+    companyId?: true
+    originalImageUrl?: true
+    generatedImageUrls?: true
+    videoUrl?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductVideoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductVideo to aggregate.
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideos to fetch.
+     */
+    orderBy?: ProductVideoOrderByWithRelationInput | ProductVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductVideos
+    **/
+    _count?: true | ProductVideoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductVideoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductVideoMaxAggregateInputType
+  }
+
+  export type GetProductVideoAggregateType<T extends ProductVideoAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductVideo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductVideo[P]>
+      : GetScalarType<T[P], AggregateProductVideo[P]>
+  }
+
+
+
+
+  export type ProductVideoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductVideoWhereInput
+    orderBy?: ProductVideoOrderByWithAggregationInput | ProductVideoOrderByWithAggregationInput[]
+    by: ProductVideoScalarFieldEnum[] | ProductVideoScalarFieldEnum
+    having?: ProductVideoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductVideoCountAggregateInputType | true
+    _min?: ProductVideoMinAggregateInputType
+    _max?: ProductVideoMaxAggregateInputType
+  }
+
+  export type ProductVideoGroupByOutputType = {
+    id: string
+    sessionId: string
+    companyId: string
+    originalImageUrl: string
+    generatedImageUrls: string[]
+    videoUrl: string
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProductVideoCountAggregateOutputType | null
+    _min: ProductVideoMinAggregateOutputType | null
+    _max: ProductVideoMaxAggregateOutputType | null
+  }
+
+  type GetProductVideoGroupByPayload<T extends ProductVideoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductVideoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductVideoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductVideoGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductVideoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductVideoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    companyId?: boolean
+    originalImageUrl?: boolean
+    generatedImageUrls?: boolean
+    videoUrl?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideo"]>
+
+  export type ProductVideoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    companyId?: boolean
+    originalImageUrl?: boolean
+    generatedImageUrls?: boolean
+    videoUrl?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideo"]>
+
+  export type ProductVideoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    companyId?: boolean
+    originalImageUrl?: boolean
+    generatedImageUrls?: boolean
+    videoUrl?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productVideo"]>
+
+  export type ProductVideoSelectScalar = {
+    id?: boolean
+    sessionId?: boolean
+    companyId?: boolean
+    originalImageUrl?: boolean
+    generatedImageUrls?: boolean
+    videoUrl?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductVideoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sessionId" | "companyId" | "originalImageUrl" | "generatedImageUrls" | "videoUrl" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["productVideo"]>
+  export type ProductVideoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type ProductVideoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type ProductVideoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | ProductVideoSessionDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductVideoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductVideo"
+    objects: {
+      session: Prisma.$ProductVideoSessionPayload<ExtArgs>
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sessionId: string
+      companyId: string
+      originalImageUrl: string
+      generatedImageUrls: string[]
+      videoUrl: string
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productVideo"]>
+    composites: {}
+  }
+
+  type ProductVideoGetPayload<S extends boolean | null | undefined | ProductVideoDefaultArgs> = $Result.GetResult<Prisma.$ProductVideoPayload, S>
+
+  type ProductVideoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductVideoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductVideoCountAggregateInputType | true
+    }
+
+  export interface ProductVideoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductVideo'], meta: { name: 'ProductVideo' } }
+    /**
+     * Find zero or one ProductVideo that matches the filter.
+     * @param {ProductVideoFindUniqueArgs} args - Arguments to find a ProductVideo
+     * @example
+     * // Get one ProductVideo
+     * const productVideo = await prisma.productVideo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductVideoFindUniqueArgs>(args: SelectSubset<T, ProductVideoFindUniqueArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductVideo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductVideoFindUniqueOrThrowArgs} args - Arguments to find a ProductVideo
+     * @example
+     * // Get one ProductVideo
+     * const productVideo = await prisma.productVideo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductVideoFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductVideoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductVideo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoFindFirstArgs} args - Arguments to find a ProductVideo
+     * @example
+     * // Get one ProductVideo
+     * const productVideo = await prisma.productVideo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductVideoFindFirstArgs>(args?: SelectSubset<T, ProductVideoFindFirstArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductVideo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoFindFirstOrThrowArgs} args - Arguments to find a ProductVideo
+     * @example
+     * // Get one ProductVideo
+     * const productVideo = await prisma.productVideo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductVideoFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductVideoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductVideos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductVideos
+     * const productVideos = await prisma.productVideo.findMany()
+     * 
+     * // Get first 10 ProductVideos
+     * const productVideos = await prisma.productVideo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productVideoWithIdOnly = await prisma.productVideo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductVideoFindManyArgs>(args?: SelectSubset<T, ProductVideoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductVideo.
+     * @param {ProductVideoCreateArgs} args - Arguments to create a ProductVideo.
+     * @example
+     * // Create one ProductVideo
+     * const ProductVideo = await prisma.productVideo.create({
+     *   data: {
+     *     // ... data to create a ProductVideo
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductVideoCreateArgs>(args: SelectSubset<T, ProductVideoCreateArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductVideos.
+     * @param {ProductVideoCreateManyArgs} args - Arguments to create many ProductVideos.
+     * @example
+     * // Create many ProductVideos
+     * const productVideo = await prisma.productVideo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductVideoCreateManyArgs>(args?: SelectSubset<T, ProductVideoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductVideos and returns the data saved in the database.
+     * @param {ProductVideoCreateManyAndReturnArgs} args - Arguments to create many ProductVideos.
+     * @example
+     * // Create many ProductVideos
+     * const productVideo = await prisma.productVideo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductVideos and only return the `id`
+     * const productVideoWithIdOnly = await prisma.productVideo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductVideoCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductVideoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductVideo.
+     * @param {ProductVideoDeleteArgs} args - Arguments to delete one ProductVideo.
+     * @example
+     * // Delete one ProductVideo
+     * const ProductVideo = await prisma.productVideo.delete({
+     *   where: {
+     *     // ... filter to delete one ProductVideo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductVideoDeleteArgs>(args: SelectSubset<T, ProductVideoDeleteArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductVideo.
+     * @param {ProductVideoUpdateArgs} args - Arguments to update one ProductVideo.
+     * @example
+     * // Update one ProductVideo
+     * const productVideo = await prisma.productVideo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductVideoUpdateArgs>(args: SelectSubset<T, ProductVideoUpdateArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductVideos.
+     * @param {ProductVideoDeleteManyArgs} args - Arguments to filter ProductVideos to delete.
+     * @example
+     * // Delete a few ProductVideos
+     * const { count } = await prisma.productVideo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductVideoDeleteManyArgs>(args?: SelectSubset<T, ProductVideoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductVideos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductVideos
+     * const productVideo = await prisma.productVideo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductVideoUpdateManyArgs>(args: SelectSubset<T, ProductVideoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductVideos and returns the data updated in the database.
+     * @param {ProductVideoUpdateManyAndReturnArgs} args - Arguments to update many ProductVideos.
+     * @example
+     * // Update many ProductVideos
+     * const productVideo = await prisma.productVideo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductVideos and only return the `id`
+     * const productVideoWithIdOnly = await prisma.productVideo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductVideoUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductVideoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductVideo.
+     * @param {ProductVideoUpsertArgs} args - Arguments to update or create a ProductVideo.
+     * @example
+     * // Update or create a ProductVideo
+     * const productVideo = await prisma.productVideo.upsert({
+     *   create: {
+     *     // ... data to create a ProductVideo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductVideo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductVideoUpsertArgs>(args: SelectSubset<T, ProductVideoUpsertArgs<ExtArgs>>): Prisma__ProductVideoClient<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductVideos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoCountArgs} args - Arguments to filter ProductVideos to count.
+     * @example
+     * // Count the number of ProductVideos
+     * const count = await prisma.productVideo.count({
+     *   where: {
+     *     // ... the filter for the ProductVideos we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductVideoCountArgs>(
+      args?: Subset<T, ProductVideoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductVideoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductVideo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductVideoAggregateArgs>(args: Subset<T, ProductVideoAggregateArgs>): Prisma.PrismaPromise<GetProductVideoAggregateType<T>>
+
+    /**
+     * Group by ProductVideo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductVideoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductVideoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductVideoGroupByArgs['orderBy'] }
+        : { orderBy?: ProductVideoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductVideoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductVideoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductVideo model
+   */
+  readonly fields: ProductVideoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductVideo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductVideoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    session<T extends ProductVideoSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductVideoSessionDefaultArgs<ExtArgs>>): Prisma__ProductVideoSessionClient<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductVideo model
+   */
+  interface ProductVideoFieldRefs {
+    readonly id: FieldRef<"ProductVideo", 'String'>
+    readonly sessionId: FieldRef<"ProductVideo", 'String'>
+    readonly companyId: FieldRef<"ProductVideo", 'String'>
+    readonly originalImageUrl: FieldRef<"ProductVideo", 'String'>
+    readonly generatedImageUrls: FieldRef<"ProductVideo", 'String[]'>
+    readonly videoUrl: FieldRef<"ProductVideo", 'String'>
+    readonly status: FieldRef<"ProductVideo", 'String'>
+    readonly createdAt: FieldRef<"ProductVideo", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductVideo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductVideo findUnique
+   */
+  export type ProductVideoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideo to fetch.
+     */
+    where: ProductVideoWhereUniqueInput
+  }
+
+  /**
+   * ProductVideo findUniqueOrThrow
+   */
+  export type ProductVideoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideo to fetch.
+     */
+    where: ProductVideoWhereUniqueInput
+  }
+
+  /**
+   * ProductVideo findFirst
+   */
+  export type ProductVideoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideo to fetch.
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideos to fetch.
+     */
+    orderBy?: ProductVideoOrderByWithRelationInput | ProductVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductVideos.
+     */
+    cursor?: ProductVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductVideos.
+     */
+    distinct?: ProductVideoScalarFieldEnum | ProductVideoScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideo findFirstOrThrow
+   */
+  export type ProductVideoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideo to fetch.
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideos to fetch.
+     */
+    orderBy?: ProductVideoOrderByWithRelationInput | ProductVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductVideos.
+     */
+    cursor?: ProductVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductVideos.
+     */
+    distinct?: ProductVideoScalarFieldEnum | ProductVideoScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideo findMany
+   */
+  export type ProductVideoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductVideos to fetch.
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductVideos to fetch.
+     */
+    orderBy?: ProductVideoOrderByWithRelationInput | ProductVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductVideos.
+     */
+    cursor?: ProductVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductVideos.
+     */
+    skip?: number
+    distinct?: ProductVideoScalarFieldEnum | ProductVideoScalarFieldEnum[]
+  }
+
+  /**
+   * ProductVideo create
+   */
+  export type ProductVideoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductVideo.
+     */
+    data: XOR<ProductVideoCreateInput, ProductVideoUncheckedCreateInput>
+  }
+
+  /**
+   * ProductVideo createMany
+   */
+  export type ProductVideoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductVideos.
+     */
+    data: ProductVideoCreateManyInput | ProductVideoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductVideo createManyAndReturn
+   */
+  export type ProductVideoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductVideos.
+     */
+    data: ProductVideoCreateManyInput | ProductVideoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductVideo update
+   */
+  export type ProductVideoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductVideo.
+     */
+    data: XOR<ProductVideoUpdateInput, ProductVideoUncheckedUpdateInput>
+    /**
+     * Choose, which ProductVideo to update.
+     */
+    where: ProductVideoWhereUniqueInput
+  }
+
+  /**
+   * ProductVideo updateMany
+   */
+  export type ProductVideoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductVideos.
+     */
+    data: XOR<ProductVideoUpdateManyMutationInput, ProductVideoUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductVideos to update
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * Limit how many ProductVideos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductVideo updateManyAndReturn
+   */
+  export type ProductVideoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductVideos.
+     */
+    data: XOR<ProductVideoUpdateManyMutationInput, ProductVideoUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductVideos to update
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * Limit how many ProductVideos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductVideo upsert
+   */
+  export type ProductVideoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductVideo to update in case it exists.
+     */
+    where: ProductVideoWhereUniqueInput
+    /**
+     * In case the ProductVideo found by the `where` argument doesn't exist, create a new ProductVideo with this data.
+     */
+    create: XOR<ProductVideoCreateInput, ProductVideoUncheckedCreateInput>
+    /**
+     * In case the ProductVideo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductVideoUpdateInput, ProductVideoUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductVideo delete
+   */
+  export type ProductVideoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
+    /**
+     * Filter which ProductVideo to delete.
+     */
+    where: ProductVideoWhereUniqueInput
+  }
+
+  /**
+   * ProductVideo deleteMany
+   */
+  export type ProductVideoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductVideos to delete
+     */
+    where?: ProductVideoWhereInput
+    /**
+     * Limit how many ProductVideos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductVideo without action
+   */
+  export type ProductVideoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductVideo
+     */
+    select?: ProductVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductVideo
+     */
+    omit?: ProductVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductVideoInclude<ExtArgs> | null
   }
 
 
@@ -28861,6 +31325,33 @@ export namespace Prisma {
   export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
+  export const ProductVideoSessionScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    productType: 'productType',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductVideoSessionScalarFieldEnum = (typeof ProductVideoSessionScalarFieldEnum)[keyof typeof ProductVideoSessionScalarFieldEnum]
+
+
+  export const ProductVideoScalarFieldEnum: {
+    id: 'id',
+    sessionId: 'sessionId',
+    companyId: 'companyId',
+    originalImageUrl: 'originalImageUrl',
+    generatedImageUrls: 'generatedImageUrls',
+    videoUrl: 'videoUrl',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductVideoScalarFieldEnum = (typeof ProductVideoScalarFieldEnum)[keyof typeof ProductVideoScalarFieldEnum]
+
+
   export const DocumentProcessingJobScalarFieldEnum: {
     id: 'id',
     companyId: 'companyId',
@@ -29551,6 +32042,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
     photographySessions?: ProductPhotographySessionListRelationFilter
+    videoSessions?: ProductVideoSessionListRelationFilter
+    videos?: ProductVideoListRelationFilter
     documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }
 
@@ -29579,6 +32072,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationOrderByRelationAggregateInput
     productImages?: ProductImageOrderByRelationAggregateInput
     photographySessions?: ProductPhotographySessionOrderByRelationAggregateInput
+    videoSessions?: ProductVideoSessionOrderByRelationAggregateInput
+    videos?: ProductVideoOrderByRelationAggregateInput
     documentProcessingJobs?: DocumentProcessingJobOrderByRelationAggregateInput
   }
 
@@ -29610,6 +32105,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationListRelationFilter
     productImages?: ProductImageListRelationFilter
     photographySessions?: ProductPhotographySessionListRelationFilter
+    videoSessions?: ProductVideoSessionListRelationFilter
+    videos?: ProductVideoListRelationFilter
     documentProcessingJobs?: DocumentProcessingJobListRelationFilter
   }, "id">
 
@@ -30143,6 +32640,147 @@ export namespace Prisma {
     isSelected?: BoolWithAggregatesFilter<"ProductImage"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
+  }
+
+  export type ProductVideoSessionWhereInput = {
+    AND?: ProductVideoSessionWhereInput | ProductVideoSessionWhereInput[]
+    OR?: ProductVideoSessionWhereInput[]
+    NOT?: ProductVideoSessionWhereInput | ProductVideoSessionWhereInput[]
+    id?: StringFilter<"ProductVideoSession"> | string
+    companyId?: StringFilter<"ProductVideoSession"> | string
+    productType?: StringFilter<"ProductVideoSession"> | string
+    status?: StringFilter<"ProductVideoSession"> | string
+    createdAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    video?: XOR<ProductVideoNullableScalarRelationFilter, ProductVideoWhereInput> | null
+  }
+
+  export type ProductVideoSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    video?: ProductVideoOrderByWithRelationInput
+  }
+
+  export type ProductVideoSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProductVideoSessionWhereInput | ProductVideoSessionWhereInput[]
+    OR?: ProductVideoSessionWhereInput[]
+    NOT?: ProductVideoSessionWhereInput | ProductVideoSessionWhereInput[]
+    companyId?: StringFilter<"ProductVideoSession"> | string
+    productType?: StringFilter<"ProductVideoSession"> | string
+    status?: StringFilter<"ProductVideoSession"> | string
+    createdAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    video?: XOR<ProductVideoNullableScalarRelationFilter, ProductVideoWhereInput> | null
+  }, "id">
+
+  export type ProductVideoSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductVideoSessionCountOrderByAggregateInput
+    _max?: ProductVideoSessionMaxOrderByAggregateInput
+    _min?: ProductVideoSessionMinOrderByAggregateInput
+  }
+
+  export type ProductVideoSessionScalarWhereWithAggregatesInput = {
+    AND?: ProductVideoSessionScalarWhereWithAggregatesInput | ProductVideoSessionScalarWhereWithAggregatesInput[]
+    OR?: ProductVideoSessionScalarWhereWithAggregatesInput[]
+    NOT?: ProductVideoSessionScalarWhereWithAggregatesInput | ProductVideoSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductVideoSession"> | string
+    companyId?: StringWithAggregatesFilter<"ProductVideoSession"> | string
+    productType?: StringWithAggregatesFilter<"ProductVideoSession"> | string
+    status?: StringWithAggregatesFilter<"ProductVideoSession"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductVideoSession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductVideoSession"> | Date | string
+  }
+
+  export type ProductVideoWhereInput = {
+    AND?: ProductVideoWhereInput | ProductVideoWhereInput[]
+    OR?: ProductVideoWhereInput[]
+    NOT?: ProductVideoWhereInput | ProductVideoWhereInput[]
+    id?: StringFilter<"ProductVideo"> | string
+    sessionId?: StringFilter<"ProductVideo"> | string
+    companyId?: StringFilter<"ProductVideo"> | string
+    originalImageUrl?: StringFilter<"ProductVideo"> | string
+    generatedImageUrls?: StringNullableListFilter<"ProductVideo">
+    videoUrl?: StringFilter<"ProductVideo"> | string
+    status?: StringFilter<"ProductVideo"> | string
+    createdAt?: DateTimeFilter<"ProductVideo"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideo"> | Date | string
+    session?: XOR<ProductVideoSessionScalarRelationFilter, ProductVideoSessionWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }
+
+  export type ProductVideoOrderByWithRelationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    companyId?: SortOrder
+    originalImageUrl?: SortOrder
+    generatedImageUrls?: SortOrder
+    videoUrl?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    session?: ProductVideoSessionOrderByWithRelationInput
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type ProductVideoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    sessionId?: string
+    AND?: ProductVideoWhereInput | ProductVideoWhereInput[]
+    OR?: ProductVideoWhereInput[]
+    NOT?: ProductVideoWhereInput | ProductVideoWhereInput[]
+    companyId?: StringFilter<"ProductVideo"> | string
+    originalImageUrl?: StringFilter<"ProductVideo"> | string
+    generatedImageUrls?: StringNullableListFilter<"ProductVideo">
+    videoUrl?: StringFilter<"ProductVideo"> | string
+    status?: StringFilter<"ProductVideo"> | string
+    createdAt?: DateTimeFilter<"ProductVideo"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideo"> | Date | string
+    session?: XOR<ProductVideoSessionScalarRelationFilter, ProductVideoSessionWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }, "id" | "sessionId">
+
+  export type ProductVideoOrderByWithAggregationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    companyId?: SortOrder
+    originalImageUrl?: SortOrder
+    generatedImageUrls?: SortOrder
+    videoUrl?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductVideoCountOrderByAggregateInput
+    _max?: ProductVideoMaxOrderByAggregateInput
+    _min?: ProductVideoMinOrderByAggregateInput
+  }
+
+  export type ProductVideoScalarWhereWithAggregatesInput = {
+    AND?: ProductVideoScalarWhereWithAggregatesInput | ProductVideoScalarWhereWithAggregatesInput[]
+    OR?: ProductVideoScalarWhereWithAggregatesInput[]
+    NOT?: ProductVideoScalarWhereWithAggregatesInput | ProductVideoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductVideo"> | string
+    sessionId?: StringWithAggregatesFilter<"ProductVideo"> | string
+    companyId?: StringWithAggregatesFilter<"ProductVideo"> | string
+    originalImageUrl?: StringWithAggregatesFilter<"ProductVideo"> | string
+    generatedImageUrls?: StringNullableListFilter<"ProductVideo">
+    videoUrl?: StringWithAggregatesFilter<"ProductVideo"> | string
+    status?: StringWithAggregatesFilter<"ProductVideo"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductVideo"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductVideo"> | Date | string
   }
 
   export type DocumentProcessingJobWhereInput = {
@@ -31395,6 +34033,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -31423,6 +34063,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -31451,6 +34093,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -31479,6 +34123,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -32067,6 +34713,154 @@ export namespace Prisma {
     prompt?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     isSelected?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoSessionCreateInput = {
+    id?: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutVideoSessionsInput
+    video?: ProductVideoCreateNestedOneWithoutSessionInput
+  }
+
+  export type ProductVideoSessionUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    video?: ProductVideoUncheckedCreateNestedOneWithoutSessionInput
+  }
+
+  export type ProductVideoSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutVideoSessionsNestedInput
+    video?: ProductVideoUpdateOneWithoutSessionNestedInput
+  }
+
+  export type ProductVideoSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    video?: ProductVideoUncheckedUpdateOneWithoutSessionNestedInput
+  }
+
+  export type ProductVideoSessionCreateManyInput = {
+    id?: string
+    companyId: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoCreateInput = {
+    id?: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductVideoSessionCreateNestedOneWithoutVideoInput
+    company: CompanyCreateNestedOneWithoutVideosInput
+  }
+
+  export type ProductVideoUncheckedCreateInput = {
+    id?: string
+    sessionId: string
+    companyId: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductVideoSessionUpdateOneRequiredWithoutVideoNestedInput
+    company?: CompanyUpdateOneRequiredWithoutVideosNestedInput
+  }
+
+  export type ProductVideoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoCreateManyInput = {
+    id?: string
+    sessionId: string
+    companyId: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33544,6 +36338,18 @@ export namespace Prisma {
     none?: ProductPhotographySessionWhereInput
   }
 
+  export type ProductVideoSessionListRelationFilter = {
+    every?: ProductVideoSessionWhereInput
+    some?: ProductVideoSessionWhereInput
+    none?: ProductVideoSessionWhereInput
+  }
+
+  export type ProductVideoListRelationFilter = {
+    every?: ProductVideoWhereInput
+    some?: ProductVideoWhereInput
+    none?: ProductVideoWhereInput
+  }
+
   export type UserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -33557,6 +36363,14 @@ export namespace Prisma {
   }
 
   export type ProductPhotographySessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductVideoSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductVideoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -33913,6 +36727,77 @@ export namespace Prisma {
     prompt?: SortOrder
     status?: SortOrder
     isSelected?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoNullableScalarRelationFilter = {
+    is?: ProductVideoWhereInput | null
+    isNot?: ProductVideoWhereInput | null
+  }
+
+  export type ProductVideoSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    productType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoSessionScalarRelationFilter = {
+    is?: ProductVideoSessionWhereInput
+    isNot?: ProductVideoSessionWhereInput
+  }
+
+  export type ProductVideoCountOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    companyId?: SortOrder
+    originalImageUrl?: SortOrder
+    generatedImageUrls?: SortOrder
+    videoUrl?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    companyId?: SortOrder
+    originalImageUrl?: SortOrder
+    videoUrl?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductVideoMinOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    companyId?: SortOrder
+    originalImageUrl?: SortOrder
+    videoUrl?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -35044,6 +37929,20 @@ export namespace Prisma {
     connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
   }
 
+  export type ProductVideoSessionCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput> | ProductVideoSessionCreateWithoutCompanyInput[] | ProductVideoSessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutCompanyInput | ProductVideoSessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductVideoSessionCreateManyCompanyInputEnvelope
+    connect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+  }
+
+  export type ProductVideoCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput> | ProductVideoCreateWithoutCompanyInput[] | ProductVideoUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutCompanyInput | ProductVideoCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductVideoCreateManyCompanyInputEnvelope
+    connect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+  }
+
   export type DocumentProcessingJobCreateNestedManyWithoutCompanyInput = {
     create?: XOR<DocumentProcessingJobCreateWithoutCompanyInput, DocumentProcessingJobUncheckedCreateWithoutCompanyInput> | DocumentProcessingJobCreateWithoutCompanyInput[] | DocumentProcessingJobUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
@@ -35112,6 +38011,20 @@ export namespace Prisma {
     connectOrCreate?: ProductPhotographySessionCreateOrConnectWithoutCompanyInput | ProductPhotographySessionCreateOrConnectWithoutCompanyInput[]
     createMany?: ProductPhotographySessionCreateManyCompanyInputEnvelope
     connect?: ProductPhotographySessionWhereUniqueInput | ProductPhotographySessionWhereUniqueInput[]
+  }
+
+  export type ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput> | ProductVideoSessionCreateWithoutCompanyInput[] | ProductVideoSessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutCompanyInput | ProductVideoSessionCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductVideoSessionCreateManyCompanyInputEnvelope
+    connect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+  }
+
+  export type ProductVideoUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput> | ProductVideoCreateWithoutCompanyInput[] | ProductVideoUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutCompanyInput | ProductVideoCreateOrConnectWithoutCompanyInput[]
+    createMany?: ProductVideoCreateManyCompanyInputEnvelope
+    connect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
   }
 
   export type DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput = {
@@ -35249,6 +38162,34 @@ export namespace Prisma {
     update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
+  export type ProductVideoSessionUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput> | ProductVideoSessionCreateWithoutCompanyInput[] | ProductVideoSessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutCompanyInput | ProductVideoSessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductVideoSessionUpsertWithWhereUniqueWithoutCompanyInput | ProductVideoSessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductVideoSessionCreateManyCompanyInputEnvelope
+    set?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    disconnect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    delete?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    connect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    update?: ProductVideoSessionUpdateWithWhereUniqueWithoutCompanyInput | ProductVideoSessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductVideoSessionUpdateManyWithWhereWithoutCompanyInput | ProductVideoSessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductVideoSessionScalarWhereInput | ProductVideoSessionScalarWhereInput[]
+  }
+
+  export type ProductVideoUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput> | ProductVideoCreateWithoutCompanyInput[] | ProductVideoUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutCompanyInput | ProductVideoCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductVideoUpsertWithWhereUniqueWithoutCompanyInput | ProductVideoUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductVideoCreateManyCompanyInputEnvelope
+    set?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    disconnect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    delete?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    connect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    update?: ProductVideoUpdateWithWhereUniqueWithoutCompanyInput | ProductVideoUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductVideoUpdateManyWithWhereWithoutCompanyInput | ProductVideoUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductVideoScalarWhereInput | ProductVideoScalarWhereInput[]
   }
 
   export type DocumentProcessingJobUpdateManyWithoutCompanyNestedInput = {
@@ -35389,6 +38330,34 @@ export namespace Prisma {
     update?: ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput | ProductPhotographySessionUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput | ProductPhotographySessionUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ProductPhotographySessionScalarWhereInput | ProductPhotographySessionScalarWhereInput[]
+  }
+
+  export type ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput> | ProductVideoSessionCreateWithoutCompanyInput[] | ProductVideoSessionUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutCompanyInput | ProductVideoSessionCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductVideoSessionUpsertWithWhereUniqueWithoutCompanyInput | ProductVideoSessionUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductVideoSessionCreateManyCompanyInputEnvelope
+    set?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    disconnect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    delete?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    connect?: ProductVideoSessionWhereUniqueInput | ProductVideoSessionWhereUniqueInput[]
+    update?: ProductVideoSessionUpdateWithWhereUniqueWithoutCompanyInput | ProductVideoSessionUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductVideoSessionUpdateManyWithWhereWithoutCompanyInput | ProductVideoSessionUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductVideoSessionScalarWhereInput | ProductVideoSessionScalarWhereInput[]
+  }
+
+  export type ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput> | ProductVideoCreateWithoutCompanyInput[] | ProductVideoUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutCompanyInput | ProductVideoCreateOrConnectWithoutCompanyInput[]
+    upsert?: ProductVideoUpsertWithWhereUniqueWithoutCompanyInput | ProductVideoUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ProductVideoCreateManyCompanyInputEnvelope
+    set?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    disconnect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    delete?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    connect?: ProductVideoWhereUniqueInput | ProductVideoWhereUniqueInput[]
+    update?: ProductVideoUpdateWithWhereUniqueWithoutCompanyInput | ProductVideoUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ProductVideoUpdateManyWithWhereWithoutCompanyInput | ProductVideoUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ProductVideoScalarWhereInput | ProductVideoScalarWhereInput[]
   }
 
   export type DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput = {
@@ -35674,6 +38643,89 @@ export namespace Prisma {
     upsert?: CompanyUpsertWithoutProductImagesInput
     connect?: CompanyWhereUniqueInput
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutProductImagesInput, CompanyUpdateWithoutProductImagesInput>, CompanyUncheckedUpdateWithoutProductImagesInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutVideoSessionsInput = {
+    create?: XOR<CompanyCreateWithoutVideoSessionsInput, CompanyUncheckedCreateWithoutVideoSessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutVideoSessionsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type ProductVideoCreateNestedOneWithoutSessionInput = {
+    create?: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutSessionInput
+    connect?: ProductVideoWhereUniqueInput
+  }
+
+  export type ProductVideoUncheckedCreateNestedOneWithoutSessionInput = {
+    create?: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutSessionInput
+    connect?: ProductVideoWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutVideoSessionsNestedInput = {
+    create?: XOR<CompanyCreateWithoutVideoSessionsInput, CompanyUncheckedCreateWithoutVideoSessionsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutVideoSessionsInput
+    upsert?: CompanyUpsertWithoutVideoSessionsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutVideoSessionsInput, CompanyUpdateWithoutVideoSessionsInput>, CompanyUncheckedUpdateWithoutVideoSessionsInput>
+  }
+
+  export type ProductVideoUpdateOneWithoutSessionNestedInput = {
+    create?: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutSessionInput
+    upsert?: ProductVideoUpsertWithoutSessionInput
+    disconnect?: ProductVideoWhereInput | boolean
+    delete?: ProductVideoWhereInput | boolean
+    connect?: ProductVideoWhereUniqueInput
+    update?: XOR<XOR<ProductVideoUpdateToOneWithWhereWithoutSessionInput, ProductVideoUpdateWithoutSessionInput>, ProductVideoUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type ProductVideoUncheckedUpdateOneWithoutSessionNestedInput = {
+    create?: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+    connectOrCreate?: ProductVideoCreateOrConnectWithoutSessionInput
+    upsert?: ProductVideoUpsertWithoutSessionInput
+    disconnect?: ProductVideoWhereInput | boolean
+    delete?: ProductVideoWhereInput | boolean
+    connect?: ProductVideoWhereUniqueInput
+    update?: XOR<XOR<ProductVideoUpdateToOneWithWhereWithoutSessionInput, ProductVideoUpdateWithoutSessionInput>, ProductVideoUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type ProductVideoCreategeneratedImageUrlsInput = {
+    set: string[]
+  }
+
+  export type ProductVideoSessionCreateNestedOneWithoutVideoInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutVideoInput, ProductVideoSessionUncheckedCreateWithoutVideoInput>
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutVideoInput
+    connect?: ProductVideoSessionWhereUniqueInput
+  }
+
+  export type CompanyCreateNestedOneWithoutVideosInput = {
+    create?: XOR<CompanyCreateWithoutVideosInput, CompanyUncheckedCreateWithoutVideosInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutVideosInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type ProductVideoUpdategeneratedImageUrlsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type ProductVideoSessionUpdateOneRequiredWithoutVideoNestedInput = {
+    create?: XOR<ProductVideoSessionCreateWithoutVideoInput, ProductVideoSessionUncheckedCreateWithoutVideoInput>
+    connectOrCreate?: ProductVideoSessionCreateOrConnectWithoutVideoInput
+    upsert?: ProductVideoSessionUpsertWithoutVideoInput
+    connect?: ProductVideoSessionWhereUniqueInput
+    update?: XOR<XOR<ProductVideoSessionUpdateToOneWithWhereWithoutVideoInput, ProductVideoSessionUpdateWithoutVideoInput>, ProductVideoSessionUncheckedUpdateWithoutVideoInput>
+  }
+
+  export type CompanyUpdateOneRequiredWithoutVideosNestedInput = {
+    create?: XOR<CompanyCreateWithoutVideosInput, CompanyUncheckedCreateWithoutVideosInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutVideosInput
+    upsert?: CompanyUpsertWithoutVideosInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutVideosInput, CompanyUpdateWithoutVideosInput>, CompanyUncheckedUpdateWithoutVideosInput>
   }
 
   export type CompanyCreateNestedOneWithoutDocumentProcessingJobsInput = {
@@ -36269,6 +39321,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -36296,6 +39350,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -36741,6 +39797,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -36768,6 +39826,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -37852,6 +40912,66 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProductVideoSessionCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    video?: ProductVideoCreateNestedOneWithoutSessionInput
+  }
+
+  export type ProductVideoSessionUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    video?: ProductVideoUncheckedCreateNestedOneWithoutSessionInput
+  }
+
+  export type ProductVideoSessionCreateOrConnectWithoutCompanyInput = {
+    where: ProductVideoSessionWhereUniqueInput
+    create: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductVideoSessionCreateManyCompanyInputEnvelope = {
+    data: ProductVideoSessionCreateManyCompanyInput | ProductVideoSessionCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductVideoCreateWithoutCompanyInput = {
+    id?: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    session: ProductVideoSessionCreateNestedOneWithoutVideoInput
+  }
+
+  export type ProductVideoUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    sessionId: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoCreateOrConnectWithoutCompanyInput = {
+    where: ProductVideoWhereUniqueInput
+    create: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductVideoCreateManyCompanyInputEnvelope = {
+    data: ProductVideoCreateManyCompanyInput | ProductVideoCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DocumentProcessingJobCreateWithoutCompanyInput = {
     id?: string
     filePath: string
@@ -38096,6 +41216,65 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ProductPhotographySession"> | Date | string
   }
 
+  export type ProductVideoSessionUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: ProductVideoSessionWhereUniqueInput
+    update: XOR<ProductVideoSessionUpdateWithoutCompanyInput, ProductVideoSessionUncheckedUpdateWithoutCompanyInput>
+    create: XOR<ProductVideoSessionCreateWithoutCompanyInput, ProductVideoSessionUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductVideoSessionUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: ProductVideoSessionWhereUniqueInput
+    data: XOR<ProductVideoSessionUpdateWithoutCompanyInput, ProductVideoSessionUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type ProductVideoSessionUpdateManyWithWhereWithoutCompanyInput = {
+    where: ProductVideoSessionScalarWhereInput
+    data: XOR<ProductVideoSessionUpdateManyMutationInput, ProductVideoSessionUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type ProductVideoSessionScalarWhereInput = {
+    AND?: ProductVideoSessionScalarWhereInput | ProductVideoSessionScalarWhereInput[]
+    OR?: ProductVideoSessionScalarWhereInput[]
+    NOT?: ProductVideoSessionScalarWhereInput | ProductVideoSessionScalarWhereInput[]
+    id?: StringFilter<"ProductVideoSession"> | string
+    companyId?: StringFilter<"ProductVideoSession"> | string
+    productType?: StringFilter<"ProductVideoSession"> | string
+    status?: StringFilter<"ProductVideoSession"> | string
+    createdAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideoSession"> | Date | string
+  }
+
+  export type ProductVideoUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: ProductVideoWhereUniqueInput
+    update: XOR<ProductVideoUpdateWithoutCompanyInput, ProductVideoUncheckedUpdateWithoutCompanyInput>
+    create: XOR<ProductVideoCreateWithoutCompanyInput, ProductVideoUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ProductVideoUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: ProductVideoWhereUniqueInput
+    data: XOR<ProductVideoUpdateWithoutCompanyInput, ProductVideoUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type ProductVideoUpdateManyWithWhereWithoutCompanyInput = {
+    where: ProductVideoScalarWhereInput
+    data: XOR<ProductVideoUpdateManyMutationInput, ProductVideoUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type ProductVideoScalarWhereInput = {
+    AND?: ProductVideoScalarWhereInput | ProductVideoScalarWhereInput[]
+    OR?: ProductVideoScalarWhereInput[]
+    NOT?: ProductVideoScalarWhereInput | ProductVideoScalarWhereInput[]
+    id?: StringFilter<"ProductVideo"> | string
+    sessionId?: StringFilter<"ProductVideo"> | string
+    companyId?: StringFilter<"ProductVideo"> | string
+    originalImageUrl?: StringFilter<"ProductVideo"> | string
+    generatedImageUrls?: StringNullableListFilter<"ProductVideo">
+    videoUrl?: StringFilter<"ProductVideo"> | string
+    status?: StringFilter<"ProductVideo"> | string
+    createdAt?: DateTimeFilter<"ProductVideo"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductVideo"> | Date | string
+  }
+
   export type DocumentProcessingJobUpsertWithWhereUniqueWithoutCompanyInput = {
     where: DocumentProcessingJobWhereUniqueInput
     update: XOR<DocumentProcessingJobUpdateWithoutCompanyInput, DocumentProcessingJobUncheckedUpdateWithoutCompanyInput>
@@ -38136,6 +41315,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -38163,6 +41344,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -38261,6 +41444,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -38288,6 +41473,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -38376,6 +41563,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -38403,6 +41592,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -38558,6 +41749,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -38585,6 +41778,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -38855,6 +42050,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -38882,6 +42079,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -38963,6 +42162,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -38990,6 +42191,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39058,6 +42261,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -39085,6 +42290,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -39159,6 +42366,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39186,6 +42395,384 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutVideoSessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutVideoSessionsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutVideoSessionsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutVideoSessionsInput, CompanyUncheckedCreateWithoutVideoSessionsInput>
+  }
+
+  export type ProductVideoCreateWithoutSessionInput = {
+    id?: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutVideosInput
+  }
+
+  export type ProductVideoUncheckedCreateWithoutSessionInput = {
+    id?: string
+    companyId: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoCreateOrConnectWithoutSessionInput = {
+    where: ProductVideoWhereUniqueInput
+    create: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+  }
+
+  export type CompanyUpsertWithoutVideoSessionsInput = {
+    update: XOR<CompanyUpdateWithoutVideoSessionsInput, CompanyUncheckedUpdateWithoutVideoSessionsInput>
+    create: XOR<CompanyCreateWithoutVideoSessionsInput, CompanyUncheckedCreateWithoutVideoSessionsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutVideoSessionsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutVideoSessionsInput, CompanyUncheckedUpdateWithoutVideoSessionsInput>
+  }
+
+  export type CompanyUpdateWithoutVideoSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutVideoSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type ProductVideoUpsertWithoutSessionInput = {
+    update: XOR<ProductVideoUpdateWithoutSessionInput, ProductVideoUncheckedUpdateWithoutSessionInput>
+    create: XOR<ProductVideoCreateWithoutSessionInput, ProductVideoUncheckedCreateWithoutSessionInput>
+    where?: ProductVideoWhereInput
+  }
+
+  export type ProductVideoUpdateToOneWithWhereWithoutSessionInput = {
+    where?: ProductVideoWhereInput
+    data: XOR<ProductVideoUpdateWithoutSessionInput, ProductVideoUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type ProductVideoUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutVideosNestedInput
+  }
+
+  export type ProductVideoUncheckedUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoSessionCreateWithoutVideoInput = {
+    id?: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutVideoSessionsInput
+  }
+
+  export type ProductVideoSessionUncheckedCreateWithoutVideoInput = {
+    id?: string
+    companyId: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoSessionCreateOrConnectWithoutVideoInput = {
+    where: ProductVideoSessionWhereUniqueInput
+    create: XOR<ProductVideoSessionCreateWithoutVideoInput, ProductVideoSessionUncheckedCreateWithoutVideoInput>
+  }
+
+  export type CompanyCreateWithoutVideosInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutVideosInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutVideosInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutVideosInput, CompanyUncheckedCreateWithoutVideosInput>
+  }
+
+  export type ProductVideoSessionUpsertWithoutVideoInput = {
+    update: XOR<ProductVideoSessionUpdateWithoutVideoInput, ProductVideoSessionUncheckedUpdateWithoutVideoInput>
+    create: XOR<ProductVideoSessionCreateWithoutVideoInput, ProductVideoSessionUncheckedCreateWithoutVideoInput>
+    where?: ProductVideoSessionWhereInput
+  }
+
+  export type ProductVideoSessionUpdateToOneWithWhereWithoutVideoInput = {
+    where?: ProductVideoSessionWhereInput
+    data: XOR<ProductVideoSessionUpdateWithoutVideoInput, ProductVideoSessionUncheckedUpdateWithoutVideoInput>
+  }
+
+  export type ProductVideoSessionUpdateWithoutVideoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutVideoSessionsNestedInput
+  }
+
+  export type ProductVideoSessionUncheckedUpdateWithoutVideoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyUpsertWithoutVideosInput = {
+    update: XOR<CompanyUpdateWithoutVideosInput, CompanyUncheckedUpdateWithoutVideosInput>
+    create: XOR<CompanyCreateWithoutVideosInput, CompanyUncheckedCreateWithoutVideosInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutVideosInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutVideosInput, CompanyUncheckedUpdateWithoutVideosInput>
+  }
+
+  export type CompanyUpdateWithoutVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39214,6 +42801,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentProcessingJobsInput = {
@@ -39241,6 +42830,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentProcessingJobsInput = {
@@ -39339,6 +42930,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput = {
@@ -39366,6 +42959,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutDocumentProcessingJobsInput = {
@@ -39521,6 +43116,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -39548,6 +43145,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -39617,6 +43216,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39644,6 +43245,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39754,6 +43357,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -39781,6 +43386,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -39885,6 +43492,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39912,6 +43521,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -39994,6 +43605,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -40021,6 +43634,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -40125,6 +43740,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -40152,6 +43769,8 @@ export namespace Prisma {
     chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -40234,6 +43853,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
   }
 
@@ -40261,6 +43882,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
     productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -40391,6 +44014,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
   }
 
@@ -40418,6 +44043,8 @@ export namespace Prisma {
     analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
     productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -41663,6 +45290,25 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ProductVideoSessionCreateManyCompanyInput = {
+    id?: string
+    productType: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductVideoCreateManyCompanyInput = {
+    id?: string
+    sessionId: string
+    originalImageUrl: string
+    generatedImageUrls?: ProductVideoCreategeneratedImageUrlsInput | string[]
+    videoUrl: string
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type DocumentProcessingJobCreateManyCompanyInput = {
     id?: string
     userId: string
@@ -42003,6 +45649,65 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     productType?: StringFieldUpdateOperationsInput | string
     style?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoSessionUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    video?: ProductVideoUpdateOneWithoutSessionNestedInput
+  }
+
+  export type ProductVideoSessionUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    video?: ProductVideoUncheckedUpdateOneWithoutSessionNestedInput
+  }
+
+  export type ProductVideoSessionUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: ProductVideoSessionUpdateOneRequiredWithoutVideoNestedInput
+  }
+
+  export type ProductVideoUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductVideoUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    originalImageUrl?: StringFieldUpdateOperationsInput | string
+    generatedImageUrls?: ProductVideoUpdategeneratedImageUrlsInput | string[]
+    videoUrl?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

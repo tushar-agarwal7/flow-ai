@@ -1,118 +1,162 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
-import { generateVideo, getGeneratedVideoUrl } from "@/app/actions/videogen/video-generation";
-import { toast } from "sonner";
+import { Card } from "@/components/ui/card";
+import { Loader2 } from "lucide-react";
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/components/ui/use-toast';
+import Image from 'next/image';
+import { generateVideo } from "@/actions/video/newVideo";
+
+interface VideoSession {
+  id: string;
+  productType: string;
+  status: string;
+  video?: {
+    videoUrl: string;
+  };
+}
 
 export default function VideoPage() {
-  const [prompt, setPrompt] = useState("");
-  const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [productType, setProductType] = useState('');
+  const [productName, setProductName] = useState('');
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [generationStatus, setGenerationStatus] = useState<'idle' | 'generating' | 'completed' | 'failed'>('idle');
+  const { toast } = useToast();
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
-      reader.onload = (event) => {
-        const base64String = event.target?.result as string;
-        // Remove the data URL prefix if present
-        const base64Data = base64String.split(',')[1] || base64String;
-        setImage(base64Data);
+      reader.onloadend = () => {
+        setPreviewUrl(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
   };
 
-  const handleGenerateVideo = async () => {
-    if (!image || !prompt) {
-      toast.error("Please provide both an image and a prompt");
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!previewUrl || !productType || !productName) {
+      toast({
+        title: 'Error',
+        description: 'Please provide an image, product type, and product name',
+        variant: 'destructive',
+      });
       return;
     }
 
+    setLoading(true);
     try {
-      setLoading(true);
-      setGenerationStatus('generating');
-      const result = await generateVideo(prompt, image);
-      console.log(result);
-      
-      if (result.status === 'completed' && result.videoId) {
-        // Get the video URL
-        const url = await getGeneratedVideoUrl(result.videoId);
-        setVideoUrl(url);
-        setGenerationStatus('completed');
-        toast.success("Video generated successfully!");
-      } else if (result.status === 'failed') {
-        setGenerationStatus('failed');
-        toast.error(result.error || "Failed to generate video");
+      const result = await generateVideo(previewUrl, productType, productName);
+
+      if (result.success) {
+        setVideoUrl(result.videoUrl);
+        toast({
+          title: 'Success',
+          description: 'Video generated successfully!',
+        });
       }
     } catch (error) {
-      setGenerationStatus('failed');
-      toast.error("Failed to generate video");
-      console.error(error);
+      console.error("Error generating video:", error);
+      toast({
+        title: 'Error',
+        description: 'Failed to generate video. Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container mx-auto p-4 space-y-4">
-      <h1 className="text-2xl font-bold mb-4">Video Generation</h1>
-      
-      <div className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium mb-2">Upload Image</label>
-          <Input 
-            type="file" 
-            accept="image/*"
-            onChange={handleImageUpload}
-            className="w-full"
-          />
-        </div>
+    <div className="container mx-auto p-6 space-y-8">
+      <div className="flex flex-col space-y-2">
+        <h1 className="text-3xl font-bold">AI Video Generation</h1>
+        <p className="text-muted-foreground">
+          Create amazing product videos using AI. Upload an image and provide product details to get started.
+        </p>
+      </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Prompt</label>
-          <Input 
-            type="text" 
-            placeholder="Enter your prompt"
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            className="w-full"
-          />
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Card className="p-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <Label htmlFor="productType">Product Type</Label>
+              <Input
+                id="productType"
+                value={productType}
+                onChange={(e) => setProductType(e.target.value)}
+                placeholder="e.g., Smartphone, Watch, Shoes"
+                required
+              />
+            </div>
 
-        <Button 
-          onClick={handleGenerateVideo}
-          disabled={loading || !image || !prompt}
-        >
-          {loading ? "Generating..." : "Generate Video"}
-        </Button>
+            <div>
+              <Label htmlFor="productName">Product Name</Label>
+              <Input
+                id="productName"
+                value={productName}
+                onChange={(e) => setProductName(e.target.value)}
+                placeholder="e.g., iPhone 15 Pro, Galaxy Watch 6"
+                required
+              />
+            </div>
 
-        {generationStatus === 'generating' && (
-          <div className="mt-4">
-            <p className="text-sm text-gray-600">Video generation in progress...</p>
-          </div>
-        )}
+            <div>
+              <Label htmlFor="image">Product Image</Label>
+              <Input
+                id="image"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                required
+              />
+            </div>
 
-        {generationStatus === 'failed' && (
-          <div className="mt-4">
-            <p className="text-sm text-red-600">Video generation failed. Please try again.</p>
-          </div>
-        )}
+            {previewUrl && (
+              <div className="relative h-48 w-full">
+                <Image
+                  src={previewUrl}
+                  alt="Preview"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            )}
 
-        {videoUrl && (
-          <div className="mt-4">
-            <h2 className="text-lg font-semibold mb-2">Generated Video</h2>
-            <video 
-              src={videoUrl} 
-              controls 
-              className="w-full max-w-2xl rounded-lg"
-            />
-          </div>
-        )}
+            <Button type="submit" disabled={loading} className="w-full">
+              {loading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating Video...
+                </>
+              ) : (
+                'Generate Video'
+              )}
+            </Button>
+          </form>
+        </Card>
+
+        <Card className="p-6">
+          {videoUrl ? (
+            <div className="space-y-4">
+              <h2 className="text-xl font-semibold">Generated Video</h2>
+              <video
+                controls
+                className="w-full rounded-lg"
+                src={videoUrl}
+              />
+            </div>
+          ) : (
+            <div className="text-center text-gray-500">
+              Generated video will appear here
+            </div>
+          )}
+        </Card>
       </div>
     </div>
   );

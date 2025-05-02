@@ -6,13 +6,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { 
-  Zap, 
-  Image as ImageIcon, 
-  MessageSquare, 
-  Phone, 
-  FileText, 
-  BarChart, 
+import {
+  Zap,
+  Image as ImageIcon,
+  MessageSquare,
+  Phone,
+  FileText,
+  BarChart,
   ChevronRight,
   ArrowRight,
   Star,
@@ -42,7 +42,7 @@ export default function HomePage() {
     const handleScroll = () => {
       setScrollY(window.scrollY);
     };
-    
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -53,27 +53,27 @@ export default function HomePage() {
       <div className="fixed inset-0 z-0 overflow-hidden">
         {/* Grid pattern */}
         <div className="grid-pattern absolute inset-0 opacity-10"></div>
-        
+
         {/* Gradient glows */}
         <div className="absolute top-0 left-0 right-0 h-[30vh] bg-gradient-to-b from-[#bcee45]/10 to-transparent"></div>
         <div className="absolute top-[30vh] left-[20vw] w-[40vw] h-[40vh] rounded-full bg-[#bcee45]/5 blur-[100px]"></div>
         <div className="absolute bottom-[20vh] right-[10vw] w-[30vw] h-[30vh] rounded-full bg-cyan-500/5 blur-[100px]"></div>
-        
+
         {/* Animated shapes */}
         <div className="hidden md:block absolute top-[20vh] left-[10vw] w-8 h-8 border border-[#bcee45]/30 rounded-full animate-[move1_15s_infinite_linear]"></div>
         <div className="hidden md:block absolute top-[70vh] right-[15vw] w-6 h-6 border border-cyan-500/30 rounded-full animate-[flicker_10s_infinite_linear_alternate]"></div>
         <div className="hidden md:block absolute top-[40vh] right-[30vw] w-12 h-12 border border-purple-500/20 rounded-full animate-[rotate360_20s_infinite_linear]"></div>
       </div>
-      
+
       {/* Navbar */}
       <Header/>
-      
+
       {/* Hero Section */}
       <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <motion.div style={{ opacity }} className="container mx-auto px-4 relative z-10 pt-16 md:pt-0">
           <div className="flex flex-col md:flex-row items-center">
             {/* Text Content */}
-            <motion.div 
+            <motion.div
               className="md:w-1/2 text-center md:text-left mb-10 md:mb-0"
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -85,7 +85,7 @@ export default function HomePage() {
                   The Future of AI Marketing
                 </span>
               </div>
-              
+
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                 <span className="text-white">Revolutionize Your</span>
                 <br />
@@ -93,12 +93,12 @@ export default function HomePage() {
                   Marketing Strategy
                 </span>
               </h1>
-              
+
               <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-lg">
-                Transform your brand with AI-powered marketing tools. Create stunning content, 
+                Transform your brand with AI-powered marketing tools. Create stunning content,
                 generate visuals, and build customer engagement - all in one platform.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
                 <Link href="/auth/register">
                   <Button size="lg" className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] text-base px-8 py-6 font-medium relative overflow-hidden group">
@@ -116,13 +116,13 @@ export default function HomePage() {
                   </Button>
                 </Link>
               </div>
-              
+
               <div className="mt-12 flex items-center justify-center md:justify-start">
                 <div className="flex -space-x-2">
                   {[1, 2, 3, 4].map((i) => (
                     <div key={i} className="w-10 h-10 rounded-full border-2 border-[#161616] overflow-hidden">
-                      <img 
-                        src={`/images/avatar-${i}.jpg`} 
+                      <img
+                        src={`/images/avatar-${i}.jpg`}
                         alt={`User ${i}`}
                         className="w-full h-full object-cover"
                         onError={(e) => {
@@ -145,9 +145,9 @@ export default function HomePage() {
                 </div>
               </div>
             </motion.div>
-            
+
             {/* Hero Image */}
-            <motion.div 
+            <motion.div
               className="md:w-1/2 relative"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -157,11 +157,11 @@ export default function HomePage() {
                 <div className="aspect-[4/3] bg-[#1a1a1a] relative">
                   {/* Animated glowing border */}
                   <div className="absolute inset-0 border border-[#bcee45]/20 rounded-xl glow-animation"></div>
-                  
+
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <img 
-                      src="/batman.jpeg" 
-                      alt="FlowAI Dashboard Preview" 
+                    <img
+                      src="/batman.jpeg"
+                      alt="FlowAI Dashboard Preview"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         // Fallback if image doesn't exist
@@ -170,7 +170,7 @@ export default function HomePage() {
                       }}
                     />
                   </div>
-                  
+
                   {/* UI Elements overlaid on top */}
                   <div className="absolute -bottom-6 -right-6 md:bottom-4 md:right-4 transform rotate-6 bg-[#1a1a1a] p-3 rounded-lg border border-[#323232] shadow-xl">
                     <div className="flex items-center space-x-2">
@@ -183,7 +183,7 @@ export default function HomePage() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="absolute -top-6 -left-6 md:top-4 md:left-4 transform -rotate-3 bg-[#1a1a1a] p-3 rounded-lg border border-[#323232] shadow-xl">
                     <div className="flex items-center space-x-2">
                       <div className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center">
@@ -199,9 +199,9 @@ export default function HomePage() {
               </div>
             </motion.div>
           </div>
-          
+
           {/* Scroll indicator */}
-          <motion.div 
+          <motion.div
             className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
@@ -211,9 +211,9 @@ export default function HomePage() {
           </motion.div>
         </motion.div>
       </section>
-      
-   
-      
+
+
+
       {/* Features Section */}
       <section id="features" className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4">
@@ -234,7 +234,7 @@ export default function HomePage() {
               Everything you need to supercharge your startup's marketing efforts with cutting-edge AI technology
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuresData.map((feature, index) => (
               <motion.div
@@ -247,14 +247,14 @@ export default function HomePage() {
               >
                 {/* Glowing border effect on hover */}
                 <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all group-hover:shadow-[0_0_20px_rgba(188,238,69,0.1)] pointer-events-none"></div>
-                
+
                 {/* Feature content */}
                 <div className="w-14 h-14 rounded-lg bg-[#232323] group-hover:bg-[#bcee45]/10 transition-colors flex items-center justify-center mb-6">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-[#bcee45] transition-colors">{feature.title}</h3>
                 <p className="text-gray-400">{feature.description}</p>
-                
+
                 <div className="mt-6 flex items-center text-[#bcee45] opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="text-sm">Learn more</span>
                   <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -264,12 +264,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* Demo Section */}
       <section id="demo" className="py-24 bg-[#191919] border-y border-[#323232] relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -291,7 +291,7 @@ export default function HomePage() {
               <p className="text-lg text-gray-400 mb-8">
                 Our AI-powered platform simplifies complex marketing tasks and brings creative automation to your fingertips.
               </p>
-              
+
               <div className="space-y-5">
                 {[
                   "Generate content 10x faster than traditional methods",
@@ -307,8 +307,8 @@ export default function HomePage() {
                 ))}
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -318,16 +318,16 @@ export default function HomePage() {
               <div className="relative rounded-xl overflow-hidden border border-[#323232] bg-[#1a1a1a]">
                 <div className="aspect-video relative">
                   {/* Video placeholder */}
-                  <img 
-                    src="/images/video-thumbnail.jpg" 
-                    alt="FlowAI Demo Video" 
+                  <img
+                    src="/images/video-thumbnail.jpg"
+                    alt="FlowAI Demo Video"
                     className="w-full h-full object-cover opacity-80"
                     onError={(e) => {
                       // Fallback if image doesn't exist
                       e.currentTarget.style.background = "linear-gradient(to bottom right, #2a2a2a, #1a1a1a)";
                     }}
                   />
-                  
+
                   {/* Play button */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <button className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#bcee45] flex items-center justify-center text-[#161616] hover:bg-white transition-colors group">
@@ -340,7 +340,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* Pricing Section */}
       <section id="pricing" className="py-24">
         <div className="container mx-auto px-4">
@@ -361,7 +361,7 @@ export default function HomePage() {
               No hidden fees or complicated pricing structures. Just transparent plans that scale with your needs.
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {pricingData.map((plan, index) => (
               <motion.div
@@ -371,7 +371,7 @@ export default function HomePage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 className={`
-                  rounded-xl p-8 border ${index === 1 ? 'border-[#bcee45]/30 shadow-[0_0_40px_rgba(188,238,69,0.1)]' : 'border-[#323232]'} 
+                  rounded-xl p-8 border ${index === 1 ? 'border-[#bcee45]/30 shadow-[0_0_40px_rgba(188,238,69,0.1)]' : 'border-[#323232]'}
                   ${index === 1 ? 'bg-gradient-to-b from-[#232323] to-[#1a1a1a]' : 'bg-[#1a1a1a]'}
                   relative overflow-hidden group
                 `}
@@ -401,10 +401,10 @@ export default function HomePage() {
                 </ul>
                 <div className="mt-8">
                   <Link href="/auth/register">
-                    <Button 
+                    <Button
                       className={`w-full py-6 ${
-                        index === 1 
-                          ? 'bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium' 
+                        index === 1
+                          ? 'bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium'
                           : 'bg-[#232323] text-white border border-[#323232] hover:border-[#bcee45]/30 hover:bg-[#232323]'
                       }`}
                     >
@@ -417,7 +417,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* CTA Section */}
       <section className="py-24 bg-[#191919] border-y border-[#323232] relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
@@ -458,7 +458,7 @@ export default function HomePage() {
           <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-64 h-64 bg-[#bcee45]/5 rounded-full blur-[100px]"></div>
         </div>
       </section>
-      
+
       {/* Testimonials Section */}
       <section id="testimonials" className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4">
@@ -479,7 +479,7 @@ export default function HomePage() {
               Join thousands of satisfied customers who have transformed their marketing strategies with FlowAI
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
               <motion.div
@@ -491,11 +491,11 @@ export default function HomePage() {
                 className="bg-[#1a1a1a] rounded-xl p-8 border border-[#323232] relative group hover:border-[#bcee45]/30 transition-all"
               >
                 <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all group-hover:shadow-[0_0_20px_rgba(188,238,69,0.1)] pointer-events-none"></div>
-                
+
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 rounded-full overflow-hidden mr-4 border border-[#323232]">
-                    <img 
-                      src={testimonial.avatar} 
+                    <img
+                      src={testimonial.avatar}
                       alt={testimonial.name}
                       className="w-full h-full object-cover"
                       onError={(e) => {
@@ -508,22 +508,22 @@ export default function HomePage() {
                     <p className="text-sm text-gray-400">{testimonial.role}, {testimonial.company}</p>
                   </div>
                 </div>
-                
+
                 <div className="flex mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 text-[#bcee45] mr-1" fill="currentColor" />
                   ))}
                 </div>
-                
+
                 <blockquote className="text-gray-300 mb-4">"{testimonial.quote}"</blockquote>
-                
+
                 <p className="text-sm text-gray-500">{testimonial.date}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-      
+
       {/* FAQ Section */}
       <section className="py-24 bg-[#191919] border-y border-[#323232] relative overflow-hidden">
         <div className="container mx-auto px-4">
@@ -544,10 +544,10 @@ export default function HomePage() {
               Everything you need to know about FlowAI and how it can help your business
             </p>
           </div>
-          
+
           <div className="max-w-3xl mx-auto divide-y divide-[#323232]">
             {faqs.map((faq, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -562,14 +562,14 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* Final CTA Section */}
       <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto bg-[#1a1a1a] rounded-2xl border border-[#323232] p-8 md:p-12 relative">
             {/* Animated gradient border */}
             <div className="absolute inset-0 rounded-2xl border border-[#bcee45]/20 glow-animation pointer-events-none"></div>
-            
+
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-3xl font-bold mb-4 text-white">
@@ -589,7 +589,7 @@ export default function HomePage() {
                 </Link>
                 <p className="text-sm text-gray-500 mt-4">No credit card required. 14-day free trial.</p>
               </div>
-              
+
               <div className="flex flex-col space-y-4">
                 {['No credit card required', 'Cancel anytime', '24/7 customer support', 'Regular feature updates'].map((item, i) => (
                   <div key={i} className="flex items-center">
@@ -604,7 +604,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* Footer */}
       <footer className="bg-[#161616] border-t border-[#323232] text-gray-400 py-16">
         <div className="container mx-auto px-4">
@@ -657,17 +657,17 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-      
+
       {/* Global CSS for animations */}
       <style jsx global>{`
         /* Grid pattern */
         .grid-pattern {
           background-size: 25px 25px;
-          background-image: 
+          background-image:
             linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
         }
-        
+
         /* Animations */
         @keyframes move1 {
           0%, 100% { transform: translate(0, 0); }
@@ -675,22 +675,22 @@ export default function HomePage() {
           50% { transform: translate(0, 40px); }
           75% { transform: translate(-20px, 20px); }
         }
-        
+
         @keyframes flicker {
           0%, 100% { opacity: 0.1; }
           50% { opacity: 0.2; }
         }
-        
+
         @keyframes rotate360 {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        
+
         @keyframes glow {
           0%, 100% { opacity: 0.3; box-shadow: 0 0 20px rgba(188, 238, 69, 0.1); }
           50% { opacity: 0.6; box-shadow: 0 0 30px rgba(188, 238, 69, 0.2); }
         }
-        
+
         .glow-animation {
           animation: glow 3s infinite ease-in-out;
         }
@@ -705,31 +705,31 @@ const featuresData = [
     description: "Transform basic product photos into professional marketing images with our AI image generation technology.",
     icon: <ImageIcon className="h-6 w-6 text-[#bcee45]" />,
   },
-  {
-    title: "Marketing Chat Assistant",
-    description: "Get instant marketing advice and content suggestions from our AI assistant that knows your brand.",
-    icon: <MessageSquare className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Voice Sales Agent",
-    description: "Deploy AI voice agents that can handle customer calls and qualify leads 24/7.",
-    icon: <Phone className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Content Generation",
-    description: "Create blogs, social media posts, and email campaigns tailored to your brand voice in seconds.",
-    icon: <FileText className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Email Marketing Engine",
-    description: "Design, schedule, and analyze email campaigns with AI-powered optimization.",
-    icon: <Zap className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Competitor Analysis",
-    description: "Track your competitors and identify market opportunities with automated market intelligence.",
-    icon: <BarChart className="h-6 w-6 text-[#bcee45]" />,
-  },
+  // {
+  //   title: "Marketing Chat Assistant",
+  //   description: "Get instant marketing advice and content suggestions from our AI assistant that knows your brand.",
+  //   icon: <MessageSquare className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Voice Sales Agent",
+  //   description: "Deploy AI voice agents that can handle customer calls and qualify leads 24/7.",
+  //   icon: <Phone className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Content Generation",
+  //   description: "Create blogs, social media posts, and email campaigns tailored to your brand voice in seconds.",
+  //   icon: <FileText className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Email Marketing Engine",
+  //   description: "Design, schedule, and analyze email campaigns with AI-powered optimization.",
+  //   icon: <Zap className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Competitor Analysis",
+  //   description: "Track your competitors and identify market opportunities with automated market intelligence.",
+  //   icon: <BarChart className="h-6 w-6 text-[#bcee45]" />,
+  // },
 ];
 
 const pricingData = [
@@ -823,4 +823,4 @@ const faqs = [
     answer: "Yes, you can cancel your subscription at any time with no cancellation fees. Your access will continue until the end of your billing period."
   }
 ];
-        
+
