@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/components/ui/use-toast';
 import Image from 'next/image';
 import { generateVideo, getPreviousVideos } from "@/app/actions/video/newVideo";
+import { PromptSelector } from './components/PromptSelector';
 
 interface VideoSession {
   id: string;
@@ -44,6 +45,7 @@ export default function VideoPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [previousVideos, setPreviousVideos] = useState<PreviousVideo[]>([]);
   const { toast } = useToast();
+  const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
 
   useEffect(() => {
     loadPreviousVideos();
@@ -72,9 +74,24 @@ export default function VideoPage() {
   };
 
   const handleGenerateVideo = async () => {
+    if (!imageData || !productType || !productName || !selectedPrompt) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields and select an image",
+        variant: "destructive",
+      });
+      return;
+    }
+
     try {
       setIsLoading(true);
-      const result = await generateVideo(imageData, productType, productName);
+      const result = await generateVideo(
+        productName,
+        productType,
+        imageData,
+        selectedPrompt
+      );
+      
       if (result.success) {
         setVideoUrl(result.videoUrl);
         await loadPreviousVideos(); // Refresh the list after generating a new video
@@ -82,11 +99,17 @@ export default function VideoPage() {
           title: "Success",
           description: "Video generated successfully!",
         });
+      } else {
+        toast({
+          title: "Error",
+          description: "Failed to generate video",
+          variant: "destructive",
+        });
       }
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to generate video. Please try again.",
+        description: "An error occurred while generating the video",
         variant: "destructive",
       });
     } finally {
@@ -95,12 +118,11 @@ export default function VideoPage() {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Generate Product Video</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+    <div className="container mx-auto py-8">
+      <h1 className="text-3xl font-bold mb-8">Generate Product Video</h1>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="image">Product Image</Label>
             <Input
@@ -131,65 +153,64 @@ export default function VideoPage() {
               disabled={isLoading}
             />
           </div>
+          <PromptSelector
+            onSelectPrompt={setSelectedPrompt}
+            productType={productType}
+            productName={productName}
+          />
           <Button
             onClick={handleGenerateVideo}
-            disabled={!imageData || !productType || !productName || isLoading}
+            disabled={isLoading || !imageData || !productType || !productName || !selectedPrompt}
+            className="w-full"
           >
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating...
-              </>
-            ) : (
-              'Generate Video'
-            )}
+            {isLoading ? 'Generating...' : 'Generate Video'}
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+        
+        {videoUrl && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Generated Video</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <video
+                src={videoUrl}
+                controls
+                className="w-full rounded-lg"
+                autoPlay
+                loop
+              />
+            </CardContent>
+          </Card>
+        )}
 
-      {videoUrl && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Generated Video</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <video
-              src={videoUrl}
-              controls
-              className="w-full rounded-lg"
-              autoPlay
-              loop
-            />
-          </CardContent>
-        </Card>
-      )}
-
-      {previousVideos.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Previous Generations</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {previousVideos.map((video) => (
-                <div key={video.id} className="space-y-2">
-                  <div className="relative aspect-video">
-                    <video
-                      src={video.videoUrl}
-                      controls
-                      className="w-full h-full rounded-lg object-cover"
-                    />
+        {previousVideos.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Previous Generations</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {previousVideos.map((video) => (
+                  <div key={video.id} className="space-y-2">
+                    <div className="relative aspect-video">
+                      <video
+                        src={video.videoUrl}
+                        controls
+                        className="w-full h-full rounded-lg object-cover"
+                      />
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      <p>Type: {video.session.productType}</p>
+                      <p>Created: {new Date(video.createdAt).toLocaleDateString()}</p>
+                    </div>
                   </div>
-                  <div className="text-sm text-gray-500">
-                    <p>Type: {video.session.productType}</p>
-                    <p>Created: {new Date(video.createdAt).toLocaleDateString()}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }
