@@ -60,11 +60,11 @@ const sidebarNavItems = [
     href: "/dashboard/email",
     icon: <Mail className="mr-2 h-4 w-4" />,
   },
-  // {
-  //   title: "Analytics",
-  //   href: "/dashboard/analytics",
-  //   icon: <BarChart className="mr-2 h-4 w-4" />,
-  // },
+  {
+    title: "Analytics",
+    href: "/dashboard/analytics",
+    icon: <BarChart className="mr-2 h-4 w-4" />,
+  },
   // {
   //   title: "Competition",
   //   href: "/dashboard/competition",

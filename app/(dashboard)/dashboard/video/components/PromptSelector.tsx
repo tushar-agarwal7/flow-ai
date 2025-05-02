@@ -35,7 +35,7 @@ const videoStyles = [
       'Smooth camera movement',
       'High-end product presentation'
     ],
-    prompt = `[Material transformation, cinematic VFX] The  appears in studio lighting. [Morphing animation] Its surface changes between colors, finishes, or materials (metal, glass, leather) to showcase options. [Slow camera orbit] as the transformation happens smoothly. [Final hero shot] holds on the most striking variant, surrounded by soft, atmospheric lighting`,
+    prompt : `[Material transformation, cinematic VFX] The  appears in studio lighting. [Morphing animation] Its surface changes between colors, finishes, or materials (metal, glass, leather) to showcase options. [Slow camera orbit] as the transformation happens smoothly. [Final hero shot] holds on the most striking variant, surrounded by soft, atmospheric lighting`,
   },
   {
     id: 1,

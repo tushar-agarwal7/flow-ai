@@ -1,7 +1,7 @@
 // app/(marketing)/page.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -46,6 +46,19 @@ export default function HomePage() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const videoRef = React.useRef(null);
+  
+  const handlePlayClick = () => {
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  };
+
 
   return (
     <div className="relative bg-[#161616] text-white overflow-hidden">
@@ -309,34 +322,40 @@ export default function HomePage() {
             </motion.div>
 
             <motion.div
-              className="lg:w-1/2"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <div className="relative rounded-xl overflow-hidden border border-[#323232] bg-[#1a1a1a]">
-                <div className="aspect-video relative">
-                  {/* Video placeholder */}
-                  <img
-                    src="/images/video-thumbnail.jpg"
-                    alt="FlowAI Demo Video"
-                    className="w-full h-full object-cover opacity-80"
-                    onError={(e) => {
-                      // Fallback if image doesn't exist
-                      e.currentTarget.style.background = "linear-gradient(to bottom right, #2a2a2a, #1a1a1a)";
-                    }}
-                  />
-
-                  {/* Play button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <button className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#bcee45] flex items-center justify-center text-[#161616] hover:bg-white transition-colors group">
-                      <Play className="h-6 w-6 md:h-8 md:w-8 group-hover:scale-110 transition-transform" fill="currentColor" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+      className="lg:w-1/2"
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+    >
+      <div className="relative rounded-xl overflow-hidden border border-[#323232] bg-[#1a1a1a]">
+        <div className="aspect-video relative">
+          {/* Video background */}
+          <video
+            ref={videoRef}
+            className="w-full h-full object-cover opacity-80"
+            loop
+            muted
+            playsInline
+            onError={(e) => {
+              e.currentTarget.style.background =
+                "linear-gradient(to bottom right, #2a2a2a, #1a1a1a)";
+            }}
+          >
+            <source src="/watch.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          {/* Play button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <button 
+              onClick={handlePlayClick}
+              className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#bcee45] flex items-center justify-center text-[#161616] hover:bg-white transition-colors group">
+              <Play className="h-6 w-6 md:h-8 md:w-8 group-hover:scale-110 transition-transform" fill="currentColor" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </motion.div>
           </div>
         </div>
       </section>
