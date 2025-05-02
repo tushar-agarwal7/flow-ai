@@ -87,10 +87,10 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                <span className="text-white">Revolutionize Your</span>
+                <span className="text-white">AI marketing that </span>
                 <br />
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#bcee45] to-[#dcff65]">
-                  Marketing Strategy
+                  Actually Works
                 </span>
               </h1>
 
@@ -153,16 +153,16 @@ export default function HomePage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <div className="relative rounded-xl overflow-hidden border border-[#323232]">
-                <div className="aspect-[4/3] bg-[#1a1a1a] relative">
+              <div className="relative rounded-xl overflow-hidden ">
+                <div className="aspect-[4/3]  relative">
                   {/* Animated glowing border */}
-                  <div className="absolute inset-0 border border-[#bcee45]/20 rounded-xl glow-animation"></div>
+                  <div className="absolute inset-0  rounded-xl glow-animation"></div>
 
                   <div className="absolute inset-0 flex items-center justify-center">
                     <img
-                      src="/batman.jpeg"
+                      src="/landing-1.png"
                       alt="FlowAI Dashboard Preview"
-                      className="w-full h-full object-cover"
+                      className="w-[700px] h-[700px] object-contain"
                       onError={(e) => {
                         // Fallback if image doesn't exist
                         e.currentTarget.onerror = null;

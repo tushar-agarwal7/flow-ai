@@ -516,7 +516,6 @@ export default function DashboardPage() {
             transition={{ duration: 0.3, delay: 0.5 }}
           >
             <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
-              {/* Top illuminated border */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
               
               <CardHeader>
@@ -632,7 +631,6 @@ export default function DashboardPage() {
             transition={{ duration: 0.3, delay: 0.6 }}
           >
             <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 h-full overflow-hidden relative group">
-              {/* Top illuminated border */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
               
               <CardHeader>
@@ -733,7 +731,6 @@ export default function DashboardPage() {
             transition={{ duration: 0.3, delay: 0.7 }}
           >
             <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
-              {/* Top illuminated border */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
               
               <CardHeader>
@@ -823,7 +820,6 @@ export default function DashboardPage() {
             transition={{ duration: 0.3, delay: 0.8 }}
           >
             <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
-              {/* Top illuminated border */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
               
               <CardHeader>
@@ -872,7 +868,6 @@ export default function DashboardPage() {
                         key={index} 
                         className="rounded-lg p-4 relative bg-[#232323]/30 border border-[#323232] flex justify-between items-center hover:bg-[#232323]/50 hover:border-[#bcee45]/20 transition-all overflow-hidden group/rec"
                       >
-                        {/* Edge glow effect */}
                         <div className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#bcee45]/40 to-transparent opacity-0 group-hover/rec:opacity-100 transition-opacity"></div>
                         
                         <div className="space-y-1">
@@ -914,11 +909,9 @@ export default function DashboardPage() {
               <Link href={action.href}>
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden h-full">
-                    {/* Cyberpunk slash line background */}
                     <div className="absolute -right-2 top-0 w-1 h-16 bg-[#bcee45]/20 rotate-45 transform origin-top-right"></div>
                     <div className="absolute -left-2 bottom-0 w-1 h-16 bg-[#bcee45]/20 rotate-45 transform origin-bottom-left"></div>
                     
-                    {/* Animated highlight */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#bcee45]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
                     
                     <div className="p-6 flex gap-4 items-start relative z-10">

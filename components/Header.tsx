@@ -80,12 +80,9 @@ const Header = () => {
         <div className="flex items-center justify-between h-[70px] px-4 py-2">
           <Link href="/" className="relative flex-shrink-0 group">
             <div className="flex items-center">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-r from-[#bcee45] to-[#9bc42c] flex items-center justify-center mr-2 shadow-lg shadow-[#bcee45]/20 group-hover:shadow-[#bcee45]/30 transition-all">
-                <span className="text-[#161616] font-bold">F</span>
-              </div>
-              <span className="text-xl sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#bcee45] to-[#dcff65] group-hover:from-[#dcff65] group-hover:to-[#bcee45] transition-all">
-                FlowAI
-              </span>
+             
+              <img src={"/logo.png"} alt="Logo" width={80}  height={80}/>
+                
             </div>
           </Link>
 
