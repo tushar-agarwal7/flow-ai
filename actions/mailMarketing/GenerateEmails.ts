@@ -9,7 +9,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth/auth";
 import type { Campaign, Lead } from "@/lib/generated/prisma";
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
@@ -42,41 +42,59 @@ export async function generateAndSendEmails({
     throw new Error("Unauthorized");
   }
 
-  // Create campaign in database
-  const campaign = await prisma.campaign.create({
-    data: {
-      name: `Campaign ${new Date().toISOString()}`,
-      tone,
-      emailType,
-      context,
-      status: "sending",
-      userId: session.id,
-      leads: {
-        create: csvData.data.map(row => ({
-          email: row.email,
-          name: row.name,
-          data: row, // Store all CSV data as JSON
-          status: "pending"
-        }))
-      }
-    },
-    include: {
-      leads: true
-    }
-  });
-
   try {
-    if (emailType === "generic") {
-       GenericMail(context, tone, campaign, template);
-    } else {
-       CustomMail(context, tone, campaign, template);
+    // Create campaign in database
+    const campaign = await prisma.emailCampaign.create({
+      data: {
+        name: `Campaign ${new Date().toISOString()}`,
+        tone,
+        emailType,
+        context,
+        status: "sending",
+        userId: session.id,
+        leads: {
+          create: csvData.data.map(row => ({
+            email: row.email,
+            name: row.name,
+            data: row, // Store all CSV data as JSON
+            status: "pending"
+          }))
+        }
+      },
+      include: {
+        leads: true
+      }
+    });
+
+    try {
+      if (emailType === "generic") {
+        await GenericMail(context, tone, campaign, template); // Added await here
+      } else {
+        await CustomMail(context, tone, campaign, template); // Added await here
+      }
+
+      // Update campaign status to completed
+      await prisma.emailCampaign.update({
+        where: { id: campaign.id },
+        data: {
+          status: "completed"
+        }
+      });
+
+    } catch (error) {
+      console.error("Error in email processing:", error);
+      // Update campaign status to failed
+      await prisma.emailCampaign.update({
+        where: { id: campaign.id },
+        data: {
+          status: "failed"
+        }
+      });
+      throw error;
     }
-
-    // Update campaign status to completed
-
   } catch (error) {
-    // Update campaign status to failed
-
+    console.error("Campaign creation failed:", error);
+    throw error;
   }
 }
 
@@ -134,7 +152,7 @@ const CustomMail = async (
         // Validate email format
         if (!lead.email || !lead.email.includes('@')) {
           console.warn(`Invalid email format for lead ${lead.id}: ${lead.email}`);
-          await prisma.lead.update({
+          await prisma.emailLead.update({
             where: { id: lead.id },
             data: {
               status: "failed",
@@ -148,7 +166,7 @@ const CustomMail = async (
         }
 
         // Store the generated email content and subject
-        await prisma.lead.update({
+        await prisma.emailLead.update({
           where: { id: lead.id },
           data: {
             emailContent: personalizedContent,
@@ -174,7 +192,7 @@ const CustomMail = async (
         }
 
         // Update lead status
-        await prisma.lead.update({
+        await prisma.emailLead.update({
           where: { id: lead.id },
           data: {
             status: "sent",
@@ -188,7 +206,7 @@ const CustomMail = async (
         return true;
       } catch (error) {
         console.error(`Failed to send email to ${lead.email}:`, error);
-        await prisma.lead.update({
+        await prisma.emailLead.update({
           where: { id: lead.id },
           data: {
             status: "failed",
@@ -207,7 +225,7 @@ const CustomMail = async (
     const failedLeads = results.length - successfulLeads;
 
     // Update campaign with basic statistics
-    await prisma.campaign.update({
+    await prisma.emailCampaign.update({
       where: { id: campaign.id },
       data: {
         status: failedLeads === campaign.leads.length ? "failed" :
@@ -220,7 +238,7 @@ const CustomMail = async (
   } catch (error) {
     console.error("Campaign failed:", error);
     // If campaign generation fails, mark all leads as failed
-    await prisma.lead.updateMany({
+    await prisma.emailLead.updateMany({
       where: { campaignId: campaign.id },
       data: {
         status: "failed",
@@ -231,7 +249,7 @@ const CustomMail = async (
     });
 
     // Update campaign status to failed
-    await prisma.campaign.update({
+    await prisma.emailCampaign.update({
       where: { id: campaign.id },
       data: {
         status: "failed",
@@ -240,6 +258,7 @@ const CustomMail = async (
         failed: { set: campaign.leads.length }
       }
     });
+    throw error; // Re-throw the error to be caught by the calling function
   }
 };
 
@@ -297,7 +316,7 @@ const GenericMail = async (
           // Validate email format
           if (!lead.email || !lead.email.includes('@')) {
             console.warn(`Invalid email format for lead ${lead.id}: ${lead.email}`);
-            await prisma.lead.update({
+            await prisma.emailLead.update({
               where: { id: lead.id },
               data: {
                 status: "failed",
@@ -312,7 +331,7 @@ const GenericMail = async (
           }
 
           // Store the generated email content and subject
-          await prisma.lead.update({
+          await prisma.emailLead.update({
             where: { id: lead.id },
             data: {
               emailContent: emailContent,
@@ -338,7 +357,7 @@ const GenericMail = async (
           }
 
           // Update lead status
-          await prisma.lead.update({
+          await prisma.emailLead.update({
             where: { id: lead.id },
             data: {
               status: "sent",
@@ -353,7 +372,7 @@ const GenericMail = async (
           return true;
         } catch (error) {
           console.error(`Failed to send email to ${lead.email}:`, error);
-          await prisma.lead.update({
+          await prisma.emailLead.update({
             where: { id: lead.id },
             data: {
               status: "failed",
@@ -378,7 +397,7 @@ const GenericMail = async (
     }
 
     // Update campaign with basic statistics
-    await prisma.campaign.update({
+    await prisma.emailCampaign.update({
       where: { id: campaign.id },
       data: {
         status: failedLeads === campaign.leads.length ? "failed" :
@@ -391,7 +410,7 @@ const GenericMail = async (
   } catch (error) {
     console.error("Campaign failed:", error);
     // If campaign generation fails, mark all leads as failed
-    await prisma.lead.updateMany({
+    await prisma.emailLead.updateMany({
       where: { campaignId: campaign.id },
       data: {
         status: "failed",
@@ -402,7 +421,7 @@ const GenericMail = async (
     });
 
     // Update campaign status to failed
-    await prisma.campaign.update({
+    await prisma.emailCampaign.update({
       where: { id: campaign.id },
       data: {
         status: "failed",
@@ -411,5 +430,6 @@ const GenericMail = async (
         failed: { set: campaign.leads.length }
       }
     });
+    throw error; // Re-throw the error to be caught by the calling function
   }
 };

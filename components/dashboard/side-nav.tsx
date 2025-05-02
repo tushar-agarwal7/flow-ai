@@ -18,7 +18,8 @@ import {
   Settings,
   Zap,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Video
 } from "lucide-react";
 
 const sidebarNavItems = [
@@ -28,19 +29,25 @@ const sidebarNavItems = [
     icon: <LayoutDashboard className="mr-2 h-4 w-4" />,
   },
   {
-    title: "AI Photoshoot",
-    href: "/dashboard/photoshoot",
-    icon: <Image className="mr-2 h-4 w-4" />,
+    title: "AI VideoShoot",
+    href: "/dashboard/video",
+    icon: <Video className="mr-2 h-4 w-4" />,
     isNew: true
   },
   {
-    title: "Marketing Chat",
-    href: "/dashboard/chat",
-    icon: <MessageSquare className="mr-2 h-4 w-4" />,
+    title: "AI Photoshoot",
+    href: "/dashboard/photoshoot",
+    icon: <Image className="mr-2 h-4 w-4" />,
+    // isNew: true
   },
+  // {
+  //   title: "Marketing Chat",
+  //   href: "/dashboard/chat",
+  //   icon: <MessageSquare className="mr-2 h-4 w-4" />,
+  // },
   {
     title: "Voice Agent",
-    href: "/dashboard/voice",
+    href: "/dashboard/voice-agent",
     icon: <Phone className="mr-2 h-4 w-4" />,
   },
   {
@@ -53,16 +60,16 @@ const sidebarNavItems = [
     href: "/dashboard/email",
     icon: <Mail className="mr-2 h-4 w-4" />,
   },
-  {
-    title: "Analytics",
-    href: "/dashboard/analytics",
-    icon: <BarChart className="mr-2 h-4 w-4" />,
-  },
-  {
-    title: "Competition",
-    href: "/dashboard/competition",
-    icon: <Users className="mr-2 h-4 w-4" />,
-  },
+  // {
+  //   title: "Analytics",
+  //   href: "/dashboard/analytics",
+  //   icon: <BarChart className="mr-2 h-4 w-4" />,
+  // },
+  // {
+  //   title: "Competition",
+  //   href: "/dashboard/competition",
+  //   icon: <Users className="mr-2 h-4 w-4" />,
+  // },
   {
     title: "Settings",
     href: "/dashboard/settings",
@@ -95,7 +102,7 @@ export function SideNav() {
             >
               <Link
                 href={item.href}
-                className="relative block my-1"
+                className="relative block my-2"
               >
                 <Button
                   variant="ghost"
@@ -141,9 +148,9 @@ export function SideNav() {
       </div>
       
       <div className="mt-auto px-3 py-4">
-        <div className="rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] p-4 shadow-lg relative overflow-hidden group">
+        <div className="rounded-lg -bottom-30 bg-[#1a1a1a] border border-[#2a2a2a] p-4 shadow-lg relative overflow-hidden group">
           {/* Animated glow effect */}
-          <div className="absolute -inset-[50px] bg-[radial-gradient(circle_at_50%_120%,rgba(188,238,69,0.15),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div className="absolute  -inset-[50px] bg-[radial-gradient(circle_at_50%_120%,rgba(188,238,69,0.15),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
           
           <h4 className="font-medium text-sm mb-2 text-white">Upgrade to Pro</h4>
           <p className="text-xs text-gray-400 mb-3">

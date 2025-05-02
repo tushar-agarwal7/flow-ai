@@ -1,8 +1,7 @@
-// components/dashboard/content/content-details-form.tsx
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
+import { motion, useAnimation } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,13 @@ import {
   Upload,
   AlignLeft,
   Pencil,
-  Layout
+  Layout,
+  Terminal,
+  BrainCircuit,
+  Code,
+  Zap,
+  Hash,
+  ImageIcon
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -63,8 +68,8 @@ const toneOptions = [
     description: "Formal and authoritative tone",
     icon: <FileText className="h-4 w-4" />,
     example: "Our comprehensive solution optimizes operational efficiency...",
-    color: "text-blue-600",
-    bg: "bg-blue-50"
+    color: "text-[#bcee45]",
+    bg: "bg-[#232323]"
   },
   { 
     value: "conversational", 
@@ -72,8 +77,8 @@ const toneOptions = [
     description: "Friendly and approachable tone",
     icon: <Pencil className="h-4 w-4" />,
     example: "Hey there! Let's talk about how we can help you...",
-    color: "text-green-600",
-    bg: "bg-green-50"
+    color: "text-[#bcee45]",
+    bg: "bg-[#232323]"
   },
   { 
     value: "persuasive", 
@@ -81,8 +86,8 @@ const toneOptions = [
     description: "Compelling and action-oriented",
     icon: <Target className="h-4 w-4" />,
     example: "Don't miss this exclusive opportunity to transform your...",
-    color: "text-amber-600",
-    bg: "bg-amber-50"
+    color: "text-[#bcee45]",
+    bg: "bg-[#232323]"
   },
   { 
     value: "humorous", 
@@ -90,8 +95,8 @@ const toneOptions = [
     description: "Light-hearted and entertaining",
     icon: <Sparkles className="h-4 w-4" />,
     example: "Ready to make your competitors jealous? Here's how...",
-    color: "text-purple-600",
-    bg: "bg-purple-50"
+    color: "text-[#bcee45]",
+    bg: "bg-[#232323]"
   }
 ];
 
@@ -117,24 +122,40 @@ const lengthOptions = [
   }
 ];
 
-// Image style options
+// Image style options with specific visual styles
 const imageStyleOptions = [
-  { value: "modern", label: "Modern & Clean" },
-  { value: "vintage", label: "Vintage & Nostalgic" },
-  { value: "bold", label: "Bold & Vibrant" },
-  { value: "minimalist", label: "Minimalist" },
-  { value: "professional", label: "Professional & Corporate" },
-  { value: "playful", label: "Playful & Fun" }
+  { 
+    value: "modern", 
+    label: "Modern & Clean",
+    description: "Contemporary, minimalist aesthetic with clean lines",
+    preview: "https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop"
+  },
+  { 
+    value: "vibrant", 
+    label: "Vibrant & Colorful",
+    description: "Bold colors, high contrast, eye-catching design",
+    preview: "https://images.unsplash.com/photo-1549740425-5e9ed4d8cd34?q=80&w=2070&auto=format&fit=crop"
+  },
+  { 
+    value: "professional", 
+    label: "Professional & Corporate",
+    description: "Business-focused, polished and refined look",
+    preview: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop"
+  },
+  { 
+    value: "artistic", 
+    label: "Artistic & Creative",
+    description: "Unique, creative approach with artistic elements",
+    preview: "https://images.unsplash.com/photo-1501366062246-723b4d3e4eb6?q=80&w=1936&auto=format&fit=crop"
+  }
 ];
 
-// Background preview images
-const backgroundPreviewImages: Record<string, string> = {  
- "modern": "https://plus.unsplash.com/premium_photo-1673795753320-a9df2df4461e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8",
-  "vintage": "https://plus.unsplash.com/premium_photo-1682125731656-76a74c4b7395?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dmludGFnZXxlbnwwfHwwfHx8MA%3D%3D",
-  "bold": "https://plus.unsplash.com/premium_photo-1715628114135-516046d1ad06?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Ym9sZHxlbnwwfHwwfHx8MA%3D%3D",
-  "minimalist": "https://source.unsplash.com/random/1200x800/?minimalist,white",
-  "professional": "https://source.unsplash.com/random/300x200/?business,office",
-  "playful": "https://source.unsplash.com/random/300x200/?fun,colorful"
+// Content type specific prompts
+const contentTypePrompts: Record<string, string> = {
+  "instagram": "Create an engaging Instagram post about...",
+  "linkedin": "Write a professional LinkedIn update about...",
+  "twitter": "Craft an engaging tweet about...",
+  "blog-post": "Write a blog post about..."
 };
 
 export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsFormProps) {
@@ -145,16 +166,31 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
     length: "medium",
     keywords: "",
     audience: "",
-    includeImage: false,
+    includeImage: true,
     imageStyle: "modern",
     imagePrompt: "",
-    // New fields
-    backgroundType: "preset",
-    customBackgroundUrl: "",
-    textColor: "#ffffff",
-    fontSize: 36,
-    layoutOption: "center"
+    visualElements: [],
+    colorScheme: "brand",
+    layoutOption: "balanced"
   });
+
+  // Glowing animation for elements
+  const glowControls = useAnimation();
+  const glowRef = useRef<HTMLDivElement>(null);
+  
+  // Start the glow animation when component mounts
+  useEffect(() => {
+    const animateGlow = async () => {
+      while (true) {
+        await glowControls.start({
+          opacity: [0.3, 0.5, 0.3],
+          transition: { duration: 3, ease: "easeInOut" }
+        });
+      }
+    };
+    
+    animateGlow();
+  }, [glowControls]);
 
   const getContentTypeLabel = (type: string) => {
     switch (type) {
@@ -166,14 +202,6 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
         return "LinkedIn Post";
       case "twitter":
         return "Twitter Post";
-      case "facebook":
-        return "Facebook Post";
-      case "email":
-        return "Email Campaign";
-      case "product-description":
-        return "Product Description";
-      case "ad-copy":
-        return "Ad Copy";
       default:
         return type;
     }
@@ -182,21 +210,13 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
   const getPlaceholderText = () => {
     switch (contentType) {
       case "blog-post":
-        return "How to Improve Customer Retention";
+        return "How to improve customer retention and boost loyalty";
       case "instagram":
-        return "New Product Launch - Summer Collection";
+        return "Introducing our new summer collection with eco-friendly materials";
       case "linkedin":
-        return "Industry Insights - Future of Remote Work";
+        return "Announcing our company's innovative approach to remote work";
       case "twitter":
-        return "Quick Tip for Small Business Owners";
-      case "facebook":
-        return "Customer Success Story - How we helped XYZ";
-      case "email":
-        return "Special Offer for Loyal Customers";
-      case "product-description":
-        return "Premium Wireless Headphones";
-      case "ad-copy":
-        return "Limited Time Offer - 30% Off All Products";
+        return "Excited to share our latest product feature that solves a common problem";
       default:
         return "Enter your content topic";
     }
@@ -225,8 +245,40 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
-    onSubmit(formData);
+    
+    // Automatically generate image prompt if not provided
+    let updatedFormData = { ...formData };
+    if (formData.includeImage && !formData.imagePrompt.trim()) {
+      updatedFormData.imagePrompt = `${formData.imageStyle} style image related to: ${formData.topic}`;
+    }
+    
+    onSubmit(updatedFormData);
+  };
+
+  // Generate image prompt based on content details
+  const generateImagePrompt = () => {
+    if (!formData.topic) return "";
+    
+    let promptBase = "";
+    
+    switch (contentType) {
+      case "instagram":
+        promptBase = `Create a visually striking ${formData.imageStyle} style image for Instagram featuring: ${formData.topic}`;
+        break;
+      case "linkedin":
+        promptBase = `Design a professional ${formData.imageStyle} style image suitable for LinkedIn about: ${formData.topic}`;
+        break;
+      case "twitter":
+        promptBase = `Generate an attention-grabbing ${formData.imageStyle} style image for Twitter related to: ${formData.topic}`;
+        break;
+      case "blog-post":
+        promptBase = `Create a high-quality header image in ${formData.imageStyle} style for a blog post about: ${formData.topic}`;
+        break;
+      default:
+        promptBase = `Create a ${formData.imageStyle} style image related to: ${formData.topic}`;
+    }
+    
+    setFormData(prev => ({ ...prev, imagePrompt: promptBase }));
   };
 
   return (
@@ -234,15 +286,29 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
       variants={containerVariants}
       initial="hidden"
       animate="visible"
+      className="relative"
     >
+      {/* Animated glow spots */}
+      <motion.div 
+        ref={glowRef}
+        animate={glowControls}
+        className="absolute top-40 -left-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30 pointer-events-none"
+      ></motion.div>
+      
       <form onSubmit={handleSubmit}>
         <Tabs defaultValue="content" value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
-          <TabsList className="grid grid-cols-2">
-            <TabsTrigger value="content" className="flex items-center">
+          <TabsList className="bg-[#232323] p-1 rounded-lg border border-[#323232]">
+            <TabsTrigger 
+              value="content" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400 flex items-center"
+            >
               <AlignLeft className="mr-2 h-4 w-4" />
               Content Details
             </TabsTrigger>
-            <TabsTrigger value="visuals" className="flex items-center">
+            <TabsTrigger 
+              value="visuals" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400 flex items-center"
+            >
               <Camera className="mr-2 h-4 w-4" />
               Visual Elements
             </TabsTrigger>
@@ -257,39 +323,50 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
             animate="visible"
           >
             <motion.div variants={itemVariants}>
-              <Card className="border border-blue-100 bg-blue-50/50 mb-4">
-                <CardContent className="pt-4 pb-3 px-4">
-                  <div className="flex items-center gap-2 text-sm text-blue-700">
-                    <Sparkles className="h-4 w-4" />
-                    <span>Creating a <strong>{getContentTypeLabel(contentType)}</strong></span>
+              <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/50 to-[#161616]/50 backdrop-blur-sm hover:shadow-lg hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative mb-6">
+                <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 text-sm text-[#bcee45]">
+                    <BrainCircuit className="h-4 w-4" />
+                    <span>Creating a <strong>{getContentTypeLabel(contentType)}</strong> with AI assistance</span>
                   </div>
                 </CardContent>
               </Card>
               
               <div className="space-y-2">
-                <Label htmlFor="topic">What's your topic or main idea?</Label>
+                <Label htmlFor="topic" className="text-gray-300 flex items-center">
+                  <Zap className="mr-2 h-4 w-4 text-[#bcee45]" />
+                  What's your topic or main idea?
+                </Label>
                 <Textarea
                   id="topic"
                   name="topic"
                   placeholder={getPlaceholderText()}
                   value={formData.topic}
                   onChange={handleChange}
-                  className="min-h-24 transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                  className="min-h-24 bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30 placeholder:text-gray-500"
                   required
                 />
+                <div className="mt-1 text-xs text-gray-500 flex items-center">
+                  <Code className="h-3 w-3 mr-1" />
+                  <span>Be specific and descriptive for better results</span>
+                </div>
               </div>
             </motion.div>
             
             <motion.div variants={itemVariants} className="space-y-2">
-              <Label>Tone of voice</Label>
+              <Label className="text-gray-300 flex items-center">
+                <Pencil className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Tone of voice
+              </Label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {toneOptions.map((tone) => (
                   <div
                     key={tone.value}
                     className={`border rounded-lg p-3 cursor-pointer transition-all ${
                       formData.tone === tone.value 
-                        ? `${tone.bg} border-blue-600 ring-1 ring-blue-300`
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? 'border-[#bcee45]/40 bg-[#bcee45]/5'
+                        : 'border-[#323232] hover:border-[#bcee45]/20 bg-[#232323]/50'
                     }`}
                     onClick={() => handleToneChange(tone.value)}
                   >
@@ -298,11 +375,11 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
                         {tone.icon}
                       </div>
                       <div>
-                        <div className="font-medium">{tone.label}</div>
-                        <div className="text-xs text-gray-500">{tone.description}</div>
+                        <div className="font-medium text-white">{tone.label}</div>
+                        <div className="text-xs text-gray-400">{tone.description}</div>
                       </div>
                     </div>
-                    <div className={`mt-2 text-xs italic pl-2 border-l-2 border-blue-300`}>
+                    <div className={`mt-2 text-xs italic pl-2 border-l-2 border-[#bcee45]/30 text-gray-300`}>
                       "{tone.example}"
                     </div>
                   </div>
@@ -311,7 +388,10 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-2">
-              <Label>Content Length</Label>
+              <Label className="text-gray-300 flex items-center">
+                <AlignLeft className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Content Length
+              </Label>
               <RadioGroup 
                 value={formData.length} 
                 onValueChange={handleLengthChange}
@@ -323,8 +403,8 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
                       htmlFor={`length-${option.value}`}
                       className={`flex flex-col items-center p-3 border rounded-lg cursor-pointer transition-all ${
                         formData.length === option.value
-                          ? 'bg-purple-50 border-purple-200 ring-1 ring-purple-300'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'bg-[#bcee45]/5 border-[#bcee45]/40'
+                          : 'border-[#323232] hover:border-[#bcee45]/20 bg-[#232323]/50'
                       }`}
                     >
                       <RadioGroupItem 
@@ -332,9 +412,9 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
                         value={option.value} 
                         className="sr-only"
                       />
-                      <span className="font-medium">{option.label}</span>
-                      <span className="text-xs text-gray-500 text-center">{option.description}</span>
-                      <span className="text-xs text-purple-600 mt-1">{option.wordCount}</span>
+                      <span className="font-medium text-white">{option.label}</span>
+                      <span className="text-xs text-gray-400 text-center">{option.description}</span>
+                      <span className="text-xs text-[#bcee45] mt-1">{option.wordCount}</span>
                     </Label>
                   </div>
                 ))}
@@ -342,32 +422,40 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-2">
-              <Label htmlFor="keywords">Keywords (optional)</Label>
+              <Label htmlFor="keywords" className="text-gray-300 flex items-center">
+                <Hash className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Keywords (optional)
+              </Label>
               <Input
                 id="keywords"
                 name="keywords"
                 placeholder="Enter keywords separated by commas"
                 value={formData.keywords}
                 onChange={handleChange}
-                className="transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                className="bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30 placeholder:text-gray-500"
               />
-              <p className="text-xs text-gray-500">
-                Add keywords you want to include in your content
+              <p className="text-xs text-gray-500 flex items-center">
+                <Sparkles className="h-3 w-3 mr-1" />
+                <span>Add keywords you want to include in your content</span>
               </p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-2">
-              <Label htmlFor="audience">Target Audience (optional)</Label>
+              <Label htmlFor="audience" className="text-gray-300 flex items-center">
+                <Users className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Target Audience (optional)
+              </Label>
               <Input
                 id="audience"
                 name="audience"
                 placeholder="e.g., Small business owners, Tech professionals"
                 value={formData.audience}
                 onChange={handleChange}
-                className="transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                className="bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30 placeholder:text-gray-500"
               />
-              <p className="text-xs text-gray-500">
-                Who is this content intended for?
+              <p className="text-xs text-gray-500 flex items-center">
+                <Target className="h-3 w-3 mr-1" />
+                <span>Who is this content intended for?</span>
               </p>
             </motion.div>
             
@@ -375,9 +463,13 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
               <Button
                 type="button"
                 onClick={() => setActiveTab("visuals")}
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600"
+                className="w-full bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
               >
-                Next: Visual Elements
+                <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                <span className="relative z-10 flex items-center">
+                  Next: Visual Elements
+                  <Camera className="ml-2 h-4 w-4" />
+                </span>
               </Button>
             </motion.div>
           </motion.div>
@@ -392,38 +484,51 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
           >
             <motion.div variants={itemVariants} className="flex items-center justify-between">
               <div className="flex flex-col">
-                <Label htmlFor="include-image" className="mb-1">Include an Image</Label>
-                <span className="text-sm text-gray-500">
-                  Generate an AI image for your content
-                </span>
-              </div>
+                <Label htmlFor="include-image" className="mb-1 text-gray-300 flex items-center">
+                <ImageIcon className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Include an Image
+              </Label>
+              <span className="text-sm text-gray-400">
+                Generate an AI image for your content
+              </span>
               <Switch
                 id="include-image"
                 checked={formData.includeImage}
                 onCheckedChange={handleSwitchChange}
+                className="data-[state=checked]:bg-[#bcee45]"
               />
+              </div>
             </motion.div>
 
             {formData.includeImage && (
               <>
-                <motion.div variants={itemVariants} className="space-y-2">
-                  <Label>Image Style</Label>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <motion.div variants={itemVariants} className="space-y-4">
+                  <Label className="text-gray-300 flex items-center">
+                    <Palette className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Image Style
+                  </Label>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {imageStyleOptions.map((style) => (
                       <div
                         key={style.value}
-                        className={`border rounded-lg p-3 cursor-pointer transition-all ${
+                        className={`cursor-pointer relative overflow-hidden rounded-lg ${
                           formData.imageStyle === style.value 
-                            ? 'bg-purple-50 border-purple-200 ring-1 ring-purple-300'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'ring-2 ring-[#bcee45] ring-opacity-50'
+                            : 'ring-1 ring-[#323232] hover:ring-[#bcee45]/30'
                         }`}
                         onClick={() => handleImageStyleChange(style.value)}
                       >
-                        <div className="text-center">
-                          <Palette className={`mx-auto h-5 w-5 mb-1 ${
-                            formData.imageStyle === style.value ? 'text-purple-600' : 'text-gray-400'
-                          }`} />
-                          <div className="font-medium text-sm">{style.label}</div>
+                        <div className="aspect-[4/3] relative">
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#161616] to-transparent z-10"></div>
+                          <img 
+                            src={style.preview} 
+                            alt={style.label} 
+                            className="object-cover w-full h-full"
+                          />
+                          <div className="absolute bottom-0 left-0 right-0 p-3 z-20">
+                            <div className="font-medium text-white text-sm">{style.label}</div>
+                            <div className="text-xs text-gray-300 line-clamp-1">{style.description}</div>
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -431,149 +536,89 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
                 </motion.div>
 
                 <motion.div variants={itemVariants} className="space-y-2">
-                  <Label>Background Options</Label>
-                  <Tabs defaultValue="preset">
-                    <TabsList>
-                      <TabsTrigger 
-                        value="preset" 
-                        onClick={() => setFormData(prev => ({ ...prev, backgroundType: "preset" }))}
-                      >
-                        <Layout className="mr-2 h-4 w-4" />
-                        Preset Backgrounds
-                      </TabsTrigger>
-                      <TabsTrigger 
-                        value="custom" 
-                        onClick={() => setFormData(prev => ({ ...prev, backgroundType: "custom" }))}
-                      >
-                        <Upload className="mr-2 h-4 w-4" />
-                        Custom Background
-                      </TabsTrigger>
-                    </TabsList>
-                    
-                    <TabsContent value="preset">
-                      <div className="grid grid-cols-3 gap-2 mt-2">
-                        {Object.entries(backgroundPreviewImages).map(([style, imageUrl]) => (
-                          <div 
-                            key={style}
-                            className={`relative aspect-video rounded-md overflow-hidden border-2 cursor-pointer ${
-                              formData.imageStyle === style ? "border-purple-500" : "border-transparent"
-                            }`}
-                            onClick={() => handleImageStyleChange(style)}
-                          >
-                            <img 
-                              src={imageUrl} 
-                              alt={style}
-                              className="object-cover w-full h-full"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-br from-gray-500/20 to-gray-900/60" />
-                            <div className="absolute bottom-2 left-2 text-white text-xs font-medium">
-                              {style.charAt(0).toUpperCase() + style.slice(1)}
-                            </div>
-                          </div>
-                        ))}
+                  <div className="flex justify-between">
+                    <Label htmlFor="imagePrompt" className="text-gray-300 flex items-center">
+                      <Terminal className="mr-2 h-4 w-4 text-[#bcee45]" />
+                      Image Description
+                    </Label>
+                    <Button 
+                      type="button" 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={generateImagePrompt}
+                      className="text-xs text-[#bcee45] hover:bg-[#232323] border-none"
+                    >
+                      <Sparkles className="h-3 w-3 mr-1" />
+                      Auto-generate
+                    </Button>
+                  </div>
+                  <Textarea
+                    id="imagePrompt"
+                    name="imagePrompt"
+                    placeholder="Describe what you want in the image with specific details for best results"
+                    value={formData.imagePrompt}
+                    onChange={handleChange}
+                    className="min-h-24 bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30 placeholder:text-gray-500"
+                  />
+                  <div className="p-3 bg-[#232323]/80 rounded-lg border border-[#323232] relative overflow-hidden group">
+                    <div className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#bcee45]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div className="flex items-start gap-3">
+                      <BrainCircuit className="h-4 w-4 text-[#bcee45] mt-1" />
+                      <div>
+                        <p className="text-xs text-gray-300 mb-1">Image Generation Tips</p>
+                        <ul className="text-xs text-gray-400 list-disc pl-4 space-y-1">
+                          <li>Be specific about subject, style, lighting, and mood</li>
+                          <li>Include details about composition and perspective</li>
+                          <li>Specify colors and visual elements you want to include</li>
+                          <li>For content-specific images, describe how it relates to your topic</li>
+                        </ul>
                       </div>
-                    </TabsContent>
-                    
-                    <TabsContent value="custom">
-                      <div className="space-y-2 mt-2">
-                        <Label htmlFor="customBackgroundUrl">Background Image URL</Label>
-                        <Input
-                          id="customBackgroundUrl"
-                          name="customBackgroundUrl"
-                          placeholder="https://example.com/image.jpg"
-                          value={formData.customBackgroundUrl}
-                          onChange={handleChange}
-                          className="transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                        />
-                        <p className="text-xs text-gray-500">
-                          Enter the URL of an image to use as your background
-                        </p>
-                      </div>
-                    </TabsContent>
-                  </Tabs>
-                </motion.div>
-
-                <motion.div variants={itemVariants} className="space-y-2">
-                  <Label>Text Styling</Label>
-                  <div className="space-y-4">
-                    <div>
-                      <div className="flex justify-between mb-1">
-                        <Label htmlFor="font-size">Font Size</Label>
-                        <span className="text-xs text-gray-500">{formData.fontSize}px</span>
-                      </div>
-                      <Slider
-                        id="font-size"
-                        min={16}
-                        max={72}
-                        step={1}
-                        value={[formData.fontSize]}
-                        onValueChange={(values) => {
-                          setFormData(prev => ({
-                            ...prev,
-                            fontSize: values[0]
-                          }));
-                        }}
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="textColor" className="mb-1">Text Color</Label>
-                      <div className="flex items-center gap-2">
-                        <div 
-                          className="w-8 h-8 rounded-full border"
-                          style={{ backgroundColor: formData.textColor }}
-                        />
-                        <Input
-                          id="textColor"
-                          name="textColor"
-                          type="text"
-                          value={formData.textColor}
-                          onChange={handleChange}
-                          placeholder="#ffffff"
-                          className="transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                        />
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="layout-option" className="mb-1">Text Layout</Label>
-                      <Select
-                        value={formData.layoutOption} 
-                        onValueChange={(value) => {
-                          setFormData(prev => ({
-                            ...prev,
-                            layoutOption: value
-                          }));
-                        }}
-                      >
-                        <SelectTrigger id="layout-option">
-                          <SelectValue placeholder="Select a layout" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="center">Centered</SelectItem>
-                          <SelectItem value="left">Left Aligned</SelectItem>
-                          <SelectItem value="right">Right Aligned</SelectItem>
-                          <SelectItem value="top">Top Banner</SelectItem>
-                          <SelectItem value="bottom">Bottom Banner</SelectItem>
-                        </SelectContent>
-                      </Select>
                     </div>
                   </div>
                 </motion.div>
 
                 <motion.div variants={itemVariants} className="space-y-2">
-                  <Label htmlFor="imagePrompt">Image Description (optional)</Label>
-                  <Textarea
-                    id="imagePrompt"
-                    name="imagePrompt"
-                    placeholder="Describe what you want in the image"
-                    value={formData.imagePrompt}
-                    onChange={handleChange}
-                    className="min-h-24 transition-all focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                  />
-                  <p className="text-xs text-gray-500">
-                    Be specific about what you want to see in the image. If left empty, we'll generate something based on your content topic.
-                  </p>
+                  <Label className="text-gray-300 flex items-center">
+                    <Layout className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Image Layout
+                  </Label>
+                  <Select
+                    value={formData.layoutOption}
+                    onValueChange={(value) => setFormData(prev => ({ ...prev, layoutOption: value }))}
+                  >
+                    <SelectTrigger className="bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30">
+                      <SelectValue placeholder="Select layout style" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#1a1a1a] border-[#323232] text-gray-300">
+                      <SelectItem value="balanced">Balanced (Default)</SelectItem>
+                      <SelectItem value="centered">Text Centered</SelectItem>
+                      <SelectItem value="left-aligned">Left Aligned Text</SelectItem>
+                      <SelectItem value="minimalist">Minimalist</SelectItem>
+                      <SelectItem value="impactful">Bold & Impactful</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </motion.div>
+
+                <motion.div variants={itemVariants} className="space-y-2">
+                  <Label className="text-gray-300 flex items-center">
+                    <Palette className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Color Scheme
+                  </Label>
+                  <Select
+                    value={formData.colorScheme}
+                    onValueChange={(value) => setFormData(prev => ({ ...prev, colorScheme: value }))}
+                  >
+                    <SelectTrigger className="bg-[#232323] border-[#323232] text-gray-300 focus:ring-offset-0 focus:ring-0 focus:ring-offset-transparent focus:border-[#bcee45]/30">
+                      <SelectValue placeholder="Select color scheme" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#1a1a1a] border-[#323232] text-gray-300">
+                      <SelectItem value="brand">Brand Colors</SelectItem>
+                      <SelectItem value="dark">Dark & Moody</SelectItem>
+                      <SelectItem value="light">Light & Airy</SelectItem>
+                      <SelectItem value="vibrant">Vibrant & Colorful</SelectItem>
+                      <SelectItem value="monochrome">Monochromatic</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </motion.div>
               </>
             )}
@@ -583,15 +628,19 @@ export function ContentDetailsForm({ contentType, onSubmit }: ContentDetailsForm
                 type="button"
                 variant="outline"
                 onClick={() => setActiveTab("content")}
-                className="sm:flex-1"
+                className="sm:flex-1 border-[#323232] text-gray-300 hover:bg-[#232323] hover:text-[#bcee45] hover:border-[#bcee45]/30"
               >
                 Back to Content Details
               </Button>
               <Button
                 type="submit"
-                className="sm:flex-1 bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600"
+                className="sm:flex-1 bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
               >
-                Generate Content
+                <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                <span className="relative z-10 flex items-center">
+                  Generate Content
+                  <Sparkles className="ml-2 h-4 w-4" />
+                </span>
               </Button>
             </motion.div>
           </motion.div>

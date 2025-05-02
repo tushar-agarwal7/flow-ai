@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { motion } from "framer-motion";
-import { toast } from "react-hot-toast";
+import { motion, useAnimation } from "framer-motion";
+import { toast } from "sonner";
+import { Terminal, Zap, Code, Layout, Sparkles, CheckCircle2 } from "lucide-react";
 
 export interface Template {
   id: string;
   name: string;
   description: string;
   preview: string;
+  icon: React.ReactNode;
+  iconBg: string;
 }
 
 export const templates: Template[] = [
@@ -17,6 +20,8 @@ export const templates: Template[] = [
     id: "minimal",
     name: "Minimal Business Email",
     description: "Clean and professional template for business communications",
+    icon: <Code className="h-5 w-5 text-[#161616]" />,
+    iconBg: "bg-gradient-to-br from-[#bcee45] to-[#9bc42c]",
     preview: `<!DOCTYPE html>
 <html>
 <head>
@@ -62,6 +67,8 @@ export const templates: Template[] = [
     id: "colorful",
     name: "Colorful Announcement Email",
     description: "Vibrant template for announcements and promotions",
+    icon: <Sparkles className="h-5 w-5 text-[#161616]" />,
+    iconBg: "bg-gradient-to-br from-[#bcee45] to-[#9bc42c]",
     preview: `<!DOCTYPE html>
 <html>
 <head>
@@ -106,6 +113,8 @@ export const templates: Template[] = [
     id: "newsletter",
     name: "Modern Newsletter Email",
     description: "Contemporary template for newsletters and updates",
+    icon: <Layout className="h-5 w-5 text-[#161616]" />,
+    iconBg: "bg-gradient-to-br from-[#bcee45] to-[#9bc42c]",
     preview: `<!DOCTYPE html>
 <html>
 <head>
@@ -155,6 +164,10 @@ interface EmailTemplatesProps {
 export function EmailTemplates({ onTemplateSelect }: EmailTemplatesProps) {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
 
+  // Ref for glowing border animation
+  const glowRef = useRef<HTMLDivElement>(null);
+  const glowControls = useAnimation();
+
   // Load selected template from localStorage on component mount
   useEffect(() => {
     const savedTemplate = localStorage.getItem('selectedEmailTemplate');
@@ -165,7 +178,19 @@ export function EmailTemplates({ onTemplateSelect }: EmailTemplatesProps) {
         onTemplateSelect(template.preview);
       }
     }
-  }, [onTemplateSelect]);
+    
+    // Animate the glow effect
+    const animateGlow = async () => {
+      while (true) {
+        await glowControls.start({
+          opacity: [0.3, 0.5, 0.3],
+          transition: { duration: 3, ease: "easeInOut" }
+        });
+      }
+    };
+    
+    animateGlow();
+  }, [onTemplateSelect, glowControls]);
 
   const handleTemplateSelect = (templateId: string) => {
     const template = templates.find(t => t.id === templateId);
@@ -174,37 +199,88 @@ export function EmailTemplates({ onTemplateSelect }: EmailTemplatesProps) {
       onTemplateSelect(template.preview);
       // Save selected template to localStorage
       localStorage.setItem('selectedEmailTemplate', templateId);
-      toast.success(`Selected ${template.name} template`);
+      toast.success(`Selected ${template.name} template`, {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {templates.map((template) => (
+    <div className="space-y-6 relative">
+      {/* Animated glow spots */}
+      <motion.div 
+        ref={glowRef}
+        animate={glowControls}
+        className="absolute top-40 left-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30 pointer-events-none"
+      ></motion.div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
+        {templates.map((template, index) => (
           <motion.div
             key={template.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.3, delay: index * 0.1 }}
+            className="col-span-1"
           >
-            <Card
-              className={`cursor-pointer transition-all ${
+            <Card 
+              className={`cursor-pointer transition-all border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 rounded-xl overflow-hidden group relative ${
                 selectedTemplate === template.id
-                  ? 'border-primary shadow-lg'
-                  : 'border-gray-100 hover:border-purple-200 hover:shadow-md'
+                  ? 'border-[#bcee45]/40 shadow-[#bcee45]/10 shadow-lg'
+                  : 'border-[#323232] hover:border-[#bcee45]/20'
               }`}
               onClick={() => handleTemplateSelect(template.id)}
             >
-              <CardHeader>
-                <CardTitle className="text-lg">{template.name}</CardTitle>
-                <p className="text-sm text-muted-foreground">{template.description}</p>
+              {/* Glowing border effect on hover */}
+              <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+              
+              {/* Animated corner piece */}
+              <div className="absolute top-0 right-0 w-6 h-6 overflow-hidden">
+                <div className="absolute top-0 right-0 w-12 h-1 bg-[#bcee45] rotate-45 transform origin-bottom-right opacity-30"></div>
+              </div>
+              
+              <CardHeader className="pb-2 relative z-10">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-md font-medium text-gray-300 group-hover:text-white transition-colors">
+                    {template.name}
+                  </CardTitle>
+                  <div className={`rounded-md p-2 ${template.iconBg} group-hover:shadow-lg group-hover:shadow-[#bcee45]/20 transition-all`}>
+                    {template.icon}
+                  </div>
+                </div>
+                <p className="text-sm text-gray-400">{template.description}</p>
               </CardHeader>
-              <CardContent>
+              <CardContent className="relative z-10">
                 <div
-                  className="h-40 overflow-hidden rounded-lg border border-gray-200"
-                  dangerouslySetInnerHTML={{ __html: template.preview }}
-                />
+                  className="h-40 overflow-hidden rounded-lg border border-[#323232] bg-white/10 relative"
+                >
+                  <div className="absolute inset-0 p-1">
+                    <iframe
+                      srcDoc={template.preview}
+                      title={template.name}
+                      className="w-full h-full bg-white opacity-30"
+                      style={{ pointerEvents: "none" }}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="bg-[#232323]/80 px-2 py-1 rounded text-xs text-[#bcee45]">
+                        Preview
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {selectedTemplate === template.id && (
+                  <div className="mt-2 flex justify-center">
+                    <span className="flex items-center text-xs text-[#bcee45]">
+                      <CheckCircle2 className="h-3 w-3 mr-1" />
+                      Selected
+                    </span>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </motion.div>
@@ -216,18 +292,41 @@ export function EmailTemplates({ onTemplateSelect }: EmailTemplatesProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
+          className="relative z-10"
         >
-          <Card className="border-gray-100">
+          <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+            {/* Top illuminated border */}
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+            
             <CardHeader>
-              <CardTitle>Template Preview</CardTitle>
+              <CardTitle className="text-white flex items-center">
+                <Terminal className="mr-2 h-4 w-4 text-[#bcee45]" />
+                Template Preview
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div
-                className="h-[500px] overflow-auto rounded-lg border border-gray-200"
-                dangerouslySetInnerHTML={{
-                  __html: templates.find(t => t.id === selectedTemplate)?.preview || ''
-                }}
-              />
+                className="h-[500px] overflow-auto rounded-lg border border-[#323232] bg-white/10 relative"
+              >
+                <iframe
+                  srcDoc={templates.find(t => t.id === selectedTemplate)?.preview || ''}
+                  title="Template Preview"
+                  className="w-full h-full bg-white"
+                  style={{ pointerEvents: "none" }}
+                />
+              </div>
+              <div className="mt-4 p-4 bg-[#232323]/80 rounded-lg border border-[#323232] relative overflow-hidden group">
+                <div className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#bcee45]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="flex items-start gap-3">
+                  <Code className="h-4 w-4 text-[#bcee45] mt-1" />
+                  <div>
+                    <p className="text-sm text-gray-300 mb-1">Template Customization</p>
+                    <p className="text-xs text-gray-400">
+                      This template will be automatically customized with your campaign content and recipient details when sent.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </motion.div>

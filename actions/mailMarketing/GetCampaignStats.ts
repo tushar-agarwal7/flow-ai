@@ -7,7 +7,7 @@ export async function getActiveCampaigns() {
   const user = await getSessionUser();
   if (!user) throw new Error("Unauthorized");
 
-  return await prisma.campaign.count({
+  return await prisma.emailCampaign.count({
     where: {
       userId: user.id,
       status: "sending"
@@ -33,7 +33,7 @@ export async function getRecentCampaigns() {
   const user = await getSessionUser();
   if (!user) throw new Error("Unauthorized");
 
-  return await prisma.campaign.findMany({
+  return await prisma.emailCampaign.findMany({
     where: {
       userId: user.id
     },

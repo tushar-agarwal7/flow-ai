@@ -33,6 +33,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 interface DashboardStat {
   title: string;
@@ -92,6 +93,8 @@ export default function DashboardPage() {
   const [topContent, setTopContent] = useState<TopContentItem[]>([]);
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   
+
+  const router=useRouter()
   // Ref for glowing border animation
   const glowRef = useRef<HTMLDivElement>(null);
   const glowControls = useAnimation();
@@ -430,7 +433,9 @@ export default function DashboardPage() {
                 <SelectItem value="yearly">Last 12 months</SelectItem>
               </SelectContent>
             </Select>
-            <Button className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group h-9">
+            <Button onClick={()=>{
+              router.push("/dashboard/photoshoot")
+            }} className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group h-9">
               <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
               <Plus className="mr-2 h-4 w-4 relative z-10" />
               <span className="relative z-10">New Project</span>
@@ -508,7 +513,7 @@ export default function DashboardPage() {
         </div>
         
         {/* Performance Charts */}
-        <div className="grid gap-6 md:grid-cols-7">
+        <div className="grid gap-6 md:grid-cols-1">
           <motion.div 
             className="col-span-full md:col-span-4"
             initial={{ opacity: 0, y: 20 }}
@@ -536,13 +541,13 @@ export default function DashboardPage() {
                     className="w-full sm:w-auto"
                   >
                     <TabsList className="grid w-full grid-cols-3 bg-[#232323] p-1">
-                      <TabsTrigger value="views" className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
+                      <TabsTrigger value="views" className="text-white data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
                         Views
                       </TabsTrigger>
-                      <TabsTrigger value="engagement" className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
+                      <TabsTrigger value="engagement" className="text-white data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
                         Engagement
                       </TabsTrigger>
-                      <TabsTrigger value="conversion" className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
+                      <TabsTrigger value="conversion" className="text-white data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616]">
                         Conversion
                       </TabsTrigger>
                     </TabsList>
@@ -623,105 +628,7 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
           </motion.div>
-          
-          <motion.div 
-            className="col-span-full md:col-span-3"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.6 }}
-          >
-            <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 h-full overflow-hidden relative group">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
-              
-              <CardHeader>
-                <div className="flex justify-between items-center">
-                  <div>
-                    <CardTitle className="text-white flex items-center">
-                      <LayoutGrid className="h-4 w-4 mr-2 text-[#bcee45]" />
-                      Content Analysis
-                    </CardTitle>
-                    <CardDescription className="text-gray-400">
-                      Distribution by type
-                    </CardDescription>
-                  </div>
-                  <Select value={contentType} onValueChange={setContentType}>
-                  <SelectTrigger className="w-[130px] bg-[#232323] border-[#323232] text-gray-300 h-9">
-                      <SelectValue placeholder="Content Type" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-[#1a1a1a] border-[#323232] text-gray-300">
-                      <SelectItem value="all">All Types</SelectItem>
-                      <SelectItem value="blog">Blog Posts</SelectItem>
-                      <SelectItem value="social">Social Media</SelectItem>
-                      <SelectItem value="email">Email</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {isLoadingDistribution ? (
-                  <div className="h-[240px] flex items-center justify-center">
-                    <RefreshCw className="h-8 w-8 animate-spin text-gray-600" />
-                  </div>
-                ) : contentDistribution.length > 0 ? (
-                  <div className="h-[240px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RadialBarChart 
-                        cx="50%" 
-                        cy="50%" 
-                        innerRadius="25%" 
-                        outerRadius="85%" 
-                        barSize={15} 
-                        data={contentDistribution}
-                      >
-                        <RadialBar
-                          minAngle={15}
-                          background
-                          clockWise
-                          dataKey="value"
-                          cornerRadius={10}
-                        />
-                        <Tooltip
-                          formatter={(value, name) => [`${value} posts`, name]}
-                          contentStyle={{ 
-                            background: 'rgba(26, 26, 26, 0.9)', 
-                            border: '1px solid #323232',
-                            borderRadius: '6px',
-                            color: '#e5e7eb',
-                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)'
-                          }}
-                          itemStyle={{ color: '#e5e7eb' }}
-                          labelStyle={{ color: '#e5e7eb' }}
-                        />
-                        <Legend 
-                          iconSize={10} 
-                          layout="vertical" 
-                          verticalAlign="middle" 
-                          align="right"
-                          wrapperStyle={{ fontSize: '12px', color: '#9ca3af' }}
-                        />
-                      </RadialBarChart>
-                    </ResponsiveContainer>
-                  </div>
-                ) : (
-                  <div className="h-[240px] flex items-center justify-center flex-col">
-                    <p className="text-gray-500">No content available</p>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="mt-4 border-[#323232] text-gray-400 hover:bg-[#232323]"
-                      onClick={() => {
-                        setContentType('all');
-                        fetchContentDistribution();
-                      }}
-                    >
-                      <Plus className="h-4 w-4 mr-2" />
-                      Create Content
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </motion.div>
+        
         </div>
         
         <div className="grid gap-6 md:grid-cols-2">
@@ -744,10 +651,7 @@ export default function DashboardPage() {
                       Highest engagement assets
                     </CardDescription>
                   </div>
-                  <Button variant="outline" size="sm" className="border-[#323232] text-gray-400 hover:bg-[#232323] h-9">
-                    <Filter className="h-4 w-4 mr-2" />
-                    Filter
-                  </Button>
+                  
                 </div>
               </CardHeader>
               <CardContent>
@@ -802,7 +706,7 @@ export default function DashboardPage() {
                 ) : (
                   <div className="flex flex-col items-center justify-center py-8">
                     <p className="text-gray-500 mb-4">No content available yet</p>
-                    <Link href="/dashboard/content">
+                    <Link href="/dashboard/video">
                       <Button size="sm" className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium">
                         <Plus className="h-4 w-4 mr-2" />
                         Create Content
@@ -838,13 +742,13 @@ export default function DashboardPage() {
                     size="sm"
                     onClick={fetchRecommendations}
                     disabled={isLoadingRecommendations}
-                    className="border-[#323232] text-gray-400 hover:bg-[#232323] h-9"
+                    className="border-[#323232] bg-[#bcee45] text-[#161616] hover:bg-[#232323] h-9"
                   >
                     {isLoadingRecommendations ? (
                       <RefreshCw className="h-4 w-4 animate-spin" />
                     ) : (
-                      <span className="flex items-center">
-                        <span className="mr-1">Analyze</span>
+                      <span className="flex items-center ">
+                        <span className="mr-1 ">Analyze</span>
                         <Code className="h-3.5 w-3.5" />
                       </span>
                     )}
@@ -909,9 +813,11 @@ export default function DashboardPage() {
               <Link href={action.href}>
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden h-full">
+                    {/* Cyberpunk slash line background */}
                     <div className="absolute -right-2 top-0 w-1 h-16 bg-[#bcee45]/20 rotate-45 transform origin-top-right"></div>
                     <div className="absolute -left-2 bottom-0 w-1 h-16 bg-[#bcee45]/20 rotate-45 transform origin-bottom-left"></div>
                     
+                    {/* Animated highlight */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#bcee45]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
                     
                     <div className="p-6 flex gap-4 items-start relative z-10">
@@ -1008,7 +914,7 @@ const quickActions = [
     description: "Configure AI phone agents to handle customer calls",
     icon: <Phone className="h-5 w-5 text-[#161616]" />,
     iconBg: "bg-gradient-to-br from-[#bcee45] to-[#9bc42c] group-hover:from-[#dcff65] group-hover:to-[#bcee45]",
-    href: "/dashboard/voice",
+    href: "/dashboard/voice-agent",
   },
   {
     title: "Content Generator",

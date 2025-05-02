@@ -42,7 +42,7 @@ export async function getCampaignAnalytics(): Promise<Analytics> {
   }
 
   try {
-    const campaigns = await prisma.campaign.findMany({
+    const campaigns = await prisma.emailCampaign.findMany({
       where: {
         userId: user.id,
       },
