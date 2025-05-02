@@ -705,31 +705,31 @@ const featuresData = [
     description: "Transform basic product photos into professional marketing images with our AI image generation technology.",
     icon: <ImageIcon className="h-6 w-6 text-[#bcee45]" />,
   },
-  {
-    title: "Marketing Chat Assistant",
-    description: "Get instant marketing advice and content suggestions from our AI assistant that knows your brand.",
-    icon: <MessageSquare className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Voice Sales Agent",
-    description: "Deploy AI voice agents that can handle customer calls and qualify leads 24/7.",
-    icon: <Phone className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Content Generation",
-    description: "Create blogs, social media posts, and email campaigns tailored to your brand voice in seconds.",
-    icon: <FileText className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Email Marketing Engine",
-    description: "Design, schedule, and analyze email campaigns with AI-powered optimization.",
-    icon: <Zap className="h-6 w-6 text-[#bcee45]" />,
-  },
-  {
-    title: "Competitor Analysis",
-    description: "Track your competitors and identify market opportunities with automated market intelligence.",
-    icon: <BarChart className="h-6 w-6 text-[#bcee45]" />,
-  },
+  // {
+  //   title: "Marketing Chat Assistant",
+  //   description: "Get instant marketing advice and content suggestions from our AI assistant that knows your brand.",
+  //   icon: <MessageSquare className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Voice Sales Agent",
+  //   description: "Deploy AI voice agents that can handle customer calls and qualify leads 24/7.",
+  //   icon: <Phone className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Content Generation",
+  //   description: "Create blogs, social media posts, and email campaigns tailored to your brand voice in seconds.",
+  //   icon: <FileText className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Email Marketing Engine",
+  //   description: "Design, schedule, and analyze email campaigns with AI-powered optimization.",
+  //   icon: <Zap className="h-6 w-6 text-[#bcee45]" />,
+  // },
+  // {
+  //   title: "Competitor Analysis",
+  //   description: "Track your competitors and identify market opportunities with automated market intelligence.",
+  //   icon: <BarChart className="h-6 w-6 text-[#bcee45]" />,
+  // },
 ];
 
 const pricingData = [
@@ -823,3 +823,4 @@ const faqs = [
     answer: "Yes, you can cancel your subscription at any time with no cancellation fees. Your access will continue until the end of your billing period."
   }
 ];
+

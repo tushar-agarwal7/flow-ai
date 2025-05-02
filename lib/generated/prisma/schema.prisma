@@ -101,6 +101,8 @@ model Company {
   chatConversations      ChatConversation[] // Added relation to ChatConversation
   productImages          ProductImage[] // Added relation to ProductImage
   photographySessions    ProductPhotographySession[] // Added relation to ProductPhotographySession
+  videoSessions          ProductVideoSession[] // Added relation to ProductVideoSession
+  videos                 ProductVideo[] // Added relation to ProductVideo
   documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   createdAt              DateTime                    @default(now())
   updatedAt              DateTime                    @updatedAt
@@ -194,6 +196,32 @@ model ProductImage {
   isSelected    Boolean                   @default(false) // Whether user selected this image
   createdAt     DateTime                  @default(now())
   updatedAt     DateTime                  @updatedAt
+}
+
+// Video Generation Models
+model ProductVideoSession {
+  id          String        @id @default(cuid())
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productType String // Type of product being showcased
+  status      String // "processing", "completed", "failed"
+  video       ProductVideo?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model ProductVideo {
+  id                 String              @id @default(cuid())
+  sessionId          String              @unique
+  session            ProductVideoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  companyId          String
+  company            Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  originalImageUrl   String // Original uploaded image
+  generatedImageUrls String[] // Array of generated angle images
+  videoUrl           String // URL of the compiled video
+  status             String // "processing", "completed", "failed"
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 }
 
 // Document Processing Models

@@ -58,15 +58,15 @@ const PHOTOGRAPHY_STYLES = {
 // Enhanced prompts for each style
 function getEnhancedPrompt(style: string): string {
   const enhancedPrompts = {
-    minimal: `Create a professional product photography image with a pristine white background. 
-      Ensure perfect lighting that highlights the product's detailed features and texture. 
+    minimal: `Create a professional product photography image with a pristine white background.
+      Ensure perfect lighting that highlights the product's detailed features and texture.
       Use balanced shadows for dimension without distraction.
       The composition should be centered with sufficient margins.
       Maintain exceptional clarity with sharp focus and high resolution.
       The final image should have a crisp, commercial-quality appearance suitable for premium e-commerce listings.
       Do not alter the original product in any way - maintain exact color, shape, and all details.
       Focus on enhancing the presentation while preserving the product's authentic appearance.`,
-      
+
     lifestyle: `Transform this product into a premium lifestyle photography image.
       Place the product in a natural, contextually relevant environment that enhances its appeal.
       Use soft, diffused lighting with natural ambiance.
@@ -75,7 +75,7 @@ function getEnhancedPrompt(style: string): string {
       The final image should evoke emotional connection while maintaining professional quality.
       Do not alter the original product in any way - maintain exact color, shape, and all details.
       Focus on enhancing the context while preserving the product's authentic appearance.`,
-      
+
     luxury: `Create a luxurious product photography image with sophisticated elegance.
       Use dramatic lighting with precise highlights to emphasize premium qualities.
       Apply a dark or gradient background with subtle reflections.
@@ -84,7 +84,7 @@ function getEnhancedPrompt(style: string): string {
       The final image should have a polished, editorial quality suitable for luxury marketing.
       Do not alter the original product in any way - maintain exact color, shape, and all details.
       Focus on enhancing the presentation while preserving the product's authentic appearance.`,
-      
+
     studio: `Generate a professional studio product photography image with technical precision.
       Apply controlled, multi-directional lighting to reveal all product features.
       Use industry-standard studio techniques with proper exposure and color accuracy.
@@ -94,8 +94,8 @@ function getEnhancedPrompt(style: string): string {
       Do not alter the original product in any way - maintain exact color, shape, and all details.
       Focus on enhancing the presentation while preserving the product's authentic appearance.`
   };
-  
-  return enhancedPrompts[style as keyof typeof enhancedPrompts] || 
+
+  return enhancedPrompts[style as keyof typeof enhancedPrompts] ||
     "Create a professional product photography image with optimal lighting, proper composition, and commercial-quality results.";
 }
 
@@ -145,7 +145,7 @@ export async function createPhotographySession(
 
     // Use enhanced prompt without product type
     const enhancedPrompt = getEnhancedPrompt(style);
-    
+
     const result = await model.generateContent([
       {
         text: enhancedPrompt
@@ -191,9 +191,9 @@ export async function createPhotographySession(
       data: { status: "completed" }
     });
 
-    return { 
-      success: true, 
-      sessionId: photographySession.id, 
+    return {
+      success: true,
+      sessionId: photographySession.id,
       images: [{
         id: generatedUpload.public_id,
         url: generatedUpload.secure_url
@@ -223,17 +223,17 @@ function isValidBase64Image(base64String: string): boolean {
     if (!/^data:image\/(jpeg|png|jpg);base64,/.test(base64String)) {
       return false;
     }
-    
+
     const base64Data = base64String.split(',')[1];
     if (!base64Data || !/^[A-Za-z0-9+/=]+$/.test(base64Data)) {
       return false;
     }
-    
+
     const decodedSize = Math.ceil((base64Data.length * 3) / 4);
     if (decodedSize > 10 * 1024 * 1024) {
       return false;
     }
-    
+
     return true;
   } catch {
     return false;
