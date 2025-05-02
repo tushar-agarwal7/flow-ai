@@ -732,12 +732,21 @@ export default function PhotoshootPage() {
                               Your product has been enhanced with our neural rendering engine. Select your preferred assets or return to the dashboard to start a new session.
                             </p>
                             <div className="mt-4 flex justify-end">
-                              <Button 
-                                onClick={() => setStep(0)}
-                                className="bg-[#232323] border border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
-                              >
-                                Return to Dashboard
-                              </Button>
+                            <Button 
+  onClick={() => {
+    // Fetch fresh data before returning to dashboard
+    setPrevLoading(true);
+    getPreviousPhotographySessions().then(res => {
+      if (res.success) setPreviousSessions(res.sessions || []);
+      setPrevLoading(false);
+      setStep(0); // Only change step after data is refreshed
+    });
+  }}
+  className="bg-[#232323] border border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+>
+  Return to Dashboard
+</Button>
+
                             </div>
                           </div>
                         </div>
