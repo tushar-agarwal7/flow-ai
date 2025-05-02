@@ -8,18 +8,21 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Loader2, Bot } from "lucide-react";
+import { Loader2, Bot, Sparkles } from "lucide-react";
 import { createAssistant } from "@/actions/voice-agent/createAssistant";
 import { uploadKnowledgeBase } from "@/actions/voice-agent/uploadKnowledgeBase";
 import { FileUpload } from "../ui/FileUpload";
 import { availableLanguages, availableVoices } from "@/app/lib/voice-agent/constants";
+import { refinePrompt } from "@/actions/systemPrompt/RefinePrompt";
 
 
 export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isRefining, setIsRefining] = useState(false);
   const [knowledgeBaseFiles, setKnowledgeBaseFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [fileUploadError, setFileUploadError] = useState<string | null>(null);
+
 
   const [formData, setFormData] = useState({
     name: "",
@@ -37,38 +40,38 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
     switch (field) {
       case 'name':
         return value.trim() ? null : "Assistant name is required";
-      case 'systemPrompt':
-        return value.trim() ? null : "System prompt is required";
-      case 'temprature':
-        return (value >= 0 && value <= 1) ? null : "Temperature must be between 0 and 1";
-      case 'maxCallDuration':
-        return (value >= 30 && value <= 600) ? null : "Call duration must be between 30 and 600 seconds";
-      default:
-        return null;
-    }
-  };
+        case 'systemPrompt':
+          return value.trim() ? null : "System prompt is required";
+          case 'temprature':
+            return (value >= 0 && value <= 1) ? null : "Temperature must be between 0 and 1";
+            case 'maxCallDuration':
+              return (value >= 30 && value <= 600) ? null : "Call duration must be between 30 and 600 seconds";
+              default:
+                return null;
+              }
+            };
 
-  const handleInputChange = (field: string, value: any) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    
-    // Validate field on change
-    const error = validateField(field, value);
-    setErrors(prev => ({ ...prev, [field]: error || "" }));
-  };
+            const handleInputChange = (field: string, value: any) => {
+              setFormData(prev => ({ ...prev, [field]: value }));
 
-  const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
-    let isValid = true;
-    
-    // Validate each field
-    Object.entries(formData).forEach(([field, value]) => {
-      const error = validateField(field, value);
-      if (error) {
-        newErrors[field] = error;
-        isValid = false;
-      }
-    });
-    
+              // Validate field on change
+              const error = validateField(field, value);
+              setErrors(prev => ({ ...prev, [field]: error || "" }));
+            };
+
+            const validateForm = (): boolean => {
+              const newErrors: Record<string, string> = {};
+              let isValid = true;
+
+              // Validate each field
+              Object.entries(formData).forEach(([field, value]) => {
+                const error = validateField(field, value);
+                if (error) {
+                  newErrors[field] = error;
+                  isValid = false;
+                }
+              });
+
     // Validate file upload
     if (knowledgeBaseFiles.length === 0) {
       setFileUploadError("Please upload at least one document with phone numbers");
@@ -76,43 +79,43 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
     } else {
       setFileUploadError(null);
     }
-    
+
     setErrors(newErrors);
     return isValid;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validate form
     if (!validateForm()) {
       toast.error("Please fix the errors in the form");
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     try {
       // Create assistant
       const result = await createAssistant(formData);
-      
+
       if (!result.success) {
         throw new Error(result.error || "Failed to create assistant");
       }
-      
+
       // Upload knowledge base files
       const knowledgeBaseResult = await uploadKnowledgeBase(knowledgeBaseFiles, result.data.id);
-      
+
       if (!knowledgeBaseResult.success) {
         throw new Error(knowledgeBaseResult.error || "Failed to upload knowledge base");
       }
-      
+
       toast.success("Assistant created successfully!");
-      
+
       if (onSuccess) {
         onSuccess();
       }
-      
+
       // Reset form
       setFormData({
         name: "",
@@ -127,7 +130,7 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
       setKnowledgeBaseFiles([]);
       setErrors({});
       setFileUploadError(null);
-      
+
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to create assistant");
     } finally {
@@ -135,15 +138,31 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
     }
   };
 
+  async function handleRefinePrompt() {
+    setIsRefining(true);
+    try {
+      const refinedPrompt = await refinePrompt(formData.systemPrompt);
+      if (!refinedPrompt) {
+        toast.error("Error while refining prompt");
+        return;
+      }
+      handleInputChange("systemPrompt", refinedPrompt);
+    } catch (error) {
+      toast.error("Failed to refine prompt");
+    } finally {
+      setIsRefining(false);
+    }
+  }
+
   return (
     <Card className="w-full border border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all">
       <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
-      
+
       <CardHeader className="pb-2 flex justify-between items-start border-b border-[#323232]">
         <CardTitle className="text-white">Create Voice Assistant</CardTitle>
         <Bot className="h-5 w-5 text-[#bcee45]" />
       </CardHeader>
-      
+
       <CardContent className="pt-6">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -163,7 +182,7 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
                 <p className="text-xs text-red-400">{errors.name}</p>
               )}
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="voice" className="text-white">Voice</Label>
               <Select
@@ -184,7 +203,7 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
               </Select>
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label htmlFor="language" className="text-white">Language</Label>
@@ -205,7 +224,7 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
                 </SelectContent>
               </Select>
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="speakFirst" className="text-white">Who Speaks First</Label>
               <Select
@@ -223,7 +242,7 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
               </Select>
             </div>
           </div>
-          
+
           <div className="space-y-2">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -245,10 +264,10 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
                   <p className="text-xs text-red-400">{errors.temprature}</p>
                 )}
               </div>
-              
+
               <div className="space-y-2">
-                <Label 
-                  htmlFor="maxCallDuration" 
+                <Label
+                  htmlFor="maxCallDuration"
                   className={`text-white ${errors.maxCallDuration ? "text-red-400" : ""}`}
                 >
                   Maximum Call Duration (seconds)
@@ -269,10 +288,10 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
               </div>
             </div>
           </div>
-          
+
           <div className="space-y-2">
-            <Label 
-              htmlFor="systemPrompt" 
+            <Label
+              htmlFor="systemPrompt"
               className={`text-white ${errors.systemPrompt ? "text-red-400" : ""}`}
             >
               System Prompt*
@@ -280,20 +299,34 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
             <Textarea
               id="systemPrompt"
               placeholder="How should your assistant behave? What information should it provide?"
-              className={`min-h-32 bg-[#232323] border-[#323232] text-white placeholder:text-gray-500 focus:border-[#bcee45] focus:ring-[#bcee45]/20 ${errors.systemPrompt ? "border-red-500" : ""}`}
+              className={`min-h-32 max-h-96 bg-[#232323] border-[#323232] text-white placeholder:text-gray-500 focus:border-[#bcee45] focus:ring-[#bcee45]/20 ${errors.systemPrompt ? "border-red-500" : ""}`}
               value={formData.systemPrompt}
               onChange={(e) => handleInputChange("systemPrompt", e.target.value)}
               disabled={isSubmitting}
+              style={{ overflowY: 'auto', resize: 'vertical' }}
             />
             {errors.systemPrompt ? (
               <p className="text-xs text-red-400">{errors.systemPrompt}</p>
             ) : (
-              <p className="text-sm text-gray-500">
-                This prompt guides how your assistant will speak with customers.
-              </p>
+              <div className="flex gap-2 p-2">
+                <div
+                  className="cursor-pointer hover:bg-gray-600 p-2 rounded-lg"
+                  onClick={handleRefinePrompt}
+                  style={{ cursor: isRefining ? 'not-allowed' : 'pointer' }}
+                >
+                  {isRefining ? (
+                    <Loader2 className="h-5 w-5 text-white animate-spin"/>
+                  ) : (
+                    <Sparkles className="h-5 text-white"/>
+                  )}
+                </div>
+                <p className="text-sm text-gray-500">
+                  This prompt guides how your assistant will speak with customers.
+                </p>
+              </div>
             )}
           </div>
-          
+
           <div className="space-y-2">
             <Label className={`text-white ${fileUploadError ? "text-red-400" : ""}`}>
               Upload Documents with Phone Numbers*
@@ -318,11 +351,11 @@ export function AssistantForm({ onSuccess }: { onSuccess?: () => void }) {
               </p>
             )}
           </div>
-          
+
           <div className="flex justify-end">
-            <Button 
-              type="submit" 
-              disabled={isSubmitting} 
+            <Button
+              type="submit"
+              disabled={isSubmitting}
               className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616]"
             >
               {isSubmitting ? (

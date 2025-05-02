@@ -176,7 +176,7 @@ const CustomMail = async (
 
         // Send email
         const { data, error } = await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+          from: process.env.RESEND_FROM_EMAIL || "flowAi@harshdeep.tech",
           to: lead.email,
           subject: subject,
           html: personalizedContent,
@@ -341,7 +341,7 @@ const GenericMail = async (
 
           // Send email
           const { data, error } = await resend.emails.send({
-            from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+            from: process.env.RESEND_FROM_EMAIL || "onboarding@harsdeep",
             to: lead.email,
             subject: subject,
             html: emailContent,
