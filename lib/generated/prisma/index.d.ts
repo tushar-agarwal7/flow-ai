@@ -1197,11 +1197,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-<<<<<<< HEAD
-      modelProps: "user" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken" | "assistant" | "incomingCallConfig" | "phoneNumber" | "contact" | "contactList" | "campaign" | "campaignLog" | "callHistory" | "knowledgeBase" | "emailCampaign" | "emailLead"
-=======
-      modelProps: "user" | "campaign" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "productVideoSession" | "productVideo" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken"
->>>>>>> 4819d0e94d1492d106d508f5fdf06c9dfc05ead0
+      modelProps: "user" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "productVideoSession" | "productVideo" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken" | "assistant" | "incomingCallConfig" | "phoneNumber" | "contact" | "contactList" | "campaign" | "campaignLog" | "callHistory" | "knowledgeBase" | "emailCampaign" | "emailLead"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {

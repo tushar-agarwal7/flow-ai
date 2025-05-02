@@ -46,7 +46,7 @@ model User {
   credits                Float                   @default(20) // Credits for voice calls (1 credit = 1 minute)
   callHistory            CallHistory[]           @relation("UserCallHistory")
   incomingCallConfig     IncomingCallConfig?
-  emailCampaign           EmailCampaign[]
+  emailCampaign          EmailCampaign[]
 }
 
 model Lead {
@@ -55,7 +55,7 @@ model Lead {
   name         String?
   data         Json // Additional context/info from CSV
   campaignId   String
-  campaign     Campaign?  @relation(fields: [campaignId], references: [id])
+  campaign     Campaign? @relation(fields: [campaignId], references: [id])
   status       String    @default("pending") // "pending", "sent", "failed"
   sentAt       DateTime?
   emailContent String?   @db.Text // Store the generated email content
@@ -101,8 +101,8 @@ model Company {
   chatConversations      ChatConversation[] // Added relation to ChatConversation
   productImages          ProductImage[] // Added relation to ProductImage
   photographySessions    ProductPhotographySession[] // Added relation to ProductPhotographySession
-  videoSessions       ProductVideoSession[] // Added relation to ProductVideoSession
-  videos              ProductVideo[]       // Added relation to ProductVideo
+  videoSessions          ProductVideoSession[] // Added relation to ProductVideoSession
+  videos                 ProductVideo[] // Added relation to ProductVideo
   documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   createdAt              DateTime                    @default(now())
   updatedAt              DateTime                    @updatedAt
@@ -200,28 +200,28 @@ model ProductImage {
 
 // Video Generation Models
 model ProductVideoSession {
-  id            String    @id @default(cuid())
-  companyId     String
-  company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  productType   String    // Type of product being showcased
-  status        String    // "processing", "completed", "failed"
-  video         ProductVideo?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id          String        @id @default(cuid())
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productType String // Type of product being showcased
+  status      String // "processing", "completed", "failed"
+  video       ProductVideo?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 }
 
 model ProductVideo {
-  id                String    @id @default(cuid())
-  sessionId         String    @unique
-  session          ProductVideoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  companyId        String
-  company          Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  originalImageUrl String    // Original uploaded image
+  id                 String              @id @default(cuid())
+  sessionId          String              @unique
+  session            ProductVideoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  companyId          String
+  company            Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  originalImageUrl   String // Original uploaded image
   generatedImageUrls String[] // Array of generated angle images
-  videoUrl         String    // URL of the compiled video
-  status           String    // "processing", "completed", "failed"
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  videoUrl           String // URL of the compiled video
+  status             String // "processing", "completed", "failed"
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 }
 
 // Document Processing Models
@@ -478,7 +478,7 @@ model Campaign {
 
   // Existing relations
   assistantId    String
-  voiceAssistant Assistant?   @relation(fields: [assistantId], references: [id])
+  voiceAssistant Assistant?  @relation(fields: [assistantId], references: [id])
   numberId       String
   number         PhoneNumber @relation(fields: [numberId], references: [id])
   userId         String
@@ -517,12 +517,12 @@ model Campaign {
 }
 
 model CampaignLog {
-id         String   @id @default(cuid())
-campaignId String
-campaign   Campaign @relation(fields: [campaignId], references: [id])
-message    String
-level      String   @default("INFO")
-timestamp  DateTime @default(now())
+  id         String   @id @default(cuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  message    String
+  level      String   @default("INFO")
+  timestamp  DateTime @default(now())
 }
 
 model CallHistory {
@@ -558,35 +558,34 @@ model KnowledgeBase {
 }
 
 model EmailCampaign {
-  id          String   @id @default(cuid())
+  id          String      @id @default(cuid())
   name        String
   tone        String
-  emailType   String   // "generic" or "personalized"
-  context     String   @db.Text
-  status      String   @default("draft") // "draft", "sending", "completed", "failed", "partial"
+  emailType   String // "generic" or "personalized"
+  context     String      @db.Text
+  status      String      @default("draft") // "draft", "sending", "completed", "failed", "partial"
   userId      String
-  user        User     @relation(fields: [userId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
   leads       EmailLead[]
-  stats       Json?    // Store campaign statistics
-  totalEmails Int      @default(0)
-  successful  Int      @default(0)
-  failed      Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  stats       Json? // Store campaign statistics
+  totalEmails Int         @default(0)
+  successful  Int         @default(0)
+  failed      Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 }
 
-
 model EmailLead {
-  id           String    @id @default(cuid())
-  email        String
-  name         String?
-  data         Json // Additional context/info from CSV
-  campaignId   String
-  status       String    @default("pending") // "pending", "sent", "failed"
-  sentAt       DateTime?
-  emailContent String?   @db.Text // Store the generated email content
-  subject      String? // Store the email subject
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  emailCampaign EmailCampaign  @relation(fields: [campaignId], references: [id])
+  id            String        @id @default(cuid())
+  email         String
+  name          String?
+  data          Json // Additional context/info from CSV
+  campaignId    String
+  status        String        @default("pending") // "pending", "sent", "failed"
+  sentAt        DateTime?
+  emailContent  String?       @db.Text // Store the generated email content
+  subject       String? // Store the email subject
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  emailCampaign EmailCampaign @relation(fields: [campaignId], references: [id])
 }
