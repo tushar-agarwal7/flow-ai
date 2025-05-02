@@ -57,7 +57,7 @@ export async function generateVideo(imageData: string, productType: string, prod
         }
 
         // Download video from Replicate URL and upload to Cloudinary
-        const uploadResponse = await cloudinary.uploader.upload(output as string, {
+        const uploadResponse = await cloudinary.uploader.upload(output as unknown as string, {
             resource_type: "video",
             folder: "generated-videos",
             eager: [
