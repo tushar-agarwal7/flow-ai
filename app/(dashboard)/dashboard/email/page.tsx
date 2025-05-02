@@ -1,11 +1,28 @@
 "use client";
+
 import { useRef, useState, useEffect } from "react";
+import { motion, useAnimation } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Upload, Mail, BarChart, Users, Settings } from "lucide-react";
+import { 
+  Upload, 
+  Mail, 
+  BarChart, 
+  Users, 
+  Settings, 
+  Terminal, 
+  Zap,
+  FileText,
+  TrendingUp,
+  BrainCircuit,
+  CheckCircle2,
+  RefreshCw,
+  XCircle
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { processCSV } from "@/actions/mailMarketing/ProcessCsv";
 import { EmailConfigDialog } from "./components/EmailConfigDialog";
 import { CampaignDetailsDialog } from "./components/CampaignDetailsDialog";
@@ -13,7 +30,9 @@ import { getActiveCampaigns, getTotalEmailsSent, getRecentCampaigns } from "@/ac
 import { getCampaignAnalytics } from "@/actions/mailMarketing/GetCampaignAnalytics";
 import { generateAndSendEmails } from "@/actions/mailMarketing/GenerateEmails";
 import { EmailTemplates } from "./components/EmailTemplates";
-import { toast } from "react-hot-toast";
+import { EmailPreviewDialog } from "./components/EmailPreviewDialog";
+import { formatDistanceToNow } from "date-fns";
+import { toast } from "sonner";
 import {
   Table,
   TableBody,
@@ -22,10 +41,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { EmailPreviewDialog } from "./components/EmailPreviewDialog";
-import { formatDistanceToNow } from "date-fns";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
 
 interface Lead {
   id: string;
@@ -100,6 +115,7 @@ export default function EmailMarketingPage() {
     campaigns: []
   });
   const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false);
+  const [isLoadingStats, setIsLoadingStats] = useState(true);
   const [pollingInterval, setPollingInterval] = useState<NodeJS.Timeout | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
@@ -111,15 +127,20 @@ export default function EmailMarketingPage() {
     emailContent: string | null;
   } | null>(null);
 
+  // Ref for glowing border animation
+  const glowRef = useRef<HTMLDivElement>(null);
+  const glowControls = useAnimation();
+
   useEffect(() => {
     const fetchStats = async () => {
+      setIsLoadingStats(true);
       try {
         const [activeCampaigns, totalEmailsSent, recentCampaigns] = await Promise.all([
           getActiveCampaigns(),
           getTotalEmailsSent(),
           getRecentCampaigns()
         ]);
-        // console.log(totalEmailsSent)
+        
         setStats({
           activeCampaigns,
           totalEmailsSent,
@@ -127,11 +148,32 @@ export default function EmailMarketingPage() {
         });
       } catch (error) {
         console.error("Failed to fetch stats:", error);
+        toast.error("Failed to load campaign statistics", {
+          style: {
+            background: "#232323",
+            color: "white",
+            border: "1px solid #323232"
+          }
+        });
+      } finally {
+        setIsLoadingStats(false);
       }
     };
 
     fetchStats();
-  }, []);
+    
+    // Animate the glow effect
+    const animateGlow = async () => {
+      while (true) {
+        await glowControls.start({
+          opacity: [0.3, 0.5, 0.3],
+          transition: { duration: 3, ease: "easeInOut" }
+        });
+      }
+    };
+    
+    animateGlow();
+  }, [glowControls]);
 
   const handleFileUpload = async () => {
     const file = fileInputRef.current?.files?.[0];
@@ -143,8 +185,22 @@ export default function EmailMarketingPage() {
       const result = await processCSV(formData);
       setCsvData(result);
       setIsDialogOpen(true);
+      toast.success("CSV file processed successfully", {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
     } catch (error) {
       console.error("Failed to process CSV:", error);
+      toast.error("Failed to process CSV file", {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
     }
   };
 
@@ -157,6 +213,13 @@ export default function EmailMarketingPage() {
         setAnalytics(analyticsData);
       } catch (error) {
         console.error("Failed to fetch analytics:", error);
+        toast.error("Failed to load analytics data", {
+          style: {
+            background: "#232323",
+            color: "white",
+            border: "1px solid #323232"
+          }
+        });
       } finally {
         setIsLoadingAnalytics(false);
       }
@@ -214,6 +277,14 @@ export default function EmailMarketingPage() {
         template: config.template
       });
 
+      toast.success("Email campaign started successfully", {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
+
       // Update stats immediately
       const [activeCampaigns, totalEmailsSent, recentCampaigns] = await Promise.all([
         getActiveCampaigns(),
@@ -233,6 +304,13 @@ export default function EmailMarketingPage() {
       }
     } catch (error) {
       console.error("Failed to start campaign:", error);
+      toast.error("Failed to start email campaign", {
+        style: {
+          background: "#232323",
+          color: "white",
+          border: "1px solid #323232"
+        }
+      });
     }
   };
 
@@ -246,150 +324,133 @@ export default function EmailMarketingPage() {
   }, [pollingInterval]);
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Email Marketing</h1>
-        <Button className="bg-primary">
-          <Mail className="mr-2 h-4 w-4" />
-          New Campaign
-        </Button>
+    <div className="relative overflow-hidden min-h-screen">
+      {/* Ambient background elements */}
+      <div className="fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-[#161616]"></div>
+        <div className="absolute inset-0 grid-pattern opacity-5"></div>
+        
+        {/* Animated glow spots */}
+        <motion.div 
+          ref={glowRef}
+          animate={glowControls}
+          className="absolute top-40 left-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30"
+        ></motion.div>
+        <div className="absolute bottom-40 right-20 w-96 h-96 bg-[#bcee45]/5 rounded-full blur-[120px] opacity-30"></div>
       </div>
-
-      <Tabs defaultValue="campaigns" className="space-y-4" onValueChange={handleTabChange}>
-        <TabsList>
-          <TabsTrigger value="campaigns">
-            <Mail className="mr-2 h-4 w-4" />
-            Campaigns Activity
-          </TabsTrigger>
-          <TabsTrigger value="contacts">
-            <Users className="mr-2 h-4 w-4" />
-            Create Campaigns
-          </TabsTrigger>
-          <TabsTrigger value="analytics">
-            <BarChart className="mr-2 h-4 w-4" />
-            Analytics
-          </TabsTrigger>
-          <TabsTrigger value="settings">
-            <Settings className="mr-2 h-4 w-4" />
-            Templates
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="campaigns" className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Active Campaigns</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-2xl font-bold">{stats.activeCampaigns}</p>
-                <p className="text-sm text-muted-foreground">Running campaigns</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Total Emails Sent</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-2xl font-bold">{stats.totalEmailsSent}</p>
-                <p className="text-sm text-muted-foreground">This month</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Average Open Rate</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-2xl font-bold">24.5%</p>
-                <p className="text-sm text-muted-foreground">Last 30 days</p>
-              </CardContent>
-            </Card>
+      
+      <motion.div 
+        className="flex flex-col space-y-6 text-gray-200 min-h-screen px-4 sm:px-6 py-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        {/* Email Marketing Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <motion.div 
+              className="flex items-center"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="mr-3 h-8 w-8 rounded-md bg-[#bcee45] flex items-center justify-center">
+                <Mail className="h-4 w-4 text-[#161616]" />
+              </div>
+              <h1 className="text-3xl font-bold tracking-tight text-white">
+                Email <span className="text-[#bcee45]">Marketing</span>
+              </h1>
+            </motion.div>
+            <motion.div 
+              className="relative"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <p className="text-gray-400 ml-11">Create and manage AI-powered email campaigns</p>
+              {/* Typewriter blinking cursor effect */}
+              <div className="absolute top-1/2 -right-4 transform -translate-y-1/2 w-2 h-4 bg-[#bcee45] animate-blink"></div>
+            </motion.div>
           </div>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Recent Campaigns</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {stats.recentCampaigns.length > 0 ? (
-                  <div className="space-y-4">
-                    {stats.recentCampaigns.map((campaign: any) => (
-                      <div key={campaign.id} className="border rounded-lg p-4">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <h3 className="font-semibold">{campaign.name}</h3>
-                            <p className="text-sm text-muted-foreground">
-                              {new Date(campaign.createdAt).toLocaleDateString()}
-                            </p>
-                          </div>
-                          <span className={`px-2 py-1 rounded-full text-xs ${
-                            campaign.status === 'completed' ? 'bg-green-100 text-green-800' :
-                            campaign.status === 'sending' ? 'bg-blue-100 text-blue-800' :
-                            'bg-gray-100 text-gray-800'
-                          } `}>
-                            {campaign.status}
-                          </span>
-                        </div>
-                        <div className="mt-2">
-                          <p className="text-sm">
-                            {campaign.leads.filter((lead: any) => lead.status === 'sent').length} emails sent
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-muted-foreground">No campaigns yet. Create your first campaign!</p>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="contacts" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Import Contacts</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="csv">Upload CSV File</Label>
-                  <div className="flex items-center space-x-2">
-                    <Input id="csv" type="file" accept=".csv" ref={fileInputRef} />
-                    <Button onClick={handleFileUpload}>
-                      <Upload className="mr-2 h-4 w-4" />
-                      Upload
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="analytics">
           <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, delay: 0.2 }}
           >
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Button 
+              className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
+              onClick={() => setActiveTab("contacts")}
+            >
+              <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+              <Mail className="mr-2 h-4 w-4 relative z-10" />
+              <span className="relative z-10">New Campaign</span>
+            </Button>
+          </motion.div>
+        </div>
+
+        <Tabs defaultValue="campaigns" value={activeTab} onValueChange={handleTabChange} className="space-y-6">
+          <TabsList className="bg-[#232323] p-1 rounded-lg border border-[#323232]">
+            <TabsTrigger 
+              value="campaigns" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400"
+            >
+              <Mail className="mr-2 h-4 w-4" />
+              Campaigns Activity
+            </TabsTrigger>
+            <TabsTrigger 
+              value="contacts" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400"
+            >
+              <Users className="mr-2 h-4 w-4" />
+              Create Campaigns
+            </TabsTrigger>
+            <TabsTrigger 
+              value="analytics" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400"
+            >
+              <BarChart className="mr-2 h-4 w-4" />
+              Analytics
+            </TabsTrigger>
+            <TabsTrigger 
+              value="settings" 
+              className="data-[state=active]:bg-[#bcee45] data-[state=active]:text-[#161616] text-gray-400"
+            >
+              <Settings className="mr-2 h-4 w-4" />
+              Templates
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="campaigns" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
               >
-                <Card className="border-gray-100 hover:border-purple-200 hover:shadow-md transition-all">
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                  {/* Glowing border effect on hover */}
+                  <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                  
+                  {/* Animated corner piece */}
+                  <div className="absolute top-0 right-0 w-6 h-6 overflow-hidden">
+                    <div className="absolute top-0 right-0 w-12 h-1 bg-[#bcee45] rotate-45 transform origin-bottom-right opacity-30"></div>
+                  </div>
+                  
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium">Total Campaigns</CardTitle>
+                    <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                      <Mail className="mr-2 h-4 w-4 text-[#bcee45]" />
+                      Active Campaigns
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{analytics.totalCampaigns}</div>
+                    {isLoadingStats ? (
+                      <div className="h-8 w-16 bg-[#232323] rounded animate-pulse mb-2"></div>
+                    ) : (
+                      <>
+                        <div className="text-2xl font-bold text-white">{stats.activeCampaigns}</div>
+                        <div className="text-xs text-gray-500">Currently running campaigns</div>
+                      </>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -397,14 +458,32 @@ export default function EmailMarketingPage() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
+                transition={{ duration: 0.3, delay: 0.2 }}
               >
-                <Card className="border-gray-100 hover:border-purple-200 hover:shadow-md transition-all">
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                  {/* Glowing border effect on hover */}
+                  <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                  
+                  {/* Animated corner piece */}
+                  <div className="absolute top-0 right-0 w-6 h-6 overflow-hidden">
+                    <div className="absolute top-0 right-0 w-12 h-1 bg-[#bcee45] rotate-45 transform origin-bottom-right opacity-30"></div>
+                  </div>
+                  
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium">Total Emails Sent</CardTitle>
+                    <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                      <FileText className="mr-2 h-4 w-4 text-[#bcee45]" />
+                      Total Emails Sent
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{analytics.totalEmailsSent}</div>
+                    {isLoadingStats ? (
+                      <div className="h-8 w-16 bg-[#232323] rounded animate-pulse mb-2"></div>
+                    ) : (
+                      <>
+                        <div className="text-2xl font-bold text-white">{stats.totalEmailsSent}</div>
+                        <div className="text-xs text-gray-500">This month</div>
+                      </>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -412,29 +491,32 @@ export default function EmailMarketingPage() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.3 }}
+                transition={{ duration: 0.3, delay: 0.3 }}
               >
-                <Card className="border-gray-100 hover:border-purple-200 hover:shadow-md transition-all">
+                <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                  {/* Glowing border effect on hover */}
+                  <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                  
+                  {/* Animated corner piece */}
+                  <div className="absolute top-0 right-0 w-6 h-6 overflow-hidden">
+                    <div className="absolute top-0 right-0 w-12 h-1 bg-[#bcee45] rotate-45 transform origin-bottom-right opacity-30"></div>
+                  </div>
+                  
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium">Failed Emails</CardTitle>
+                    <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                      <TrendingUp className="mr-2 h-4 w-4 text-[#bcee45]" />
+                      Average Open Rate
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{analytics.totalEmailsFailed}</div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.4 }}
-              >
-                <Card className="border-gray-100 hover:border-purple-200 hover:shadow-md transition-all">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium">Average Open Rate</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{analytics.averageOpenRate.toFixed(2)}%</div>
+                    {isLoadingStats ? (
+                      <div className="h-8 w-16 bg-[#232323] rounded animate-pulse mb-2"></div>
+                    ) : (
+                      <>
+                        <div className="text-2xl font-bold text-white">24.5%</div>
+                        <div className="text-xs text-gray-500">Last 30 days</div>
+                      </>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -443,119 +525,421 @@ export default function EmailMarketingPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
+              transition={{ duration: 0.3, delay: 0.4 }}
             >
-              <Card className="border-gray-100">
+              <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                {/* Top illuminated border */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                
                 <CardHeader>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <CardTitle>Email History</CardTitle>
-                      <CardDescription>
-                        Detailed view of all sent emails
-                      </CardDescription>
-                    </div>
-                  </div>
+                  <CardTitle className="text-white flex items-center">
+                    <BrainCircuit className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Recent Campaigns
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="rounded-md border">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Email</TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead>Subject</TableHead>
-                          <TableHead>Sent</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {analytics.campaigns.flatMap(campaign =>
-                          campaign.leads.map(lead => (
-                            <TableRow
-                              key={lead.id}
-                              className="cursor-pointer hover:bg-muted/50"
-                              onClick={() => setSelectedEmail({
-                                email: lead.email,
-                                status: lead.status,
-                                subject: lead.subject,
-                                sentAt: lead.sentAt,
-                                emailContent: lead.emailContent
-                              })}
-                            >
-                              <TableCell>{lead.email}</TableCell>
-                              <TableCell>
-                                <Badge variant={
-                                  lead.status === "sent" ? "success" :
-                                  lead.status === "failed" ? "destructive" :
-                                  "secondary"
-                                }>
-                                  {lead.status}
-                                </Badge>
-                              </TableCell>
-                              <TableCell>{lead.subject || "No subject"}</TableCell>
-                              <TableCell>
-                                {lead.sentAt ? formatDistanceToNow(new Date(lead.sentAt), { addSuffix: true }) : "Not sent yet"}
-                              </TableCell>
-                            </TableRow>
-                          ))
-                        )}
-                      </TableBody>
-                    </Table>
+                  {isLoadingStats ? (
+                    <div className="space-y-4">
+                      {Array(3).fill(0).map((_, index) => (
+                        <div key={`skeleton-${index}`} className="border border-[#323232] rounded-lg p-4">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <div className="h-5 w-36 bg-[#232323] rounded animate-pulse mb-2"></div>
+                              <div className="h-4 w-24 bg-[#232323] rounded animate-pulse"></div>
+                            </div>
+                            <div className="h-6 w-20 bg-[#232323] rounded animate-pulse"></div>
+                          </div>
+                          <div className="mt-4">
+                            <div className="h-4 w-32 bg-[#232323] rounded animate-pulse"></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : stats.recentCampaigns.length > 0 ? (
+                    <div className="space-y-4">
+                      {(stats.recentCampaigns as any[]).map((campaign: any) => (
+                        <div 
+                          key={campaign.id} 
+                          className="border border-[#323232] rounded-lg p-4 hover:bg-[#232323]/50 hover:border-[#bcee45]/20 transition-all cursor-pointer"
+                          onClick={() => setSelectedCampaign(campaign)}
+                        >
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <h3 className="font-semibold text-white">{campaign.name}</h3>
+                              <p className="text-xs text-gray-400">
+                                {new Date(campaign.createdAt).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <Badge className={`${
+                              campaign.status === 'completed' ? 'bg-[#bcee45]/20 text-[#bcee45]' :
+                              campaign.status === 'sending' ? 'bg-[#22d3ee]/20 text-[#22d3ee]' :
+                              'bg-[#323232] text-gray-300'
+                            } border-none`}>
+                              {campaign.status}
+                            </Badge>
+                          </div>
+                          <div className="mt-2">
+                            <p className="text-xs text-gray-400">
+                              {campaign.leads.filter((lead: any) => lead.status === 'sent').length} emails sent
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center py-8 text-gray-400">
+                      <div className="p-6 rounded-full bg-[#232323] mb-4">
+                        <Mail className="h-8 w-8 text-[#bcee45]" />
+                      </div>
+                      <p>No campaigns yet. Create your first campaign!</p>
+                      <Button 
+                        className="mt-4 bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium"
+                        onClick={() => setActiveTab("contacts")}
+                      >
+                        <span className="flex items-center">
+                          <Zap className="mr-2 h-4 w-4" />
+                          Start New Campaign
+                        </span>
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
+          </TabsContent>
+
+          <TabsContent value="contacts" className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                {/* Top illuminated border */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Upload className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Import Contacts
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">
+                    Upload a CSV file containing your contacts
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-[#323232] rounded-lg bg-[#232323]/50 hover:bg-[#232323] transition-colors">
+                    <div className="p-4 rounded-full bg-[#bcee45]/20 mb-4">
+                      <Upload className="h-10 w-10 text-[#bcee45]" />
+                    </div>
+                    <p className="text-gray-400 mb-2">
+                      Drag and drop your contacts CSV file here
+                    </p>
+                    <p className="text-xs text-gray-500 mb-4">
+                      Supports CSV files - Headers should include 'email' column
+                    </p>
+                    <div className="grid w-full max-w-sm items-center gap-4">
+                      <input 
+                        id="csv" 
+                        type="file" 
+                        accept=".csv" 
+                        ref={fileInputRef} 
+                        className="hidden"
+                      />
+                      <div className="flex gap-4">
+                        <label htmlFor="csv">
+                          <Button 
+                            className="bg-[#bcee45] hover:bg-[#dcff65] text-[#161616] font-medium border-0 relative overflow-hidden group"
+                            onClick={() => fileInputRef.current?.click()}
+                          >
+                            <span className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></span>
+                            <span className="relative z-10 flex items-center">
+                              <Upload className="mr-2 h-4 w-4" />
+                              Select File
+                            </span>
+                          </Button>
+                        </label>
+                        <Button 
+                          className="bg-[#232323] border border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+                          onClick={handleFileUpload}
+                        >
+                          <Terminal className="mr-2 h-4 w-4" />
+                          Process File
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6 p-4 bg-[#232323]/80 rounded-lg border border-[#323232] relative overflow-hidden group">
+                    <div className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#bcee45]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div className="flex items-start gap-3">
+                      <BrainCircuit className="h-4 w-4 text-[#bcee45] mt-1" />
+                      <div>
+                        <p className="text-sm text-gray-300 mb-1">AI-Powered Campaign Generation</p>
+                        <p className="text-xs text-gray-400">
+                          Upload your contacts and let our AI generate personalized email campaigns based on your requirements. The system supports custom templates and multiple tones.
+                        </p>
+                        </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </motion.div>
-          </motion.div>
+          </TabsContent>
 
-          {selectedEmail && (
-            <EmailPreviewDialog
-              isOpen={!!selectedEmail}
-              onClose={() => setSelectedEmail(null)}
-              email={selectedEmail}
-            />
-          )}
-        </TabsContent>
-
-        <TabsContent value="settings">
-          <Card>
-            <CardHeader>
-              <CardTitle>Email Settings</CardTitle>
-              <CardDescription>
-                Configure your email templates and settings
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold mb-4">Email Templates</h3>
-                  <EmailTemplates
-                    onTemplateSelect={(template) => {
-                      setSelectedTemplate(template);
-                      toast.success("Template selected successfully");
-                    }}
-                  />
-                </div>
+          <TabsContent value="analytics">
+            {isLoadingAnalytics ? (
+              <div className="flex items-center justify-center py-20">
+                <RefreshCw className="h-12 w-12 animate-spin text-[#bcee45]" />
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+            ) : (
+              <motion.div
+                className="space-y-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.1 }}
+                  >
+                    <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                      <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                          <Mail className="mr-2 h-4 w-4 text-[#bcee45]" />
+                          Total Campaigns
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold text-white">{analytics.totalCampaigns}</div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
 
-      {csvData && (
-        <EmailConfigDialog
-          isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
-          csvData={csvData}
-          onCampaignStart={handleCampaignStart}
-        />
-      )}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                  >
+                    <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                      <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                          <FileText className="mr-2 h-4 w-4 text-[#bcee45]" />
+                          Total Emails Sent
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold text-white">{analytics.totalEmailsSent}</div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
 
-      {selectedCampaign && (
-        <CampaignDetailsDialog
-          isOpen={!!selectedCampaign}
-          onClose={() => setSelectedCampaign(null)}
-          campaign={selectedCampaign}
-        />
-      )}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.3 }}
+                  >
+                    <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                      <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                          <XCircle className="mr-2 h-4 w-4 text-[#ff5555]" />
+                          Failed Emails
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold text-white">{analytics.totalEmailsFailed}</div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.4 }}
+                  >
+                    <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm hover:shadow-xl hover:shadow-[#bcee45]/5 transition-all rounded-xl overflow-hidden group relative">
+                      <div className="absolute inset-0 border border-[#bcee45]/0 rounded-xl group-hover:border-[#bcee45]/20 transition-all pointer-events-none"></div>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors flex items-center">
+                          <TrendingUp className="mr-2 h-4 w-4 text-[#bcee45]" />
+                          Average Open Rate
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold text-white">{analytics.averageOpenRate.toFixed(2)}%</div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.5 }}
+                >
+                  <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                    {/* Top illuminated border */}
+                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                    
+                    <CardHeader>
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <CardTitle className="text-white flex items-center">
+                            <BrainCircuit className="mr-2 h-4 w-4 text-[#bcee45]" />
+                            Email History
+                          </CardTitle>
+                          <CardDescription className="text-gray-400">
+                            Detailed view of all sent emails
+                          </CardDescription>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="rounded-md border border-[#323232] bg-[#1a1a1a]">
+                        <Table>
+                          <TableHeader>
+                            <TableRow className="border-b border-[#323232] hover:bg-transparent">
+                              <TableHead className="text-gray-400">Email</TableHead>
+                              <TableHead className="text-gray-400">Status</TableHead>
+                              <TableHead className="text-gray-400">Subject</TableHead>
+                              <TableHead className="text-gray-400">Sent</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {analytics.campaigns.flatMap(campaign =>
+                              campaign.leads.map(lead => (
+                                <TableRow
+                                  key={lead.id}
+                                  className="border-b border-[#323232] cursor-pointer hover:bg-[#232323]"
+                                  onClick={() => setSelectedEmail({
+                                    email: lead.email,
+                                    status: lead.status,
+                                    subject: lead.subject,
+                                    sentAt: lead.sentAt,
+                                    emailContent: lead.emailContent
+                                  })}
+                                >
+                                  <TableCell className="text-gray-300">{lead.email}</TableCell>
+                                  <TableCell>
+                                    <Badge className={`${
+                                      lead.status === "sent" ? 'bg-[#bcee45]/20 text-[#bcee45]' :
+                                      lead.status === "failed" ? 'bg-[#ff5555]/20 text-[#ff5555]' :
+                                      'bg-[#323232] text-gray-300'
+                                    } border-none`}>
+                                      {lead.status}
+                                    </Badge>
+                                  </TableCell>
+                                  <TableCell className="text-gray-300">{lead.subject || "No subject"}</TableCell>
+                                  <TableCell className="text-gray-400">
+                                    {lead.sentAt ? formatDistanceToNow(new Date(lead.sentAt), { addSuffix: true }) : "Not sent yet"}
+                                  </TableCell>
+                                </TableRow>
+                              ))
+                            )}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </motion.div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="settings">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="border-[#323232] bg-gradient-to-br from-[#1a1a1a]/80 to-[#161616]/80 backdrop-blur-sm rounded-xl shadow-lg shadow-black/20 overflow-hidden relative group">
+                {/* Top illuminated border */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#bcee45]/30 to-transparent"></div>
+                
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Settings className="mr-2 h-4 w-4 text-[#bcee45]" />
+                    Email Settings
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">
+                    Configure your email templates and settings
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+                        <Terminal className="mr-2 h-4 w-4 text-[#bcee45]" />
+                        Email Templates
+                      </h3>
+                      <EmailTemplates
+                        onTemplateSelect={(template) => {
+                          setSelectedTemplate(template);
+                          toast.success("Template selected successfully", {
+                            style: {
+                              background: "#232323",
+                              color: "white",
+                              border: "1px solid #323232"
+                            }
+                          });
+                        }}
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </TabsContent>
+        </Tabs>
+
+        {csvData && (
+          <EmailConfigDialog
+            isOpen={isDialogOpen}
+            onClose={() => setIsDialogOpen(false)}
+            csvData={csvData}
+            onCampaignStart={handleCampaignStart}
+          />
+        )}
+
+        {selectedCampaign && (
+          <CampaignDetailsDialog
+            isOpen={!!selectedCampaign}
+            onClose={() => setSelectedCampaign(null)}
+            campaign={selectedCampaign}
+          />
+        )}
+
+        {selectedEmail && (
+          <EmailPreviewDialog
+            isOpen={!!selectedEmail}
+            onClose={() => setSelectedEmail(null)}
+            email={selectedEmail}
+          />
+        )}
+        
+        {/* CSS for animations */}
+        <style jsx global>{`
+          .grid-pattern {
+            background-size: 25px 25px;
+            background-image: 
+              linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          }
+          
+          @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+          }
+          
+          .animate-blink {
+            animation: blink 1s infinite;
+          }
+        `}</style>
+      </motion.div>
     </div>
   );
 }

@@ -393,7 +393,7 @@ async function generateImage(prompt: string, contentType: string, imageStyle: st
     const titleText = prompt.length > 80 ? prompt.substring(0, 80) + "..." : prompt;
     
     // Template ID from your Bannerbear account - you can keep this or set up template mapping
-    const templateId = "RGlOVA5R8MXqbnPgXw"; // Your current template ID
+    const templateId = "1eGqK9b3zPgwDnaYpP"; // Your current template ID
     
     // Start building modifications array
     const modifications: any[] = [
@@ -408,7 +408,7 @@ async function generateImage(prompt: string, contentType: string, imageStyle: st
       // Use custom background from user
       modifications.push({
         name: "background",
-        image_url: userParams.customBackgroundUrl
+        // image_url: userParams.customBackgroundUrl
       });
     } else {
       // Use style-based background images
@@ -424,7 +424,7 @@ async function generateImage(prompt: string, contentType: string, imageStyle: st
       
       modifications.push({
         name: "background",
-        image_url: backgroundImages[imageStyle] || backgroundImages.default
+        // image_url: backgroundImages[imageStyle] || backgroundImages.default
       });
     }
     

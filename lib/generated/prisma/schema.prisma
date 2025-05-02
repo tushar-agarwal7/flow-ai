@@ -14,7 +14,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// User and Auth Models
 model User {
   id                     String                  @id @default(cuid())
   name                   String?
@@ -35,29 +34,19 @@ model User {
   analyticsEvents        AnalyticsEvent[] // Added for analytics tracking
   activityLogs           ActivityLog[] // Added relation to ActivityLog
   chatConversations      ChatConversation[] // Added relation to ChatConversation
-  campaigns              Campaign[] // Added relation to Campaign
+  campaigns              Campaign[]              @relation("UserCampaigns") // Marketing campaigns  
   documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   socialConnections      SocialConnection[] // Added relation to SocialConnection
   analyticsData          AnalyticsData[] // Added relation to AnalyticsData
   Account                Account[]
-}
-
-model Campaign {
-  id          String   @id @default(cuid())
-  name        String
-  tone        String
-  emailType   String // "generic" or "personalized"
-  context     String   @db.Text
-  status      String   @default("draft") // "draft", "sending", "completed", "failed", "partial"
-  userId      String
-  user        User     @relation(fields: [userId], references: [id])
-  leads       Lead[]
-  stats       Json? // Store campaign statistics
-  totalEmails Int      @default(0)
-  successful  Int      @default(0)
-  failed      Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  assistants             Assistant[]
+  phoneNumbers           PhoneNumber[]           @relation("UserPhoneNumbers")
+  voiceCampaigns         Campaign[]              @relation("UserVoiceCampaigns") // Voice campaigns
+  contactLists           contactList[]           @relation("UserContactLists")
+  credits                Float                   @default(20) // Credits for voice calls (1 credit = 1 minute)
+  callHistory            CallHistory[]           @relation("UserCallHistory")
+  incomingCallConfig     IncomingCallConfig?
+  emailCampaign          EmailCampaign[]
 }
 
 model Lead {
@@ -66,7 +55,7 @@ model Lead {
   name         String?
   data         Json // Additional context/info from CSV
   campaignId   String
-  campaign     Campaign  @relation(fields: [campaignId], references: [id])
+  campaign     Campaign? @relation(fields: [campaignId], references: [id])
   status       String    @default("pending") // "pending", "sent", "failed"
   sentAt       DateTime?
   emailContent String?   @db.Text // Store the generated email content
@@ -391,4 +380,212 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+enum speakFirstType {
+  CLIENT
+  AGENT
+}
+
+enum CampaignStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  PAUSED
+  FAILED
+}
+
+enum CampaignType {
+  OUTBOUND_CALLS
+  SMS
+  MIXED
+}
+
+model Assistant {
+  id                 String               @id @default(cuid())
+  name               String
+  goal               String?
+  companyName        String?
+  speakFirst         speakFirstType       @default(AGENT)
+  systemPrompt       String
+  model              String
+  voice              String               @default("Mark")
+  language           String               @default("english")
+  temprature         Float                @default(0.3)
+  maxCallDuration    Int                  @default(180)
+  userId             String
+  user               User                 @relation(fields: [userId], references: [id])
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  Campaign           Campaign[]
+  IncomingCallConfig IncomingCallConfig[]
+  knowledgeBase      KnowledgeBase[]
+}
+
+model IncomingCallConfig {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id])
+  assistantId String
+  assistant   Assistant @relation(fields: [assistantId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model PhoneNumber {
+  id        String     @id @default(cuid())
+  number    String     @unique
+  sid       String
+  authToken String
+  name      String
+  userId    String
+  user      User       @relation("UserPhoneNumbers", fields: [userId], references: [id])
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  Campaign  Campaign[]
+}
+
+model contact {
+  id          String  @id @default(cuid())
+  name        String?
+  phoneNumber String
+  email       String?
+  context     String?
+
+  contactListId String?
+  contactList   contactList? @relation(fields: [contactListId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model contactList {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  contacts    contact[]
+  userId      String
+  user        User       @relation("UserContactLists", fields: [userId], references: [id])
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  Campaign    Campaign[]
+}
+
+model Campaign {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+
+  // Existing relations
+  assistantId    String
+  voiceAssistant Assistant?  @relation(fields: [assistantId], references: [id])
+  numberId       String
+  number         PhoneNumber @relation(fields: [numberId], references: [id])
+  userId         String
+  user           User        @relation("UserVoiceCampaigns", fields: [userId], references: [id])
+  contactListId  String
+  contactList    contactList @relation(fields: [contactListId], references: [id])
+
+  // New fields
+  type                   CampaignType   @default(OUTBOUND_CALLS)
+  status                 CampaignStatus @default(PENDING)
+  startDate              DateTime?
+  endDate                DateTime?
+  maxAttempts            Int            @default(3) // Maximum call attempts per contact
+  callsPerDay            Int            @default(100) // Rate limiting
+  scheduleStart          DateTime? // Daily start time
+  scheduleEnd            DateTime? // Daily end time
+  timezone               String         @default("UTC")
+  maxCallsPerDay         Int            @default(100)
+  currentDayCallCount    Int            @default(0)
+  lastCallDate           DateTime?
+  startTime              String         @default("09:00")
+  endTime                String         @default("17:00")
+  leads                  Lead[]
+  marketingCampaignUsers User[]         @relation("UserCampaigns")
+  // Campaign results tracking
+  totalContacts          Int            @default(0)
+  completedContacts      Int            @default(0)
+  failedContacts         Int            @default(0)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Campaign execution logs
+  logs CampaignLog[]
+}
+
+model CampaignLog {
+  id         String   @id @default(cuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  message    String
+  level      String   @default("INFO")
+  timestamp  DateTime @default(now())
+}
+
+model CallHistory {
+  id             String    @id @default(cuid())
+  assistantName  String
+  campaignName   String
+  customerName   String?
+  customerNumber String
+  callAnswered   Boolean   @default(false)
+  callStartedAt  DateTime?
+  callEndedAt    DateTime?
+  callDuration   Int?
+  callSummary    String?   @db.Text
+  transcript     Json? // Store transcript as JSON for structured data
+  callSid        String?   @unique
+  ultravoxCallId String?   @unique
+  shortSummary   String?   @db.Text
+  metrics        Json? // Store call metrics
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  userId         String?
+  user           User?     @relation("UserCallHistory", fields: [userId], references: [id])
+}
+
+model KnowledgeBase {
+  id          String    @id @default(cuid())
+  name        String
+  content     String    @db.Text
+  assistantId String
+  assistant   Assistant @relation(fields: [assistantId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model EmailCampaign {
+  id          String      @id @default(cuid())
+  name        String
+  tone        String
+  emailType   String // "generic" or "personalized"
+  context     String      @db.Text
+  status      String      @default("draft") // "draft", "sending", "completed", "failed", "partial"
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  leads       EmailLead[]
+  stats       Json? // Store campaign statistics
+  totalEmails Int         @default(0)
+  successful  Int         @default(0)
+  failed      Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model EmailLead {
+  id            String        @id @default(cuid())
+  email         String
+  name          String?
+  data          Json // Additional context/info from CSV
+  campaignId    String
+  status        String        @default("pending") // "pending", "sent", "failed"
+  sentAt        DateTime?
+  emailContent  String?       @db.Text // Store the generated email content
+  subject       String? // Store the email subject
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  emailCampaign EmailCampaign @relation(fields: [campaignId], references: [id])
 }
