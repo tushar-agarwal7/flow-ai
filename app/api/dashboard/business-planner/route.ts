@@ -3,6 +3,48 @@ import { getSessionUser } from "@/lib/auth/auth";
 import { prisma } from "@/lib/prisma";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+
+
+// Add a new GET handler to fetch all plans for the current user
+export async function GET(request: Request) {
+  try {
+    const sessionUser = await getSessionUser();
+    
+    if (!sessionUser || !sessionUser.companyId) {
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+    
+    // Fetch all business plans for the user's company
+    const businessPlans = await prisma.businessPlan.findMany({
+      where: {
+        companyId: sessionUser.companyId
+      },
+      include: {
+        milestones: {
+          include: {
+            tasks: true
+          }
+        }
+      },
+      orderBy: {
+        createdAt: 'desc' // Most recent plans first
+      }
+    });
+    
+    return NextResponse.json(businessPlans);
+  } catch (error) {
+    console.error("Error fetching business plans:", error);
+    return NextResponse.json(
+      { message: "An error occurred while fetching business plans" },
+      { status: 500 }
+    );
+  }
+}
+
+
 export async function POST(request: Request) {
   try {
     const sessionUser = await getSessionUser();
