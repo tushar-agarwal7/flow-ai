@@ -35,7 +35,7 @@ const videoStyles = [
       'Smooth camera movement',
       'High-end product presentation'
     ],
-    prompt : `[Material transformation, cinematic VFX] The  appears in studio lighting. [Morphing animation] Its surface changes between colors, finishes, or materials (metal, glass, leather) to showcase options. [Slow camera orbit] as the transformation happens smoothly. [Final hero shot] holds on the most striking variant, surrounded by soft, atmospheric lighting`,
+    prompt : `Inside an Well lit studio [truck left, pan right, tracking shot] bullet time effect, a close-up reveals the product /{productName}/ of type /{productType}/, Cinematic lighting`,
   },
   {
     id: 1,
@@ -158,7 +158,7 @@ const containerVariants = {
   }
 };
 
-export function PromptSelector({ onSelectPrompt, productType, productName }) {
+export function PromptSelector({ onSelectPrompt, productType, productName }: { onSelectPrompt: any, productType: any, productName: any }) {
   const [selectedPrompt, setSelectedPrompt] = useState(null);
   const [expandedCard, setExpandedCard] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -180,28 +180,28 @@ export function PromptSelector({ onSelectPrompt, productType, productName }) {
     animateGlow();
   }, [glowControls]);
 
-  const handleSelectPrompt = (id) => {
+  const handleSelectPrompt = (id: any) => {
     setSelectedPrompt(id);
     const style = videoStyles.find(style => style.id === id);
-    const prompt = style.prompt
+    const prompt = style?.prompt
       .replace(/{productType}/g, productType || 'product')
       .replace(/{productName}/g, productName || 'product');
-    onSelectPrompt(prompt, style.title);
+    onSelectPrompt(prompt, style?.title);
   };
   
-  const toggleExpand = (id, e) => {
+  const toggleExpand = (id: any, e: any) => {
     e.stopPropagation();
     setExpandedCard(expandedCard === id ? null : id);
     setIsPlaying(false);
   };
   
-  const togglePlay = (e) => {
+  const togglePlay = (e: any) => {
     e.stopPropagation();
     if (videoRef.current) {
       if (isPlaying) {
-        videoRef.current.pause();
+        (videoRef.current as HTMLVideoElement).pause();
       } else {
-        videoRef.current.play();
+        (videoRef.current as HTMLVideoElement).play();
       }
       setIsPlaying(!isPlaying);
     }
