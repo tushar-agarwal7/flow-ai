@@ -1,19 +1,33 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Terminal, Zap, ChevronRight, BrainCircuit, Rocket, Target, Calendar, Users, DollarSign, BarChart, Sparkles } from "lucide-react";
+import { Terminal, Zap, ChevronRight, BrainCircuit, Rocket, Target, Calendar, Users, DollarSign, BarChart, Sparkles, ChevronLeft } from "lucide-react";
 import { PlannerForm } from "@/components/dashboard/business-planner/planner-form";
 import { PlanTimeline } from "@/components/dashboard/business-planner/plan-timeline";
+import { PlanList } from "@/components/dashboard/business-planner/plan-list";
 import { toast } from "sonner";
 import axios from "axios";
 
+// Define interface for BusinessPlan type
+interface BusinessPlan {
+  id: string;
+  name: string;
+  planData: any;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  milestones: any[];
+}
+
 export default function BusinessPlannerPage() {
-  const [step, setStep] = useState<"form" | "processing" | "result">("form");
+  // Possible view states: "list", "form", "processing", "result"
+  const [view, setView] = useState<"list" | "form" | "processing" | "result">("list");
   const [formData, setFormData] = useState<any>({});
   const [planData, setPlanData] = useState<any>(null);
+  const [selectedPlan, setSelectedPlan] = useState<BusinessPlan | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("Initializing your business plan...");
@@ -39,7 +53,7 @@ export default function BusinessPlannerPage() {
   // Handle form submission
   const handleFormSubmit = async (data: any) => {
     setFormData(data);
-    setStep("processing");
+    setView("processing");
     setLoading(true);
     setLoadingProgress(0);
 
@@ -62,7 +76,8 @@ export default function BusinessPlannerPage() {
       
       if (response.data) {
         setPlanData(response.data);
-        setStep("result");
+        setSelectedPlan(response.data);
+        setView("result");
         setLoadingProgress(100);
         setLoadingMessage("Business plan ready!");
         
@@ -83,11 +98,32 @@ export default function BusinessPlannerPage() {
           border: "1px solid #323232"
         }
       });
-      setStep("form");
+      setView("form");
     } finally {
       clearInterval(intervalId);
       setLoading(false);
     }
+  };
+
+  // Handle selecting a plan from the list
+  const handleSelectPlan = (plan: BusinessPlan) => {
+    setSelectedPlan(plan);
+    setPlanData(plan.planData);
+    setView("result");
+  };
+
+  // Handle creating a new plan
+  const handleNewPlan = () => {
+    setView("form");
+    setSelectedPlan(null);
+    setPlanData(null);
+  };
+
+  // Handle going back to the plan list
+  const handleBackToList = () => {
+    setView("list");
+    setSelectedPlan(null);
+    setPlanData(null);
   };
 
   return (
@@ -107,21 +143,46 @@ export default function BusinessPlannerPage() {
       </div>
       
       {/* Header */}
-      <div className="z-10 flex items-center space-x-4">
-        <div className="h-10 w-10 rounded-md bg-[#bcee45] flex items-center justify-center">
-          <BrainCircuit className="h-5 w-5 text-[#161616]" />
+      <div className="z-10 flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <div className="h-10 w-10 rounded-md bg-[#bcee45] flex items-center justify-center">
+            <BrainCircuit className="h-5 w-5 text-[#161616]" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-white">
+              Business <span className="text-[#bcee45]">Planner</span>
+            </h1>
+            <p className="text-gray-400">Generate a strategic business plan with AI</p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
-            Business <span className="text-[#bcee45]">Planner</span>
-          </h1>
-          <p className="text-gray-400">Generate a strategic business plan with AI</p>
-        </div>
+        
+        {/* Navigation buttons */}
+        {view !== "list" && (
+          <Button 
+            onClick={handleBackToList} 
+            variant="outline" 
+            className="bg-[#232323] border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+          >
+            <ChevronLeft className="mr-2 h-4 w-4" />
+            Back to Plans
+          </Button>
+        )}
       </div>
       
       {/* Main Content */}
       <div className="z-10 grid grid-cols-1 gap-8">
-        {step === "form" && (
+        {view === "list" && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+          >
+            <PlanList onSelectPlan={handleSelectPlan} onNewPlan={handleNewPlan} />
+          </motion.div>
+        )}
+        
+        {view === "form" && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -146,7 +207,7 @@ export default function BusinessPlannerPage() {
           </motion.div>
         )}
         
-        {step === "processing" && (
+        {view === "processing" && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -198,7 +259,7 @@ export default function BusinessPlannerPage() {
           </motion.div>
         )}
         
-        {step === "result" && planData && (
+        {view === "result" && planData && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -215,17 +276,31 @@ export default function BusinessPlannerPage() {
                     Strategic Business Plan: {planData.businessName}
                   </CardTitle>
                   
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="bg-[#232323] border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
-                    onClick={() => window.print()}
-                  >
-                    <span className="flex items-center">
-                      Export Plan
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </span>
-                  </Button>
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="bg-[#232323] border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+                      onClick={() => window.print()}
+                    >
+                      <span className="flex items-center">
+                        Export Plan
+                        <ChevronRight className="ml-2 h-4 w-4" />
+                      </span>
+                    </Button>
+                    
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="bg-[#232323] border-[#323232] text-gray-300 hover:bg-[#1a1a1a] hover:text-[#bcee45] hover:border-[#bcee45]/30"
+                      onClick={handleNewPlan}
+                    >
+                      <span className="flex items-center">
+                        Create New Plan
+                        <ChevronRight className="ml-2 h-4 w-4" />
+                      </span>
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="pt-6">
@@ -296,7 +371,7 @@ export default function BusinessPlannerPage() {
                   </h2>
                   
                   {/* Timeline component */}
-                  <PlanTimeline timelineData={planData.timeline} />
+                  <PlanTimeline timelineData={selectedPlan?.milestones || planData.timeline} />
                 </div>
               </CardContent>
             </Card>

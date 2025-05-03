@@ -1,11 +1,10 @@
-// auth.ts or auth.js file in your project root or src directory
+// auth.ts
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import type { User, Account } from "next-auth";
 import { setSessionCookie } from "@/lib/auth/auth";
 
-// console.log(process.env.GOOGLE_CLIENT_ID);
-const authOptions = {
+export const authOptions = {
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -18,7 +17,6 @@ const authOptions = {
         }
       }
     }),
-    // e.g., GithubProvider, GoogleProvider, etc.
   ],
   callbacks: {
     async signIn({ user, account }: { user: User; account: Account | null }) {
@@ -126,7 +124,11 @@ const authOptions = {
   },
 };
 
+// Create the handler and export it correctly for API routes
 const handler = NextAuth(authOptions);
 
-export { handler as GET, handler as POST };
-export const { auth, signIn, signOut } = handler;
+// Export the handler functions for use in API routes
+export { handler };
+
+// Export these for use with the Auth.js React components
+export const { auth, signIn, signOut } = NextAuth(authOptions);

@@ -1,3 +1,4 @@
-import { GET, POST } from "@/auth"
+import { handler } from "@/auth";
 
-export { GET, POST }
+export const GET = handler.GET;
+export const POST = handler.POST;
