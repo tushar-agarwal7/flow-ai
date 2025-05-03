@@ -47,6 +47,8 @@ model User {
   callHistory            CallHistory[]           @relation("UserCallHistory")
   incomingCallConfig     IncomingCallConfig?
   emailCampaign          EmailCampaign[]
+    businessPlans BusinessPlan[]
+
 }
 
 model Lead {
@@ -106,6 +108,8 @@ model Company {
   documentProcessingJobs DocumentProcessingJob[] // Added relation to DocumentProcessingJob
   createdAt              DateTime                    @default(now())
   updatedAt              DateTime                    @updatedAt
+    businessPlans BusinessPlan[]
+
 }
 
 model ContentItem {
@@ -589,3 +593,54 @@ model EmailLead {
   updatedAt     DateTime      @updatedAt
   emailCampaign EmailCampaign @relation(fields: [campaignId], references: [id])
 }
+
+
+// Add these models to your prisma/schema.prisma file
+
+// Business Plan model
+model BusinessPlan {
+  id          String         @id @default(cuid())
+  name        String
+  companyId   String
+  company     Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planData    Json           // Stores the full business plan JSON
+  status      String         @default("active") // "active", "archived", "draft"
+  milestones  PlanMilestone[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+// Plan Milestone model for tracking progress
+model PlanMilestone {
+  id            String      @id @default(cuid())
+  businessPlanId String
+  businessPlan   BusinessPlan @relation(fields: [businessPlanId], references: [id], onDelete: Cascade)
+  title         String
+  description   String      @db.Text
+  timeframe     String
+  category      String
+  status        String      @default("not_started") // "not_started", "in_progress", "completed", "delayed"
+  progress      Int         @default(0) // 0-100%
+  tasks         PlanTask[]
+  resources     String[]
+  metrics       String[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+// Plan Task model for tracking individual tasks
+model PlanTask {
+  id            String        @id @default(cuid())
+  milestoneId   String
+  milestone     PlanMilestone @relation(fields: [milestoneId], references: [id], onDelete: Cascade)
+  description   String        @db.Text
+  status        String        @default("not_started") // "not_started", "in_progress", "completed"
+  dueDate       DateTime?
+  assignedTo    String?       // Could be a user ID if you implement team features
+  notes         String?       @db.Text
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+

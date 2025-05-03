@@ -19,7 +19,8 @@ import {
   Zap,
   Sparkles,
   ChevronRight,
-  Video
+  Video,
+  BrainCircuit
 } from "lucide-react";
 
 const sidebarNavItems = [
@@ -50,21 +51,28 @@ const sidebarNavItems = [
     href: "/dashboard/voice-agent",
     icon: <Phone className="mr-2 h-4 w-4" />,
   },
-  {
-    title: "Content Generator",
-    href: "/dashboard/content",
-    icon: <FileText className="mr-2 h-4 w-4" />,
-  },
+  
   {
     title: "Email Marketing",
     href: "/dashboard/email",
     icon: <Mail className="mr-2 h-4 w-4" />,
   },
   {
-    title: "Analytics",
-    href: "/dashboard/analytics",
-    icon: <BarChart className="mr-2 h-4 w-4" />,
+    title: "Business Planner",
+    href: "/dashboard/business-planner",
+    icon: <BrainCircuit className="mr-2 h-4 w-4" />,
   },
+  {
+    title: "Content Generator",
+    href: "/dashboard/content",
+    icon: <FileText className="mr-2 h-4 w-4" />,
+  },
+
+  // {
+  //   title: "Analytics",
+  //   href: "/dashboard/analytics",
+  //   icon: <BarChart className="mr-2 h-4 w-4" />,
+  // },
   // {
   //   title: "Competition",
   //   href: "/dashboard/competition",

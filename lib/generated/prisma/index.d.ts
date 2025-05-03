@@ -183,6 +183,21 @@ export type EmailCampaign = $Result.DefaultSelection<Prisma.$EmailCampaignPayloa
  * 
  */
 export type EmailLead = $Result.DefaultSelection<Prisma.$EmailLeadPayload>
+/**
+ * Model BusinessPlan
+ * 
+ */
+export type BusinessPlan = $Result.DefaultSelection<Prisma.$BusinessPlanPayload>
+/**
+ * Model PlanMilestone
+ * 
+ */
+export type PlanMilestone = $Result.DefaultSelection<Prisma.$PlanMilestonePayload>
+/**
+ * Model PlanTask
+ * 
+ */
+export type PlanTask = $Result.DefaultSelection<Prisma.$PlanTaskPayload>
 
 /**
  * Enums
@@ -705,6 +720,36 @@ export class PrismaClient<
     * ```
     */
   get emailLead(): Prisma.EmailLeadDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.businessPlan`: Exposes CRUD operations for the **BusinessPlan** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BusinessPlans
+    * const businessPlans = await prisma.businessPlan.findMany()
+    * ```
+    */
+  get businessPlan(): Prisma.BusinessPlanDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.planMilestone`: Exposes CRUD operations for the **PlanMilestone** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlanMilestones
+    * const planMilestones = await prisma.planMilestone.findMany()
+    * ```
+    */
+  get planMilestone(): Prisma.PlanMilestoneDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.planTask`: Exposes CRUD operations for the **PlanTask** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlanTasks
+    * const planTasks = await prisma.planTask.findMany()
+    * ```
+    */
+  get planTask(): Prisma.PlanTaskDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1178,7 +1223,10 @@ export namespace Prisma {
     CallHistory: 'CallHistory',
     KnowledgeBase: 'KnowledgeBase',
     EmailCampaign: 'EmailCampaign',
-    EmailLead: 'EmailLead'
+    EmailLead: 'EmailLead',
+    BusinessPlan: 'BusinessPlan',
+    PlanMilestone: 'PlanMilestone',
+    PlanTask: 'PlanTask'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1197,7 +1245,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "productVideoSession" | "productVideo" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken" | "assistant" | "incomingCallConfig" | "phoneNumber" | "contact" | "contactList" | "campaign" | "campaignLog" | "callHistory" | "knowledgeBase" | "emailCampaign" | "emailLead"
+      modelProps: "user" | "lead" | "session" | "company" | "contentItem" | "voiceAgent" | "script" | "call" | "productPhotographySession" | "productImage" | "productVideoSession" | "productVideo" | "documentProcessingJob" | "documentChunk" | "document" | "activityLog" | "analyticsEvent" | "chatConversation" | "chatMessage" | "socialConnection" | "analyticsData" | "account" | "verificationToken" | "assistant" | "incomingCallConfig" | "phoneNumber" | "contact" | "contactList" | "campaign" | "campaignLog" | "callHistory" | "knowledgeBase" | "emailCampaign" | "emailLead" | "businessPlan" | "planMilestone" | "planTask"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3717,6 +3765,228 @@ export namespace Prisma {
           }
         }
       }
+      BusinessPlan: {
+        payload: Prisma.$BusinessPlanPayload<ExtArgs>
+        fields: Prisma.BusinessPlanFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BusinessPlanFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BusinessPlanFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          findFirst: {
+            args: Prisma.BusinessPlanFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BusinessPlanFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          findMany: {
+            args: Prisma.BusinessPlanFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>[]
+          }
+          create: {
+            args: Prisma.BusinessPlanCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          createMany: {
+            args: Prisma.BusinessPlanCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BusinessPlanCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>[]
+          }
+          delete: {
+            args: Prisma.BusinessPlanDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          update: {
+            args: Prisma.BusinessPlanUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          deleteMany: {
+            args: Prisma.BusinessPlanDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BusinessPlanUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BusinessPlanUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>[]
+          }
+          upsert: {
+            args: Prisma.BusinessPlanUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BusinessPlanPayload>
+          }
+          aggregate: {
+            args: Prisma.BusinessPlanAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBusinessPlan>
+          }
+          groupBy: {
+            args: Prisma.BusinessPlanGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BusinessPlanGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BusinessPlanCountArgs<ExtArgs>
+            result: $Utils.Optional<BusinessPlanCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlanMilestone: {
+        payload: Prisma.$PlanMilestonePayload<ExtArgs>
+        fields: Prisma.PlanMilestoneFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlanMilestoneFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlanMilestoneFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          findFirst: {
+            args: Prisma.PlanMilestoneFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlanMilestoneFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          findMany: {
+            args: Prisma.PlanMilestoneFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>[]
+          }
+          create: {
+            args: Prisma.PlanMilestoneCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          createMany: {
+            args: Prisma.PlanMilestoneCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlanMilestoneCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>[]
+          }
+          delete: {
+            args: Prisma.PlanMilestoneDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          update: {
+            args: Prisma.PlanMilestoneUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          deleteMany: {
+            args: Prisma.PlanMilestoneDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlanMilestoneUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlanMilestoneUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>[]
+          }
+          upsert: {
+            args: Prisma.PlanMilestoneUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanMilestonePayload>
+          }
+          aggregate: {
+            args: Prisma.PlanMilestoneAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlanMilestone>
+          }
+          groupBy: {
+            args: Prisma.PlanMilestoneGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlanMilestoneGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlanMilestoneCountArgs<ExtArgs>
+            result: $Utils.Optional<PlanMilestoneCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlanTask: {
+        payload: Prisma.$PlanTaskPayload<ExtArgs>
+        fields: Prisma.PlanTaskFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlanTaskFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlanTaskFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          findFirst: {
+            args: Prisma.PlanTaskFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlanTaskFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          findMany: {
+            args: Prisma.PlanTaskFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>[]
+          }
+          create: {
+            args: Prisma.PlanTaskCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          createMany: {
+            args: Prisma.PlanTaskCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlanTaskCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>[]
+          }
+          delete: {
+            args: Prisma.PlanTaskDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          update: {
+            args: Prisma.PlanTaskUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlanTaskDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlanTaskUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlanTaskUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>[]
+          }
+          upsert: {
+            args: Prisma.PlanTaskUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlanTaskPayload>
+          }
+          aggregate: {
+            args: Prisma.PlanTaskAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlanTask>
+          }
+          groupBy: {
+            args: Prisma.PlanTaskGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlanTaskGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlanTaskCountArgs<ExtArgs>
+            result: $Utils.Optional<PlanTaskCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3835,6 +4105,9 @@ export namespace Prisma {
     knowledgeBase?: KnowledgeBaseOmit
     emailCampaign?: EmailCampaignOmit
     emailLead?: EmailLeadOmit
+    businessPlan?: BusinessPlanOmit
+    planMilestone?: PlanMilestoneOmit
+    planTask?: PlanTaskOmit
   }
 
   /* Types for Logging */
@@ -3947,6 +4220,7 @@ export namespace Prisma {
     contactLists: number
     callHistory: number
     emailCampaign: number
+    businessPlans: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3968,6 +4242,7 @@ export namespace Prisma {
     contactLists?: boolean | UserCountOutputTypeCountContactListsArgs
     callHistory?: boolean | UserCountOutputTypeCountCallHistoryArgs
     emailCampaign?: boolean | UserCountOutputTypeCountEmailCampaignArgs
+    businessPlans?: boolean | UserCountOutputTypeCountBusinessPlansArgs
   }
 
   // Custom InputTypes
@@ -4107,6 +4382,13 @@ export namespace Prisma {
     where?: EmailCampaignWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountBusinessPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BusinessPlanWhereInput
+  }
+
 
   /**
    * Count Type CompanyCountOutputType
@@ -4125,6 +4407,7 @@ export namespace Prisma {
     videoSessions: number
     videos: number
     documentProcessingJobs: number
+    businessPlans: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4140,6 +4423,7 @@ export namespace Prisma {
     videoSessions?: boolean | CompanyCountOutputTypeCountVideoSessionsArgs
     videos?: boolean | CompanyCountOutputTypeCountVideosArgs
     documentProcessingJobs?: boolean | CompanyCountOutputTypeCountDocumentProcessingJobsArgs
+    businessPlans?: boolean | CompanyCountOutputTypeCountBusinessPlansArgs
   }
 
   // Custom InputTypes
@@ -4235,6 +4519,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountDocumentProcessingJobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DocumentProcessingJobWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountBusinessPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BusinessPlanWhereInput
   }
 
 
@@ -4594,6 +4885,68 @@ export namespace Prisma {
 
 
   /**
+   * Count Type BusinessPlanCountOutputType
+   */
+
+  export type BusinessPlanCountOutputType = {
+    milestones: number
+  }
+
+  export type BusinessPlanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    milestones?: boolean | BusinessPlanCountOutputTypeCountMilestonesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * BusinessPlanCountOutputType without action
+   */
+  export type BusinessPlanCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlanCountOutputType
+     */
+    select?: BusinessPlanCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BusinessPlanCountOutputType without action
+   */
+  export type BusinessPlanCountOutputTypeCountMilestonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlanMilestoneWhereInput
+  }
+
+
+  /**
+   * Count Type PlanMilestoneCountOutputType
+   */
+
+  export type PlanMilestoneCountOutputType = {
+    tasks: number
+  }
+
+  export type PlanMilestoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tasks?: boolean | PlanMilestoneCountOutputTypeCountTasksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PlanMilestoneCountOutputType without action
+   */
+  export type PlanMilestoneCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestoneCountOutputType
+     */
+    select?: PlanMilestoneCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PlanMilestoneCountOutputType without action
+   */
+  export type PlanMilestoneCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlanTaskWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -4871,6 +5224,7 @@ export namespace Prisma {
     callHistory?: boolean | User$callHistoryArgs<ExtArgs>
     incomingCallConfig?: boolean | User$incomingCallConfigArgs<ExtArgs>
     emailCampaign?: boolean | User$emailCampaignArgs<ExtArgs>
+    businessPlans?: boolean | User$businessPlansArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4943,6 +5297,7 @@ export namespace Prisma {
     callHistory?: boolean | User$callHistoryArgs<ExtArgs>
     incomingCallConfig?: boolean | User$incomingCallConfigArgs<ExtArgs>
     emailCampaign?: boolean | User$emailCampaignArgs<ExtArgs>
+    businessPlans?: boolean | User$businessPlansArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4975,6 +5330,7 @@ export namespace Prisma {
       callHistory: Prisma.$CallHistoryPayload<ExtArgs>[]
       incomingCallConfig: Prisma.$IncomingCallConfigPayload<ExtArgs> | null
       emailCampaign: Prisma.$EmailCampaignPayload<ExtArgs>[]
+      businessPlans: Prisma.$BusinessPlanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5403,6 +5759,7 @@ export namespace Prisma {
     callHistory<T extends User$callHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$callHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CallHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     incomingCallConfig<T extends User$incomingCallConfigArgs<ExtArgs> = {}>(args?: Subset<T, User$incomingCallConfigArgs<ExtArgs>>): Prisma__IncomingCallConfigClient<$Result.GetResult<Prisma.$IncomingCallConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     emailCampaign<T extends User$emailCampaignArgs<ExtArgs> = {}>(args?: Subset<T, User$emailCampaignArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    businessPlans<T extends User$businessPlansArgs<ExtArgs> = {}>(args?: Subset<T, User$businessPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6307,6 +6664,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmailCampaignScalarFieldEnum | EmailCampaignScalarFieldEnum[]
+  }
+
+  /**
+   * User.businessPlans
+   */
+  export type User$businessPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    where?: BusinessPlanWhereInput
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    cursor?: BusinessPlanWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BusinessPlanScalarFieldEnum | BusinessPlanScalarFieldEnum[]
   }
 
   /**
@@ -8780,6 +9161,7 @@ export namespace Prisma {
     videoSessions?: boolean | Company$videoSessionsArgs<ExtArgs>
     videos?: boolean | Company$videosArgs<ExtArgs>
     documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
+    businessPlans?: boolean | Company$businessPlansArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -8851,6 +9233,7 @@ export namespace Prisma {
     videoSessions?: boolean | Company$videoSessionsArgs<ExtArgs>
     videos?: boolean | Company$videosArgs<ExtArgs>
     documentProcessingJobs?: boolean | Company$documentProcessingJobsArgs<ExtArgs>
+    businessPlans?: boolean | Company$businessPlansArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8871,6 +9254,7 @@ export namespace Prisma {
       videoSessions: Prisma.$ProductVideoSessionPayload<ExtArgs>[]
       videos: Prisma.$ProductVideoPayload<ExtArgs>[]
       documentProcessingJobs: Prisma.$DocumentProcessingJobPayload<ExtArgs>[]
+      businessPlans: Prisma.$BusinessPlanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9294,6 +9678,7 @@ export namespace Prisma {
     videoSessions<T extends Company$videoSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     videos<T extends Company$videosArgs<ExtArgs> = {}>(args?: Subset<T, Company$videosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documentProcessingJobs<T extends Company$documentProcessingJobsArgs<ExtArgs> = {}>(args?: Subset<T, Company$documentProcessingJobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentProcessingJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    businessPlans<T extends Company$businessPlansArgs<ExtArgs> = {}>(args?: Subset<T, Company$businessPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10011,6 +10396,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DocumentProcessingJobScalarFieldEnum | DocumentProcessingJobScalarFieldEnum[]
+  }
+
+  /**
+   * Company.businessPlans
+   */
+  export type Company$businessPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    where?: BusinessPlanWhereInput
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    cursor?: BusinessPlanWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BusinessPlanScalarFieldEnum | BusinessPlanScalarFieldEnum[]
   }
 
   /**
@@ -44352,6 +44761,3452 @@ export namespace Prisma {
 
 
   /**
+   * Model BusinessPlan
+   */
+
+  export type AggregateBusinessPlan = {
+    _count: BusinessPlanCountAggregateOutputType | null
+    _min: BusinessPlanMinAggregateOutputType | null
+    _max: BusinessPlanMaxAggregateOutputType | null
+  }
+
+  export type BusinessPlanMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    companyId: string | null
+    userId: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BusinessPlanMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    companyId: string | null
+    userId: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BusinessPlanCountAggregateOutputType = {
+    id: number
+    name: number
+    companyId: number
+    userId: number
+    planData: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BusinessPlanMinAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    userId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BusinessPlanMaxAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    userId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BusinessPlanCountAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    userId?: true
+    planData?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BusinessPlanAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BusinessPlan to aggregate.
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BusinessPlans to fetch.
+     */
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BusinessPlanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BusinessPlans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BusinessPlans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BusinessPlans
+    **/
+    _count?: true | BusinessPlanCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BusinessPlanMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BusinessPlanMaxAggregateInputType
+  }
+
+  export type GetBusinessPlanAggregateType<T extends BusinessPlanAggregateArgs> = {
+        [P in keyof T & keyof AggregateBusinessPlan]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBusinessPlan[P]>
+      : GetScalarType<T[P], AggregateBusinessPlan[P]>
+  }
+
+
+
+
+  export type BusinessPlanGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BusinessPlanWhereInput
+    orderBy?: BusinessPlanOrderByWithAggregationInput | BusinessPlanOrderByWithAggregationInput[]
+    by: BusinessPlanScalarFieldEnum[] | BusinessPlanScalarFieldEnum
+    having?: BusinessPlanScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BusinessPlanCountAggregateInputType | true
+    _min?: BusinessPlanMinAggregateInputType
+    _max?: BusinessPlanMaxAggregateInputType
+  }
+
+  export type BusinessPlanGroupByOutputType = {
+    id: string
+    name: string
+    companyId: string
+    userId: string
+    planData: JsonValue
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: BusinessPlanCountAggregateOutputType | null
+    _min: BusinessPlanMinAggregateOutputType | null
+    _max: BusinessPlanMaxAggregateOutputType | null
+  }
+
+  type GetBusinessPlanGroupByPayload<T extends BusinessPlanGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BusinessPlanGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BusinessPlanGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BusinessPlanGroupByOutputType[P]>
+            : GetScalarType<T[P], BusinessPlanGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BusinessPlanSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    userId?: boolean
+    planData?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    milestones?: boolean | BusinessPlan$milestonesArgs<ExtArgs>
+    _count?: boolean | BusinessPlanCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["businessPlan"]>
+
+  export type BusinessPlanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    userId?: boolean
+    planData?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["businessPlan"]>
+
+  export type BusinessPlanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    userId?: boolean
+    planData?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["businessPlan"]>
+
+  export type BusinessPlanSelectScalar = {
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    userId?: boolean
+    planData?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BusinessPlanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "companyId" | "userId" | "planData" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["businessPlan"]>
+  export type BusinessPlanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    milestones?: boolean | BusinessPlan$milestonesArgs<ExtArgs>
+    _count?: boolean | BusinessPlanCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type BusinessPlanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type BusinessPlanIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $BusinessPlanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BusinessPlan"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+      milestones: Prisma.$PlanMilestonePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      companyId: string
+      userId: string
+      planData: Prisma.JsonValue
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["businessPlan"]>
+    composites: {}
+  }
+
+  type BusinessPlanGetPayload<S extends boolean | null | undefined | BusinessPlanDefaultArgs> = $Result.GetResult<Prisma.$BusinessPlanPayload, S>
+
+  type BusinessPlanCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BusinessPlanFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BusinessPlanCountAggregateInputType | true
+    }
+
+  export interface BusinessPlanDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BusinessPlan'], meta: { name: 'BusinessPlan' } }
+    /**
+     * Find zero or one BusinessPlan that matches the filter.
+     * @param {BusinessPlanFindUniqueArgs} args - Arguments to find a BusinessPlan
+     * @example
+     * // Get one BusinessPlan
+     * const businessPlan = await prisma.businessPlan.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BusinessPlanFindUniqueArgs>(args: SelectSubset<T, BusinessPlanFindUniqueArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BusinessPlan that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BusinessPlanFindUniqueOrThrowArgs} args - Arguments to find a BusinessPlan
+     * @example
+     * // Get one BusinessPlan
+     * const businessPlan = await prisma.businessPlan.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BusinessPlanFindUniqueOrThrowArgs>(args: SelectSubset<T, BusinessPlanFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BusinessPlan that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanFindFirstArgs} args - Arguments to find a BusinessPlan
+     * @example
+     * // Get one BusinessPlan
+     * const businessPlan = await prisma.businessPlan.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BusinessPlanFindFirstArgs>(args?: SelectSubset<T, BusinessPlanFindFirstArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BusinessPlan that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanFindFirstOrThrowArgs} args - Arguments to find a BusinessPlan
+     * @example
+     * // Get one BusinessPlan
+     * const businessPlan = await prisma.businessPlan.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BusinessPlanFindFirstOrThrowArgs>(args?: SelectSubset<T, BusinessPlanFindFirstOrThrowArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BusinessPlans that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BusinessPlans
+     * const businessPlans = await prisma.businessPlan.findMany()
+     * 
+     * // Get first 10 BusinessPlans
+     * const businessPlans = await prisma.businessPlan.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const businessPlanWithIdOnly = await prisma.businessPlan.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BusinessPlanFindManyArgs>(args?: SelectSubset<T, BusinessPlanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BusinessPlan.
+     * @param {BusinessPlanCreateArgs} args - Arguments to create a BusinessPlan.
+     * @example
+     * // Create one BusinessPlan
+     * const BusinessPlan = await prisma.businessPlan.create({
+     *   data: {
+     *     // ... data to create a BusinessPlan
+     *   }
+     * })
+     * 
+     */
+    create<T extends BusinessPlanCreateArgs>(args: SelectSubset<T, BusinessPlanCreateArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BusinessPlans.
+     * @param {BusinessPlanCreateManyArgs} args - Arguments to create many BusinessPlans.
+     * @example
+     * // Create many BusinessPlans
+     * const businessPlan = await prisma.businessPlan.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BusinessPlanCreateManyArgs>(args?: SelectSubset<T, BusinessPlanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BusinessPlans and returns the data saved in the database.
+     * @param {BusinessPlanCreateManyAndReturnArgs} args - Arguments to create many BusinessPlans.
+     * @example
+     * // Create many BusinessPlans
+     * const businessPlan = await prisma.businessPlan.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BusinessPlans and only return the `id`
+     * const businessPlanWithIdOnly = await prisma.businessPlan.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BusinessPlanCreateManyAndReturnArgs>(args?: SelectSubset<T, BusinessPlanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BusinessPlan.
+     * @param {BusinessPlanDeleteArgs} args - Arguments to delete one BusinessPlan.
+     * @example
+     * // Delete one BusinessPlan
+     * const BusinessPlan = await prisma.businessPlan.delete({
+     *   where: {
+     *     // ... filter to delete one BusinessPlan
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BusinessPlanDeleteArgs>(args: SelectSubset<T, BusinessPlanDeleteArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BusinessPlan.
+     * @param {BusinessPlanUpdateArgs} args - Arguments to update one BusinessPlan.
+     * @example
+     * // Update one BusinessPlan
+     * const businessPlan = await prisma.businessPlan.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BusinessPlanUpdateArgs>(args: SelectSubset<T, BusinessPlanUpdateArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BusinessPlans.
+     * @param {BusinessPlanDeleteManyArgs} args - Arguments to filter BusinessPlans to delete.
+     * @example
+     * // Delete a few BusinessPlans
+     * const { count } = await prisma.businessPlan.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BusinessPlanDeleteManyArgs>(args?: SelectSubset<T, BusinessPlanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BusinessPlans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BusinessPlans
+     * const businessPlan = await prisma.businessPlan.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BusinessPlanUpdateManyArgs>(args: SelectSubset<T, BusinessPlanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BusinessPlans and returns the data updated in the database.
+     * @param {BusinessPlanUpdateManyAndReturnArgs} args - Arguments to update many BusinessPlans.
+     * @example
+     * // Update many BusinessPlans
+     * const businessPlan = await prisma.businessPlan.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BusinessPlans and only return the `id`
+     * const businessPlanWithIdOnly = await prisma.businessPlan.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BusinessPlanUpdateManyAndReturnArgs>(args: SelectSubset<T, BusinessPlanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BusinessPlan.
+     * @param {BusinessPlanUpsertArgs} args - Arguments to update or create a BusinessPlan.
+     * @example
+     * // Update or create a BusinessPlan
+     * const businessPlan = await prisma.businessPlan.upsert({
+     *   create: {
+     *     // ... data to create a BusinessPlan
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BusinessPlan we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BusinessPlanUpsertArgs>(args: SelectSubset<T, BusinessPlanUpsertArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BusinessPlans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanCountArgs} args - Arguments to filter BusinessPlans to count.
+     * @example
+     * // Count the number of BusinessPlans
+     * const count = await prisma.businessPlan.count({
+     *   where: {
+     *     // ... the filter for the BusinessPlans we want to count
+     *   }
+     * })
+    **/
+    count<T extends BusinessPlanCountArgs>(
+      args?: Subset<T, BusinessPlanCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BusinessPlanCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BusinessPlan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BusinessPlanAggregateArgs>(args: Subset<T, BusinessPlanAggregateArgs>): Prisma.PrismaPromise<GetBusinessPlanAggregateType<T>>
+
+    /**
+     * Group by BusinessPlan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BusinessPlanGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BusinessPlanGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BusinessPlanGroupByArgs['orderBy'] }
+        : { orderBy?: BusinessPlanGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BusinessPlanGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBusinessPlanGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BusinessPlan model
+   */
+  readonly fields: BusinessPlanFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BusinessPlan.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BusinessPlanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    milestones<T extends BusinessPlan$milestonesArgs<ExtArgs> = {}>(args?: Subset<T, BusinessPlan$milestonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BusinessPlan model
+   */
+  interface BusinessPlanFieldRefs {
+    readonly id: FieldRef<"BusinessPlan", 'String'>
+    readonly name: FieldRef<"BusinessPlan", 'String'>
+    readonly companyId: FieldRef<"BusinessPlan", 'String'>
+    readonly userId: FieldRef<"BusinessPlan", 'String'>
+    readonly planData: FieldRef<"BusinessPlan", 'Json'>
+    readonly status: FieldRef<"BusinessPlan", 'String'>
+    readonly createdAt: FieldRef<"BusinessPlan", 'DateTime'>
+    readonly updatedAt: FieldRef<"BusinessPlan", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BusinessPlan findUnique
+   */
+  export type BusinessPlanFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter, which BusinessPlan to fetch.
+     */
+    where: BusinessPlanWhereUniqueInput
+  }
+
+  /**
+   * BusinessPlan findUniqueOrThrow
+   */
+  export type BusinessPlanFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter, which BusinessPlan to fetch.
+     */
+    where: BusinessPlanWhereUniqueInput
+  }
+
+  /**
+   * BusinessPlan findFirst
+   */
+  export type BusinessPlanFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter, which BusinessPlan to fetch.
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BusinessPlans to fetch.
+     */
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BusinessPlans.
+     */
+    cursor?: BusinessPlanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BusinessPlans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BusinessPlans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BusinessPlans.
+     */
+    distinct?: BusinessPlanScalarFieldEnum | BusinessPlanScalarFieldEnum[]
+  }
+
+  /**
+   * BusinessPlan findFirstOrThrow
+   */
+  export type BusinessPlanFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter, which BusinessPlan to fetch.
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BusinessPlans to fetch.
+     */
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BusinessPlans.
+     */
+    cursor?: BusinessPlanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BusinessPlans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BusinessPlans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BusinessPlans.
+     */
+    distinct?: BusinessPlanScalarFieldEnum | BusinessPlanScalarFieldEnum[]
+  }
+
+  /**
+   * BusinessPlan findMany
+   */
+  export type BusinessPlanFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter, which BusinessPlans to fetch.
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BusinessPlans to fetch.
+     */
+    orderBy?: BusinessPlanOrderByWithRelationInput | BusinessPlanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BusinessPlans.
+     */
+    cursor?: BusinessPlanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BusinessPlans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BusinessPlans.
+     */
+    skip?: number
+    distinct?: BusinessPlanScalarFieldEnum | BusinessPlanScalarFieldEnum[]
+  }
+
+  /**
+   * BusinessPlan create
+   */
+  export type BusinessPlanCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BusinessPlan.
+     */
+    data: XOR<BusinessPlanCreateInput, BusinessPlanUncheckedCreateInput>
+  }
+
+  /**
+   * BusinessPlan createMany
+   */
+  export type BusinessPlanCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BusinessPlans.
+     */
+    data: BusinessPlanCreateManyInput | BusinessPlanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BusinessPlan createManyAndReturn
+   */
+  export type BusinessPlanCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * The data used to create many BusinessPlans.
+     */
+    data: BusinessPlanCreateManyInput | BusinessPlanCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BusinessPlan update
+   */
+  export type BusinessPlanUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BusinessPlan.
+     */
+    data: XOR<BusinessPlanUpdateInput, BusinessPlanUncheckedUpdateInput>
+    /**
+     * Choose, which BusinessPlan to update.
+     */
+    where: BusinessPlanWhereUniqueInput
+  }
+
+  /**
+   * BusinessPlan updateMany
+   */
+  export type BusinessPlanUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BusinessPlans.
+     */
+    data: XOR<BusinessPlanUpdateManyMutationInput, BusinessPlanUncheckedUpdateManyInput>
+    /**
+     * Filter which BusinessPlans to update
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * Limit how many BusinessPlans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BusinessPlan updateManyAndReturn
+   */
+  export type BusinessPlanUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * The data used to update BusinessPlans.
+     */
+    data: XOR<BusinessPlanUpdateManyMutationInput, BusinessPlanUncheckedUpdateManyInput>
+    /**
+     * Filter which BusinessPlans to update
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * Limit how many BusinessPlans to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BusinessPlan upsert
+   */
+  export type BusinessPlanUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BusinessPlan to update in case it exists.
+     */
+    where: BusinessPlanWhereUniqueInput
+    /**
+     * In case the BusinessPlan found by the `where` argument doesn't exist, create a new BusinessPlan with this data.
+     */
+    create: XOR<BusinessPlanCreateInput, BusinessPlanUncheckedCreateInput>
+    /**
+     * In case the BusinessPlan was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BusinessPlanUpdateInput, BusinessPlanUncheckedUpdateInput>
+  }
+
+  /**
+   * BusinessPlan delete
+   */
+  export type BusinessPlanDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+    /**
+     * Filter which BusinessPlan to delete.
+     */
+    where: BusinessPlanWhereUniqueInput
+  }
+
+  /**
+   * BusinessPlan deleteMany
+   */
+  export type BusinessPlanDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BusinessPlans to delete
+     */
+    where?: BusinessPlanWhereInput
+    /**
+     * Limit how many BusinessPlans to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BusinessPlan.milestones
+   */
+  export type BusinessPlan$milestonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    where?: PlanMilestoneWhereInput
+    orderBy?: PlanMilestoneOrderByWithRelationInput | PlanMilestoneOrderByWithRelationInput[]
+    cursor?: PlanMilestoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlanMilestoneScalarFieldEnum | PlanMilestoneScalarFieldEnum[]
+  }
+
+  /**
+   * BusinessPlan without action
+   */
+  export type BusinessPlanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BusinessPlan
+     */
+    select?: BusinessPlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BusinessPlan
+     */
+    omit?: BusinessPlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessPlanInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlanMilestone
+   */
+
+  export type AggregatePlanMilestone = {
+    _count: PlanMilestoneCountAggregateOutputType | null
+    _avg: PlanMilestoneAvgAggregateOutputType | null
+    _sum: PlanMilestoneSumAggregateOutputType | null
+    _min: PlanMilestoneMinAggregateOutputType | null
+    _max: PlanMilestoneMaxAggregateOutputType | null
+  }
+
+  export type PlanMilestoneAvgAggregateOutputType = {
+    progress: number | null
+  }
+
+  export type PlanMilestoneSumAggregateOutputType = {
+    progress: number | null
+  }
+
+  export type PlanMilestoneMinAggregateOutputType = {
+    id: string | null
+    businessPlanId: string | null
+    title: string | null
+    description: string | null
+    timeframe: string | null
+    category: string | null
+    status: string | null
+    progress: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlanMilestoneMaxAggregateOutputType = {
+    id: string | null
+    businessPlanId: string | null
+    title: string | null
+    description: string | null
+    timeframe: string | null
+    category: string | null
+    status: string | null
+    progress: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlanMilestoneCountAggregateOutputType = {
+    id: number
+    businessPlanId: number
+    title: number
+    description: number
+    timeframe: number
+    category: number
+    status: number
+    progress: number
+    resources: number
+    metrics: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlanMilestoneAvgAggregateInputType = {
+    progress?: true
+  }
+
+  export type PlanMilestoneSumAggregateInputType = {
+    progress?: true
+  }
+
+  export type PlanMilestoneMinAggregateInputType = {
+    id?: true
+    businessPlanId?: true
+    title?: true
+    description?: true
+    timeframe?: true
+    category?: true
+    status?: true
+    progress?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlanMilestoneMaxAggregateInputType = {
+    id?: true
+    businessPlanId?: true
+    title?: true
+    description?: true
+    timeframe?: true
+    category?: true
+    status?: true
+    progress?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlanMilestoneCountAggregateInputType = {
+    id?: true
+    businessPlanId?: true
+    title?: true
+    description?: true
+    timeframe?: true
+    category?: true
+    status?: true
+    progress?: true
+    resources?: true
+    metrics?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlanMilestoneAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlanMilestone to aggregate.
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanMilestones to fetch.
+     */
+    orderBy?: PlanMilestoneOrderByWithRelationInput | PlanMilestoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlanMilestoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanMilestones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanMilestones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlanMilestones
+    **/
+    _count?: true | PlanMilestoneCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlanMilestoneAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlanMilestoneSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlanMilestoneMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlanMilestoneMaxAggregateInputType
+  }
+
+  export type GetPlanMilestoneAggregateType<T extends PlanMilestoneAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlanMilestone]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlanMilestone[P]>
+      : GetScalarType<T[P], AggregatePlanMilestone[P]>
+  }
+
+
+
+
+  export type PlanMilestoneGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlanMilestoneWhereInput
+    orderBy?: PlanMilestoneOrderByWithAggregationInput | PlanMilestoneOrderByWithAggregationInput[]
+    by: PlanMilestoneScalarFieldEnum[] | PlanMilestoneScalarFieldEnum
+    having?: PlanMilestoneScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlanMilestoneCountAggregateInputType | true
+    _avg?: PlanMilestoneAvgAggregateInputType
+    _sum?: PlanMilestoneSumAggregateInputType
+    _min?: PlanMilestoneMinAggregateInputType
+    _max?: PlanMilestoneMaxAggregateInputType
+  }
+
+  export type PlanMilestoneGroupByOutputType = {
+    id: string
+    businessPlanId: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status: string
+    progress: number
+    resources: string[]
+    metrics: string[]
+    createdAt: Date
+    updatedAt: Date
+    _count: PlanMilestoneCountAggregateOutputType | null
+    _avg: PlanMilestoneAvgAggregateOutputType | null
+    _sum: PlanMilestoneSumAggregateOutputType | null
+    _min: PlanMilestoneMinAggregateOutputType | null
+    _max: PlanMilestoneMaxAggregateOutputType | null
+  }
+
+  type GetPlanMilestoneGroupByPayload<T extends PlanMilestoneGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlanMilestoneGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlanMilestoneGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlanMilestoneGroupByOutputType[P]>
+            : GetScalarType<T[P], PlanMilestoneGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlanMilestoneSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessPlanId?: boolean
+    title?: boolean
+    description?: boolean
+    timeframe?: boolean
+    category?: boolean
+    status?: boolean
+    progress?: boolean
+    resources?: boolean
+    metrics?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+    tasks?: boolean | PlanMilestone$tasksArgs<ExtArgs>
+    _count?: boolean | PlanMilestoneCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planMilestone"]>
+
+  export type PlanMilestoneSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessPlanId?: boolean
+    title?: boolean
+    description?: boolean
+    timeframe?: boolean
+    category?: boolean
+    status?: boolean
+    progress?: boolean
+    resources?: boolean
+    metrics?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planMilestone"]>
+
+  export type PlanMilestoneSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessPlanId?: boolean
+    title?: boolean
+    description?: boolean
+    timeframe?: boolean
+    category?: boolean
+    status?: boolean
+    progress?: boolean
+    resources?: boolean
+    metrics?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planMilestone"]>
+
+  export type PlanMilestoneSelectScalar = {
+    id?: boolean
+    businessPlanId?: boolean
+    title?: boolean
+    description?: boolean
+    timeframe?: boolean
+    category?: boolean
+    status?: boolean
+    progress?: boolean
+    resources?: boolean
+    metrics?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlanMilestoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "businessPlanId" | "title" | "description" | "timeframe" | "category" | "status" | "progress" | "resources" | "metrics" | "createdAt" | "updatedAt", ExtArgs["result"]["planMilestone"]>
+  export type PlanMilestoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+    tasks?: boolean | PlanMilestone$tasksArgs<ExtArgs>
+    _count?: boolean | PlanMilestoneCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PlanMilestoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+  }
+  export type PlanMilestoneIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    businessPlan?: boolean | BusinessPlanDefaultArgs<ExtArgs>
+  }
+
+  export type $PlanMilestonePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlanMilestone"
+    objects: {
+      businessPlan: Prisma.$BusinessPlanPayload<ExtArgs>
+      tasks: Prisma.$PlanTaskPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      businessPlanId: string
+      title: string
+      description: string
+      timeframe: string
+      category: string
+      status: string
+      progress: number
+      resources: string[]
+      metrics: string[]
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["planMilestone"]>
+    composites: {}
+  }
+
+  type PlanMilestoneGetPayload<S extends boolean | null | undefined | PlanMilestoneDefaultArgs> = $Result.GetResult<Prisma.$PlanMilestonePayload, S>
+
+  type PlanMilestoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlanMilestoneFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PlanMilestoneCountAggregateInputType | true
+    }
+
+  export interface PlanMilestoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlanMilestone'], meta: { name: 'PlanMilestone' } }
+    /**
+     * Find zero or one PlanMilestone that matches the filter.
+     * @param {PlanMilestoneFindUniqueArgs} args - Arguments to find a PlanMilestone
+     * @example
+     * // Get one PlanMilestone
+     * const planMilestone = await prisma.planMilestone.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlanMilestoneFindUniqueArgs>(args: SelectSubset<T, PlanMilestoneFindUniqueArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlanMilestone that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlanMilestoneFindUniqueOrThrowArgs} args - Arguments to find a PlanMilestone
+     * @example
+     * // Get one PlanMilestone
+     * const planMilestone = await prisma.planMilestone.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlanMilestoneFindUniqueOrThrowArgs>(args: SelectSubset<T, PlanMilestoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlanMilestone that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneFindFirstArgs} args - Arguments to find a PlanMilestone
+     * @example
+     * // Get one PlanMilestone
+     * const planMilestone = await prisma.planMilestone.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlanMilestoneFindFirstArgs>(args?: SelectSubset<T, PlanMilestoneFindFirstArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlanMilestone that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneFindFirstOrThrowArgs} args - Arguments to find a PlanMilestone
+     * @example
+     * // Get one PlanMilestone
+     * const planMilestone = await prisma.planMilestone.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlanMilestoneFindFirstOrThrowArgs>(args?: SelectSubset<T, PlanMilestoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlanMilestones that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlanMilestones
+     * const planMilestones = await prisma.planMilestone.findMany()
+     * 
+     * // Get first 10 PlanMilestones
+     * const planMilestones = await prisma.planMilestone.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const planMilestoneWithIdOnly = await prisma.planMilestone.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlanMilestoneFindManyArgs>(args?: SelectSubset<T, PlanMilestoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlanMilestone.
+     * @param {PlanMilestoneCreateArgs} args - Arguments to create a PlanMilestone.
+     * @example
+     * // Create one PlanMilestone
+     * const PlanMilestone = await prisma.planMilestone.create({
+     *   data: {
+     *     // ... data to create a PlanMilestone
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlanMilestoneCreateArgs>(args: SelectSubset<T, PlanMilestoneCreateArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlanMilestones.
+     * @param {PlanMilestoneCreateManyArgs} args - Arguments to create many PlanMilestones.
+     * @example
+     * // Create many PlanMilestones
+     * const planMilestone = await prisma.planMilestone.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlanMilestoneCreateManyArgs>(args?: SelectSubset<T, PlanMilestoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlanMilestones and returns the data saved in the database.
+     * @param {PlanMilestoneCreateManyAndReturnArgs} args - Arguments to create many PlanMilestones.
+     * @example
+     * // Create many PlanMilestones
+     * const planMilestone = await prisma.planMilestone.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlanMilestones and only return the `id`
+     * const planMilestoneWithIdOnly = await prisma.planMilestone.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlanMilestoneCreateManyAndReturnArgs>(args?: SelectSubset<T, PlanMilestoneCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlanMilestone.
+     * @param {PlanMilestoneDeleteArgs} args - Arguments to delete one PlanMilestone.
+     * @example
+     * // Delete one PlanMilestone
+     * const PlanMilestone = await prisma.planMilestone.delete({
+     *   where: {
+     *     // ... filter to delete one PlanMilestone
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlanMilestoneDeleteArgs>(args: SelectSubset<T, PlanMilestoneDeleteArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlanMilestone.
+     * @param {PlanMilestoneUpdateArgs} args - Arguments to update one PlanMilestone.
+     * @example
+     * // Update one PlanMilestone
+     * const planMilestone = await prisma.planMilestone.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlanMilestoneUpdateArgs>(args: SelectSubset<T, PlanMilestoneUpdateArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlanMilestones.
+     * @param {PlanMilestoneDeleteManyArgs} args - Arguments to filter PlanMilestones to delete.
+     * @example
+     * // Delete a few PlanMilestones
+     * const { count } = await prisma.planMilestone.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlanMilestoneDeleteManyArgs>(args?: SelectSubset<T, PlanMilestoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlanMilestones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlanMilestones
+     * const planMilestone = await prisma.planMilestone.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlanMilestoneUpdateManyArgs>(args: SelectSubset<T, PlanMilestoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlanMilestones and returns the data updated in the database.
+     * @param {PlanMilestoneUpdateManyAndReturnArgs} args - Arguments to update many PlanMilestones.
+     * @example
+     * // Update many PlanMilestones
+     * const planMilestone = await prisma.planMilestone.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PlanMilestones and only return the `id`
+     * const planMilestoneWithIdOnly = await prisma.planMilestone.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PlanMilestoneUpdateManyAndReturnArgs>(args: SelectSubset<T, PlanMilestoneUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlanMilestone.
+     * @param {PlanMilestoneUpsertArgs} args - Arguments to update or create a PlanMilestone.
+     * @example
+     * // Update or create a PlanMilestone
+     * const planMilestone = await prisma.planMilestone.upsert({
+     *   create: {
+     *     // ... data to create a PlanMilestone
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlanMilestone we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlanMilestoneUpsertArgs>(args: SelectSubset<T, PlanMilestoneUpsertArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlanMilestones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneCountArgs} args - Arguments to filter PlanMilestones to count.
+     * @example
+     * // Count the number of PlanMilestones
+     * const count = await prisma.planMilestone.count({
+     *   where: {
+     *     // ... the filter for the PlanMilestones we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlanMilestoneCountArgs>(
+      args?: Subset<T, PlanMilestoneCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlanMilestoneCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlanMilestone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlanMilestoneAggregateArgs>(args: Subset<T, PlanMilestoneAggregateArgs>): Prisma.PrismaPromise<GetPlanMilestoneAggregateType<T>>
+
+    /**
+     * Group by PlanMilestone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanMilestoneGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlanMilestoneGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlanMilestoneGroupByArgs['orderBy'] }
+        : { orderBy?: PlanMilestoneGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlanMilestoneGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlanMilestoneGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlanMilestone model
+   */
+  readonly fields: PlanMilestoneFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlanMilestone.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlanMilestoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    businessPlan<T extends BusinessPlanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessPlanDefaultArgs<ExtArgs>>): Prisma__BusinessPlanClient<$Result.GetResult<Prisma.$BusinessPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tasks<T extends PlanMilestone$tasksArgs<ExtArgs> = {}>(args?: Subset<T, PlanMilestone$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlanMilestone model
+   */
+  interface PlanMilestoneFieldRefs {
+    readonly id: FieldRef<"PlanMilestone", 'String'>
+    readonly businessPlanId: FieldRef<"PlanMilestone", 'String'>
+    readonly title: FieldRef<"PlanMilestone", 'String'>
+    readonly description: FieldRef<"PlanMilestone", 'String'>
+    readonly timeframe: FieldRef<"PlanMilestone", 'String'>
+    readonly category: FieldRef<"PlanMilestone", 'String'>
+    readonly status: FieldRef<"PlanMilestone", 'String'>
+    readonly progress: FieldRef<"PlanMilestone", 'Int'>
+    readonly resources: FieldRef<"PlanMilestone", 'String[]'>
+    readonly metrics: FieldRef<"PlanMilestone", 'String[]'>
+    readonly createdAt: FieldRef<"PlanMilestone", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlanMilestone", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlanMilestone findUnique
+   */
+  export type PlanMilestoneFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanMilestone to fetch.
+     */
+    where: PlanMilestoneWhereUniqueInput
+  }
+
+  /**
+   * PlanMilestone findUniqueOrThrow
+   */
+  export type PlanMilestoneFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanMilestone to fetch.
+     */
+    where: PlanMilestoneWhereUniqueInput
+  }
+
+  /**
+   * PlanMilestone findFirst
+   */
+  export type PlanMilestoneFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanMilestone to fetch.
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanMilestones to fetch.
+     */
+    orderBy?: PlanMilestoneOrderByWithRelationInput | PlanMilestoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlanMilestones.
+     */
+    cursor?: PlanMilestoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanMilestones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanMilestones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlanMilestones.
+     */
+    distinct?: PlanMilestoneScalarFieldEnum | PlanMilestoneScalarFieldEnum[]
+  }
+
+  /**
+   * PlanMilestone findFirstOrThrow
+   */
+  export type PlanMilestoneFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanMilestone to fetch.
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanMilestones to fetch.
+     */
+    orderBy?: PlanMilestoneOrderByWithRelationInput | PlanMilestoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlanMilestones.
+     */
+    cursor?: PlanMilestoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanMilestones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanMilestones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlanMilestones.
+     */
+    distinct?: PlanMilestoneScalarFieldEnum | PlanMilestoneScalarFieldEnum[]
+  }
+
+  /**
+   * PlanMilestone findMany
+   */
+  export type PlanMilestoneFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanMilestones to fetch.
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanMilestones to fetch.
+     */
+    orderBy?: PlanMilestoneOrderByWithRelationInput | PlanMilestoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlanMilestones.
+     */
+    cursor?: PlanMilestoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanMilestones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanMilestones.
+     */
+    skip?: number
+    distinct?: PlanMilestoneScalarFieldEnum | PlanMilestoneScalarFieldEnum[]
+  }
+
+  /**
+   * PlanMilestone create
+   */
+  export type PlanMilestoneCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlanMilestone.
+     */
+    data: XOR<PlanMilestoneCreateInput, PlanMilestoneUncheckedCreateInput>
+  }
+
+  /**
+   * PlanMilestone createMany
+   */
+  export type PlanMilestoneCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlanMilestones.
+     */
+    data: PlanMilestoneCreateManyInput | PlanMilestoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlanMilestone createManyAndReturn
+   */
+  export type PlanMilestoneCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlanMilestones.
+     */
+    data: PlanMilestoneCreateManyInput | PlanMilestoneCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlanMilestone update
+   */
+  export type PlanMilestoneUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlanMilestone.
+     */
+    data: XOR<PlanMilestoneUpdateInput, PlanMilestoneUncheckedUpdateInput>
+    /**
+     * Choose, which PlanMilestone to update.
+     */
+    where: PlanMilestoneWhereUniqueInput
+  }
+
+  /**
+   * PlanMilestone updateMany
+   */
+  export type PlanMilestoneUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlanMilestones.
+     */
+    data: XOR<PlanMilestoneUpdateManyMutationInput, PlanMilestoneUncheckedUpdateManyInput>
+    /**
+     * Filter which PlanMilestones to update
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * Limit how many PlanMilestones to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlanMilestone updateManyAndReturn
+   */
+  export type PlanMilestoneUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * The data used to update PlanMilestones.
+     */
+    data: XOR<PlanMilestoneUpdateManyMutationInput, PlanMilestoneUncheckedUpdateManyInput>
+    /**
+     * Filter which PlanMilestones to update
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * Limit how many PlanMilestones to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlanMilestone upsert
+   */
+  export type PlanMilestoneUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlanMilestone to update in case it exists.
+     */
+    where: PlanMilestoneWhereUniqueInput
+    /**
+     * In case the PlanMilestone found by the `where` argument doesn't exist, create a new PlanMilestone with this data.
+     */
+    create: XOR<PlanMilestoneCreateInput, PlanMilestoneUncheckedCreateInput>
+    /**
+     * In case the PlanMilestone was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlanMilestoneUpdateInput, PlanMilestoneUncheckedUpdateInput>
+  }
+
+  /**
+   * PlanMilestone delete
+   */
+  export type PlanMilestoneDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+    /**
+     * Filter which PlanMilestone to delete.
+     */
+    where: PlanMilestoneWhereUniqueInput
+  }
+
+  /**
+   * PlanMilestone deleteMany
+   */
+  export type PlanMilestoneDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlanMilestones to delete
+     */
+    where?: PlanMilestoneWhereInput
+    /**
+     * Limit how many PlanMilestones to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlanMilestone.tasks
+   */
+  export type PlanMilestone$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    where?: PlanTaskWhereInput
+    orderBy?: PlanTaskOrderByWithRelationInput | PlanTaskOrderByWithRelationInput[]
+    cursor?: PlanTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlanTaskScalarFieldEnum | PlanTaskScalarFieldEnum[]
+  }
+
+  /**
+   * PlanMilestone without action
+   */
+  export type PlanMilestoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanMilestone
+     */
+    select?: PlanMilestoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanMilestone
+     */
+    omit?: PlanMilestoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanMilestoneInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlanTask
+   */
+
+  export type AggregatePlanTask = {
+    _count: PlanTaskCountAggregateOutputType | null
+    _min: PlanTaskMinAggregateOutputType | null
+    _max: PlanTaskMaxAggregateOutputType | null
+  }
+
+  export type PlanTaskMinAggregateOutputType = {
+    id: string | null
+    milestoneId: string | null
+    description: string | null
+    status: string | null
+    dueDate: Date | null
+    assignedTo: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlanTaskMaxAggregateOutputType = {
+    id: string | null
+    milestoneId: string | null
+    description: string | null
+    status: string | null
+    dueDate: Date | null
+    assignedTo: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlanTaskCountAggregateOutputType = {
+    id: number
+    milestoneId: number
+    description: number
+    status: number
+    dueDate: number
+    assignedTo: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlanTaskMinAggregateInputType = {
+    id?: true
+    milestoneId?: true
+    description?: true
+    status?: true
+    dueDate?: true
+    assignedTo?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlanTaskMaxAggregateInputType = {
+    id?: true
+    milestoneId?: true
+    description?: true
+    status?: true
+    dueDate?: true
+    assignedTo?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlanTaskCountAggregateInputType = {
+    id?: true
+    milestoneId?: true
+    description?: true
+    status?: true
+    dueDate?: true
+    assignedTo?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlanTaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlanTask to aggregate.
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanTasks to fetch.
+     */
+    orderBy?: PlanTaskOrderByWithRelationInput | PlanTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlanTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlanTasks
+    **/
+    _count?: true | PlanTaskCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlanTaskMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlanTaskMaxAggregateInputType
+  }
+
+  export type GetPlanTaskAggregateType<T extends PlanTaskAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlanTask]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlanTask[P]>
+      : GetScalarType<T[P], AggregatePlanTask[P]>
+  }
+
+
+
+
+  export type PlanTaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlanTaskWhereInput
+    orderBy?: PlanTaskOrderByWithAggregationInput | PlanTaskOrderByWithAggregationInput[]
+    by: PlanTaskScalarFieldEnum[] | PlanTaskScalarFieldEnum
+    having?: PlanTaskScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlanTaskCountAggregateInputType | true
+    _min?: PlanTaskMinAggregateInputType
+    _max?: PlanTaskMaxAggregateInputType
+  }
+
+  export type PlanTaskGroupByOutputType = {
+    id: string
+    milestoneId: string
+    description: string
+    status: string
+    dueDate: Date | null
+    assignedTo: string | null
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PlanTaskCountAggregateOutputType | null
+    _min: PlanTaskMinAggregateOutputType | null
+    _max: PlanTaskMaxAggregateOutputType | null
+  }
+
+  type GetPlanTaskGroupByPayload<T extends PlanTaskGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlanTaskGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlanTaskGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlanTaskGroupByOutputType[P]>
+            : GetScalarType<T[P], PlanTaskGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlanTaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    milestoneId?: boolean
+    description?: boolean
+    status?: boolean
+    dueDate?: boolean
+    assignedTo?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planTask"]>
+
+  export type PlanTaskSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    milestoneId?: boolean
+    description?: boolean
+    status?: boolean
+    dueDate?: boolean
+    assignedTo?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planTask"]>
+
+  export type PlanTaskSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    milestoneId?: boolean
+    description?: boolean
+    status?: boolean
+    dueDate?: boolean
+    assignedTo?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["planTask"]>
+
+  export type PlanTaskSelectScalar = {
+    id?: boolean
+    milestoneId?: boolean
+    description?: boolean
+    status?: boolean
+    dueDate?: boolean
+    assignedTo?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlanTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "milestoneId" | "description" | "status" | "dueDate" | "assignedTo" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["planTask"]>
+  export type PlanTaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }
+  export type PlanTaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }
+  export type PlanTaskIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    milestone?: boolean | PlanMilestoneDefaultArgs<ExtArgs>
+  }
+
+  export type $PlanTaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlanTask"
+    objects: {
+      milestone: Prisma.$PlanMilestonePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      milestoneId: string
+      description: string
+      status: string
+      dueDate: Date | null
+      assignedTo: string | null
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["planTask"]>
+    composites: {}
+  }
+
+  type PlanTaskGetPayload<S extends boolean | null | undefined | PlanTaskDefaultArgs> = $Result.GetResult<Prisma.$PlanTaskPayload, S>
+
+  type PlanTaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlanTaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PlanTaskCountAggregateInputType | true
+    }
+
+  export interface PlanTaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlanTask'], meta: { name: 'PlanTask' } }
+    /**
+     * Find zero or one PlanTask that matches the filter.
+     * @param {PlanTaskFindUniqueArgs} args - Arguments to find a PlanTask
+     * @example
+     * // Get one PlanTask
+     * const planTask = await prisma.planTask.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlanTaskFindUniqueArgs>(args: SelectSubset<T, PlanTaskFindUniqueArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlanTask that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlanTaskFindUniqueOrThrowArgs} args - Arguments to find a PlanTask
+     * @example
+     * // Get one PlanTask
+     * const planTask = await prisma.planTask.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlanTaskFindUniqueOrThrowArgs>(args: SelectSubset<T, PlanTaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlanTask that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskFindFirstArgs} args - Arguments to find a PlanTask
+     * @example
+     * // Get one PlanTask
+     * const planTask = await prisma.planTask.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlanTaskFindFirstArgs>(args?: SelectSubset<T, PlanTaskFindFirstArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlanTask that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskFindFirstOrThrowArgs} args - Arguments to find a PlanTask
+     * @example
+     * // Get one PlanTask
+     * const planTask = await prisma.planTask.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlanTaskFindFirstOrThrowArgs>(args?: SelectSubset<T, PlanTaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlanTasks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlanTasks
+     * const planTasks = await prisma.planTask.findMany()
+     * 
+     * // Get first 10 PlanTasks
+     * const planTasks = await prisma.planTask.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const planTaskWithIdOnly = await prisma.planTask.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlanTaskFindManyArgs>(args?: SelectSubset<T, PlanTaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlanTask.
+     * @param {PlanTaskCreateArgs} args - Arguments to create a PlanTask.
+     * @example
+     * // Create one PlanTask
+     * const PlanTask = await prisma.planTask.create({
+     *   data: {
+     *     // ... data to create a PlanTask
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlanTaskCreateArgs>(args: SelectSubset<T, PlanTaskCreateArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlanTasks.
+     * @param {PlanTaskCreateManyArgs} args - Arguments to create many PlanTasks.
+     * @example
+     * // Create many PlanTasks
+     * const planTask = await prisma.planTask.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlanTaskCreateManyArgs>(args?: SelectSubset<T, PlanTaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlanTasks and returns the data saved in the database.
+     * @param {PlanTaskCreateManyAndReturnArgs} args - Arguments to create many PlanTasks.
+     * @example
+     * // Create many PlanTasks
+     * const planTask = await prisma.planTask.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlanTasks and only return the `id`
+     * const planTaskWithIdOnly = await prisma.planTask.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlanTaskCreateManyAndReturnArgs>(args?: SelectSubset<T, PlanTaskCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlanTask.
+     * @param {PlanTaskDeleteArgs} args - Arguments to delete one PlanTask.
+     * @example
+     * // Delete one PlanTask
+     * const PlanTask = await prisma.planTask.delete({
+     *   where: {
+     *     // ... filter to delete one PlanTask
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlanTaskDeleteArgs>(args: SelectSubset<T, PlanTaskDeleteArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlanTask.
+     * @param {PlanTaskUpdateArgs} args - Arguments to update one PlanTask.
+     * @example
+     * // Update one PlanTask
+     * const planTask = await prisma.planTask.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlanTaskUpdateArgs>(args: SelectSubset<T, PlanTaskUpdateArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlanTasks.
+     * @param {PlanTaskDeleteManyArgs} args - Arguments to filter PlanTasks to delete.
+     * @example
+     * // Delete a few PlanTasks
+     * const { count } = await prisma.planTask.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlanTaskDeleteManyArgs>(args?: SelectSubset<T, PlanTaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlanTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlanTasks
+     * const planTask = await prisma.planTask.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlanTaskUpdateManyArgs>(args: SelectSubset<T, PlanTaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlanTasks and returns the data updated in the database.
+     * @param {PlanTaskUpdateManyAndReturnArgs} args - Arguments to update many PlanTasks.
+     * @example
+     * // Update many PlanTasks
+     * const planTask = await prisma.planTask.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PlanTasks and only return the `id`
+     * const planTaskWithIdOnly = await prisma.planTask.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PlanTaskUpdateManyAndReturnArgs>(args: SelectSubset<T, PlanTaskUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlanTask.
+     * @param {PlanTaskUpsertArgs} args - Arguments to update or create a PlanTask.
+     * @example
+     * // Update or create a PlanTask
+     * const planTask = await prisma.planTask.upsert({
+     *   create: {
+     *     // ... data to create a PlanTask
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlanTask we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlanTaskUpsertArgs>(args: SelectSubset<T, PlanTaskUpsertArgs<ExtArgs>>): Prisma__PlanTaskClient<$Result.GetResult<Prisma.$PlanTaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlanTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskCountArgs} args - Arguments to filter PlanTasks to count.
+     * @example
+     * // Count the number of PlanTasks
+     * const count = await prisma.planTask.count({
+     *   where: {
+     *     // ... the filter for the PlanTasks we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlanTaskCountArgs>(
+      args?: Subset<T, PlanTaskCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlanTaskCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlanTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlanTaskAggregateArgs>(args: Subset<T, PlanTaskAggregateArgs>): Prisma.PrismaPromise<GetPlanTaskAggregateType<T>>
+
+    /**
+     * Group by PlanTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlanTaskGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlanTaskGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlanTaskGroupByArgs['orderBy'] }
+        : { orderBy?: PlanTaskGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlanTaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlanTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlanTask model
+   */
+  readonly fields: PlanTaskFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlanTask.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlanTaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    milestone<T extends PlanMilestoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlanMilestoneDefaultArgs<ExtArgs>>): Prisma__PlanMilestoneClient<$Result.GetResult<Prisma.$PlanMilestonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlanTask model
+   */
+  interface PlanTaskFieldRefs {
+    readonly id: FieldRef<"PlanTask", 'String'>
+    readonly milestoneId: FieldRef<"PlanTask", 'String'>
+    readonly description: FieldRef<"PlanTask", 'String'>
+    readonly status: FieldRef<"PlanTask", 'String'>
+    readonly dueDate: FieldRef<"PlanTask", 'DateTime'>
+    readonly assignedTo: FieldRef<"PlanTask", 'String'>
+    readonly notes: FieldRef<"PlanTask", 'String'>
+    readonly createdAt: FieldRef<"PlanTask", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlanTask", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlanTask findUnique
+   */
+  export type PlanTaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanTask to fetch.
+     */
+    where: PlanTaskWhereUniqueInput
+  }
+
+  /**
+   * PlanTask findUniqueOrThrow
+   */
+  export type PlanTaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanTask to fetch.
+     */
+    where: PlanTaskWhereUniqueInput
+  }
+
+  /**
+   * PlanTask findFirst
+   */
+  export type PlanTaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanTask to fetch.
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanTasks to fetch.
+     */
+    orderBy?: PlanTaskOrderByWithRelationInput | PlanTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlanTasks.
+     */
+    cursor?: PlanTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlanTasks.
+     */
+    distinct?: PlanTaskScalarFieldEnum | PlanTaskScalarFieldEnum[]
+  }
+
+  /**
+   * PlanTask findFirstOrThrow
+   */
+  export type PlanTaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanTask to fetch.
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanTasks to fetch.
+     */
+    orderBy?: PlanTaskOrderByWithRelationInput | PlanTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlanTasks.
+     */
+    cursor?: PlanTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlanTasks.
+     */
+    distinct?: PlanTaskScalarFieldEnum | PlanTaskScalarFieldEnum[]
+  }
+
+  /**
+   * PlanTask findMany
+   */
+  export type PlanTaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which PlanTasks to fetch.
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlanTasks to fetch.
+     */
+    orderBy?: PlanTaskOrderByWithRelationInput | PlanTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlanTasks.
+     */
+    cursor?: PlanTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlanTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlanTasks.
+     */
+    skip?: number
+    distinct?: PlanTaskScalarFieldEnum | PlanTaskScalarFieldEnum[]
+  }
+
+  /**
+   * PlanTask create
+   */
+  export type PlanTaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlanTask.
+     */
+    data: XOR<PlanTaskCreateInput, PlanTaskUncheckedCreateInput>
+  }
+
+  /**
+   * PlanTask createMany
+   */
+  export type PlanTaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlanTasks.
+     */
+    data: PlanTaskCreateManyInput | PlanTaskCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlanTask createManyAndReturn
+   */
+  export type PlanTaskCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlanTasks.
+     */
+    data: PlanTaskCreateManyInput | PlanTaskCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlanTask update
+   */
+  export type PlanTaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlanTask.
+     */
+    data: XOR<PlanTaskUpdateInput, PlanTaskUncheckedUpdateInput>
+    /**
+     * Choose, which PlanTask to update.
+     */
+    where: PlanTaskWhereUniqueInput
+  }
+
+  /**
+   * PlanTask updateMany
+   */
+  export type PlanTaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlanTasks.
+     */
+    data: XOR<PlanTaskUpdateManyMutationInput, PlanTaskUncheckedUpdateManyInput>
+    /**
+     * Filter which PlanTasks to update
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * Limit how many PlanTasks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlanTask updateManyAndReturn
+   */
+  export type PlanTaskUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * The data used to update PlanTasks.
+     */
+    data: XOR<PlanTaskUpdateManyMutationInput, PlanTaskUncheckedUpdateManyInput>
+    /**
+     * Filter which PlanTasks to update
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * Limit how many PlanTasks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlanTask upsert
+   */
+  export type PlanTaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlanTask to update in case it exists.
+     */
+    where: PlanTaskWhereUniqueInput
+    /**
+     * In case the PlanTask found by the `where` argument doesn't exist, create a new PlanTask with this data.
+     */
+    create: XOR<PlanTaskCreateInput, PlanTaskUncheckedCreateInput>
+    /**
+     * In case the PlanTask was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlanTaskUpdateInput, PlanTaskUncheckedUpdateInput>
+  }
+
+  /**
+   * PlanTask delete
+   */
+  export type PlanTaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+    /**
+     * Filter which PlanTask to delete.
+     */
+    where: PlanTaskWhereUniqueInput
+  }
+
+  /**
+   * PlanTask deleteMany
+   */
+  export type PlanTaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlanTasks to delete
+     */
+    where?: PlanTaskWhereInput
+    /**
+     * Limit how many PlanTasks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlanTask without action
+   */
+  export type PlanTaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlanTask
+     */
+    select?: PlanTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlanTask
+     */
+    omit?: PlanTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlanTaskInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -44897,6 +48752,53 @@ export namespace Prisma {
   export type EmailLeadScalarFieldEnum = (typeof EmailLeadScalarFieldEnum)[keyof typeof EmailLeadScalarFieldEnum]
 
 
+  export const BusinessPlanScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    companyId: 'companyId',
+    userId: 'userId',
+    planData: 'planData',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BusinessPlanScalarFieldEnum = (typeof BusinessPlanScalarFieldEnum)[keyof typeof BusinessPlanScalarFieldEnum]
+
+
+  export const PlanMilestoneScalarFieldEnum: {
+    id: 'id',
+    businessPlanId: 'businessPlanId',
+    title: 'title',
+    description: 'description',
+    timeframe: 'timeframe',
+    category: 'category',
+    status: 'status',
+    progress: 'progress',
+    resources: 'resources',
+    metrics: 'metrics',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlanMilestoneScalarFieldEnum = (typeof PlanMilestoneScalarFieldEnum)[keyof typeof PlanMilestoneScalarFieldEnum]
+
+
+  export const PlanTaskScalarFieldEnum: {
+    id: 'id',
+    milestoneId: 'milestoneId',
+    description: 'description',
+    status: 'status',
+    dueDate: 'dueDate',
+    assignedTo: 'assignedTo',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlanTaskScalarFieldEnum = (typeof PlanTaskScalarFieldEnum)[keyof typeof PlanTaskScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -45122,6 +49024,7 @@ export namespace Prisma {
     callHistory?: CallHistoryListRelationFilter
     incomingCallConfig?: XOR<IncomingCallConfigNullableScalarRelationFilter, IncomingCallConfigWhereInput> | null
     emailCampaign?: EmailCampaignListRelationFilter
+    businessPlans?: BusinessPlanListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -45157,6 +49060,7 @@ export namespace Prisma {
     callHistory?: CallHistoryOrderByRelationAggregateInput
     incomingCallConfig?: IncomingCallConfigOrderByWithRelationInput
     emailCampaign?: EmailCampaignOrderByRelationAggregateInput
+    businessPlans?: BusinessPlanOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -45195,6 +49099,7 @@ export namespace Prisma {
     callHistory?: CallHistoryListRelationFilter
     incomingCallConfig?: XOR<IncomingCallConfigNullableScalarRelationFilter, IncomingCallConfigWhereInput> | null
     emailCampaign?: EmailCampaignListRelationFilter
+    businessPlans?: BusinessPlanListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -45401,6 +49306,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionListRelationFilter
     videos?: ProductVideoListRelationFilter
     documentProcessingJobs?: DocumentProcessingJobListRelationFilter
+    businessPlans?: BusinessPlanListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -45431,6 +49337,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionOrderByRelationAggregateInput
     videos?: ProductVideoOrderByRelationAggregateInput
     documentProcessingJobs?: DocumentProcessingJobOrderByRelationAggregateInput
+    businessPlans?: BusinessPlanOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -45464,6 +49371,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionListRelationFilter
     videos?: ProductVideoListRelationFilter
     documentProcessingJobs?: DocumentProcessingJobListRelationFilter
+    businessPlans?: BusinessPlanListRelationFilter
   }, "id">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -47939,6 +51847,252 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"EmailLead"> | Date | string
   }
 
+  export type BusinessPlanWhereInput = {
+    AND?: BusinessPlanWhereInput | BusinessPlanWhereInput[]
+    OR?: BusinessPlanWhereInput[]
+    NOT?: BusinessPlanWhereInput | BusinessPlanWhereInput[]
+    id?: StringFilter<"BusinessPlan"> | string
+    name?: StringFilter<"BusinessPlan"> | string
+    companyId?: StringFilter<"BusinessPlan"> | string
+    userId?: StringFilter<"BusinessPlan"> | string
+    planData?: JsonFilter<"BusinessPlan">
+    status?: StringFilter<"BusinessPlan"> | string
+    createdAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+    updatedAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    milestones?: PlanMilestoneListRelationFilter
+  }
+
+  export type BusinessPlanOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    planData?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+    milestones?: PlanMilestoneOrderByRelationAggregateInput
+  }
+
+  export type BusinessPlanWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BusinessPlanWhereInput | BusinessPlanWhereInput[]
+    OR?: BusinessPlanWhereInput[]
+    NOT?: BusinessPlanWhereInput | BusinessPlanWhereInput[]
+    name?: StringFilter<"BusinessPlan"> | string
+    companyId?: StringFilter<"BusinessPlan"> | string
+    userId?: StringFilter<"BusinessPlan"> | string
+    planData?: JsonFilter<"BusinessPlan">
+    status?: StringFilter<"BusinessPlan"> | string
+    createdAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+    updatedAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    milestones?: PlanMilestoneListRelationFilter
+  }, "id">
+
+  export type BusinessPlanOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    planData?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BusinessPlanCountOrderByAggregateInput
+    _max?: BusinessPlanMaxOrderByAggregateInput
+    _min?: BusinessPlanMinOrderByAggregateInput
+  }
+
+  export type BusinessPlanScalarWhereWithAggregatesInput = {
+    AND?: BusinessPlanScalarWhereWithAggregatesInput | BusinessPlanScalarWhereWithAggregatesInput[]
+    OR?: BusinessPlanScalarWhereWithAggregatesInput[]
+    NOT?: BusinessPlanScalarWhereWithAggregatesInput | BusinessPlanScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BusinessPlan"> | string
+    name?: StringWithAggregatesFilter<"BusinessPlan"> | string
+    companyId?: StringWithAggregatesFilter<"BusinessPlan"> | string
+    userId?: StringWithAggregatesFilter<"BusinessPlan"> | string
+    planData?: JsonWithAggregatesFilter<"BusinessPlan">
+    status?: StringWithAggregatesFilter<"BusinessPlan"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"BusinessPlan"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"BusinessPlan"> | Date | string
+  }
+
+  export type PlanMilestoneWhereInput = {
+    AND?: PlanMilestoneWhereInput | PlanMilestoneWhereInput[]
+    OR?: PlanMilestoneWhereInput[]
+    NOT?: PlanMilestoneWhereInput | PlanMilestoneWhereInput[]
+    id?: StringFilter<"PlanMilestone"> | string
+    businessPlanId?: StringFilter<"PlanMilestone"> | string
+    title?: StringFilter<"PlanMilestone"> | string
+    description?: StringFilter<"PlanMilestone"> | string
+    timeframe?: StringFilter<"PlanMilestone"> | string
+    category?: StringFilter<"PlanMilestone"> | string
+    status?: StringFilter<"PlanMilestone"> | string
+    progress?: IntFilter<"PlanMilestone"> | number
+    resources?: StringNullableListFilter<"PlanMilestone">
+    metrics?: StringNullableListFilter<"PlanMilestone">
+    createdAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+    businessPlan?: XOR<BusinessPlanScalarRelationFilter, BusinessPlanWhereInput>
+    tasks?: PlanTaskListRelationFilter
+  }
+
+  export type PlanMilestoneOrderByWithRelationInput = {
+    id?: SortOrder
+    businessPlanId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    timeframe?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    progress?: SortOrder
+    resources?: SortOrder
+    metrics?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    businessPlan?: BusinessPlanOrderByWithRelationInput
+    tasks?: PlanTaskOrderByRelationAggregateInput
+  }
+
+  export type PlanMilestoneWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlanMilestoneWhereInput | PlanMilestoneWhereInput[]
+    OR?: PlanMilestoneWhereInput[]
+    NOT?: PlanMilestoneWhereInput | PlanMilestoneWhereInput[]
+    businessPlanId?: StringFilter<"PlanMilestone"> | string
+    title?: StringFilter<"PlanMilestone"> | string
+    description?: StringFilter<"PlanMilestone"> | string
+    timeframe?: StringFilter<"PlanMilestone"> | string
+    category?: StringFilter<"PlanMilestone"> | string
+    status?: StringFilter<"PlanMilestone"> | string
+    progress?: IntFilter<"PlanMilestone"> | number
+    resources?: StringNullableListFilter<"PlanMilestone">
+    metrics?: StringNullableListFilter<"PlanMilestone">
+    createdAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+    businessPlan?: XOR<BusinessPlanScalarRelationFilter, BusinessPlanWhereInput>
+    tasks?: PlanTaskListRelationFilter
+  }, "id">
+
+  export type PlanMilestoneOrderByWithAggregationInput = {
+    id?: SortOrder
+    businessPlanId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    timeframe?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    progress?: SortOrder
+    resources?: SortOrder
+    metrics?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlanMilestoneCountOrderByAggregateInput
+    _avg?: PlanMilestoneAvgOrderByAggregateInput
+    _max?: PlanMilestoneMaxOrderByAggregateInput
+    _min?: PlanMilestoneMinOrderByAggregateInput
+    _sum?: PlanMilestoneSumOrderByAggregateInput
+  }
+
+  export type PlanMilestoneScalarWhereWithAggregatesInput = {
+    AND?: PlanMilestoneScalarWhereWithAggregatesInput | PlanMilestoneScalarWhereWithAggregatesInput[]
+    OR?: PlanMilestoneScalarWhereWithAggregatesInput[]
+    NOT?: PlanMilestoneScalarWhereWithAggregatesInput | PlanMilestoneScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    businessPlanId?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    title?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    description?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    timeframe?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    category?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    status?: StringWithAggregatesFilter<"PlanMilestone"> | string
+    progress?: IntWithAggregatesFilter<"PlanMilestone"> | number
+    resources?: StringNullableListFilter<"PlanMilestone">
+    metrics?: StringNullableListFilter<"PlanMilestone">
+    createdAt?: DateTimeWithAggregatesFilter<"PlanMilestone"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlanMilestone"> | Date | string
+  }
+
+  export type PlanTaskWhereInput = {
+    AND?: PlanTaskWhereInput | PlanTaskWhereInput[]
+    OR?: PlanTaskWhereInput[]
+    NOT?: PlanTaskWhereInput | PlanTaskWhereInput[]
+    id?: StringFilter<"PlanTask"> | string
+    milestoneId?: StringFilter<"PlanTask"> | string
+    description?: StringFilter<"PlanTask"> | string
+    status?: StringFilter<"PlanTask"> | string
+    dueDate?: DateTimeNullableFilter<"PlanTask"> | Date | string | null
+    assignedTo?: StringNullableFilter<"PlanTask"> | string | null
+    notes?: StringNullableFilter<"PlanTask"> | string | null
+    createdAt?: DateTimeFilter<"PlanTask"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanTask"> | Date | string
+    milestone?: XOR<PlanMilestoneScalarRelationFilter, PlanMilestoneWhereInput>
+  }
+
+  export type PlanTaskOrderByWithRelationInput = {
+    id?: SortOrder
+    milestoneId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    milestone?: PlanMilestoneOrderByWithRelationInput
+  }
+
+  export type PlanTaskWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlanTaskWhereInput | PlanTaskWhereInput[]
+    OR?: PlanTaskWhereInput[]
+    NOT?: PlanTaskWhereInput | PlanTaskWhereInput[]
+    milestoneId?: StringFilter<"PlanTask"> | string
+    description?: StringFilter<"PlanTask"> | string
+    status?: StringFilter<"PlanTask"> | string
+    dueDate?: DateTimeNullableFilter<"PlanTask"> | Date | string | null
+    assignedTo?: StringNullableFilter<"PlanTask"> | string | null
+    notes?: StringNullableFilter<"PlanTask"> | string | null
+    createdAt?: DateTimeFilter<"PlanTask"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanTask"> | Date | string
+    milestone?: XOR<PlanMilestoneScalarRelationFilter, PlanMilestoneWhereInput>
+  }, "id">
+
+  export type PlanTaskOrderByWithAggregationInput = {
+    id?: SortOrder
+    milestoneId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlanTaskCountOrderByAggregateInput
+    _max?: PlanTaskMaxOrderByAggregateInput
+    _min?: PlanTaskMinOrderByAggregateInput
+  }
+
+  export type PlanTaskScalarWhereWithAggregatesInput = {
+    AND?: PlanTaskScalarWhereWithAggregatesInput | PlanTaskScalarWhereWithAggregatesInput[]
+    OR?: PlanTaskScalarWhereWithAggregatesInput[]
+    NOT?: PlanTaskScalarWhereWithAggregatesInput | PlanTaskScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlanTask"> | string
+    milestoneId?: StringWithAggregatesFilter<"PlanTask"> | string
+    description?: StringWithAggregatesFilter<"PlanTask"> | string
+    status?: StringWithAggregatesFilter<"PlanTask"> | string
+    dueDate?: DateTimeNullableWithAggregatesFilter<"PlanTask"> | Date | string | null
+    assignedTo?: StringNullableWithAggregatesFilter<"PlanTask"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"PlanTask"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PlanTask"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlanTask"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name?: string | null
@@ -47971,6 +52125,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -48005,6 +52160,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -48039,6 +52195,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -48073,6 +52230,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -48292,6 +52450,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -48322,6 +52481,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -48352,6 +52512,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -48382,6 +52543,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -51092,6 +55254,276 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BusinessPlanCreateInput = {
+    id?: string
+    name: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutBusinessPlansInput
+    user: UserCreateNestedOneWithoutBusinessPlansInput
+    milestones?: PlanMilestoneCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanUncheckedCreateInput = {
+    id?: string
+    name: string
+    companyId: string
+    userId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    milestones?: PlanMilestoneUncheckedCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutBusinessPlansNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessPlansNestedInput
+    milestones?: PlanMilestoneUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestones?: PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanCreateManyInput = {
+    id?: string
+    name: string
+    companyId: string
+    userId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BusinessPlanUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BusinessPlanUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanMilestoneCreateInput = {
+    id?: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    businessPlan: BusinessPlanCreateNestedOneWithoutMilestonesInput
+    tasks?: PlanTaskCreateNestedManyWithoutMilestoneInput
+  }
+
+  export type PlanMilestoneUncheckedCreateInput = {
+    id?: string
+    businessPlanId: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: PlanTaskUncheckedCreateNestedManyWithoutMilestoneInput
+  }
+
+  export type PlanMilestoneUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businessPlan?: BusinessPlanUpdateOneRequiredWithoutMilestonesNestedInput
+    tasks?: PlanTaskUpdateManyWithoutMilestoneNestedInput
+  }
+
+  export type PlanMilestoneUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    businessPlanId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: PlanTaskUncheckedUpdateManyWithoutMilestoneNestedInput
+  }
+
+  export type PlanMilestoneCreateManyInput = {
+    id?: string
+    businessPlanId: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanMilestoneUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanMilestoneUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    businessPlanId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskCreateInput = {
+    id?: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    milestone: PlanMilestoneCreateNestedOneWithoutTasksInput
+  }
+
+  export type PlanTaskUncheckedCreateInput = {
+    id?: string
+    milestoneId: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanTaskUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestone?: PlanMilestoneUpdateOneRequiredWithoutTasksNestedInput
+  }
+
+  export type PlanTaskUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    milestoneId?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskCreateManyInput = {
+    id?: string
+    milestoneId: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanTaskUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    milestoneId?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -51274,6 +55706,12 @@ export namespace Prisma {
     none?: EmailCampaignWhereInput
   }
 
+  export type BusinessPlanListRelationFilter = {
+    every?: BusinessPlanWhereInput
+    some?: BusinessPlanWhereInput
+    none?: BusinessPlanWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -51344,6 +55782,10 @@ export namespace Prisma {
   }
 
   export type EmailCampaignOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BusinessPlanOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -53258,6 +57700,152 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type PlanMilestoneListRelationFilter = {
+    every?: PlanMilestoneWhereInput
+    some?: PlanMilestoneWhereInput
+    none?: PlanMilestoneWhereInput
+  }
+
+  export type PlanMilestoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BusinessPlanCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    planData?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BusinessPlanMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BusinessPlanMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BusinessPlanScalarRelationFilter = {
+    is?: BusinessPlanWhereInput
+    isNot?: BusinessPlanWhereInput
+  }
+
+  export type PlanTaskListRelationFilter = {
+    every?: PlanTaskWhereInput
+    some?: PlanTaskWhereInput
+    none?: PlanTaskWhereInput
+  }
+
+  export type PlanTaskOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlanMilestoneCountOrderByAggregateInput = {
+    id?: SortOrder
+    businessPlanId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    timeframe?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    progress?: SortOrder
+    resources?: SortOrder
+    metrics?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlanMilestoneAvgOrderByAggregateInput = {
+    progress?: SortOrder
+  }
+
+  export type PlanMilestoneMaxOrderByAggregateInput = {
+    id?: SortOrder
+    businessPlanId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    timeframe?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    progress?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlanMilestoneMinOrderByAggregateInput = {
+    id?: SortOrder
+    businessPlanId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    timeframe?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    progress?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlanMilestoneSumOrderByAggregateInput = {
+    progress?: SortOrder
+  }
+
+  export type PlanMilestoneScalarRelationFilter = {
+    is?: PlanMilestoneWhereInput
+    isNot?: PlanMilestoneWhereInput
+  }
+
+  export type PlanTaskCountOrderByAggregateInput = {
+    id?: SortOrder
+    milestoneId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    assignedTo?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlanTaskMaxOrderByAggregateInput = {
+    id?: SortOrder
+    milestoneId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    assignedTo?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlanTaskMinOrderByAggregateInput = {
+    id?: SortOrder
+    milestoneId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    assignedTo?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type CompanyCreateNestedOneWithoutUsersInput = {
     create?: XOR<CompanyCreateWithoutUsersInput, CompanyUncheckedCreateWithoutUsersInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutUsersInput
@@ -53395,6 +57983,13 @@ export namespace Prisma {
     connect?: EmailCampaignWhereUniqueInput | EmailCampaignWhereUniqueInput[]
   }
 
+  export type BusinessPlanCreateNestedManyWithoutUserInput = {
+    create?: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput> | BusinessPlanCreateWithoutUserInput[] | BusinessPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutUserInput | BusinessPlanCreateOrConnectWithoutUserInput[]
+    createMany?: BusinessPlanCreateManyUserInputEnvelope
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -53524,6 +58119,13 @@ export namespace Prisma {
     connectOrCreate?: EmailCampaignCreateOrConnectWithoutUserInput | EmailCampaignCreateOrConnectWithoutUserInput[]
     createMany?: EmailCampaignCreateManyUserInputEnvelope
     connect?: EmailCampaignWhereUniqueInput | EmailCampaignWhereUniqueInput[]
+  }
+
+  export type BusinessPlanUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput> | BusinessPlanCreateWithoutUserInput[] | BusinessPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutUserInput | BusinessPlanCreateOrConnectWithoutUserInput[]
+    createMany?: BusinessPlanCreateManyUserInputEnvelope
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -53825,6 +58427,20 @@ export namespace Prisma {
     deleteMany?: EmailCampaignScalarWhereInput | EmailCampaignScalarWhereInput[]
   }
 
+  export type BusinessPlanUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput> | BusinessPlanCreateWithoutUserInput[] | BusinessPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutUserInput | BusinessPlanCreateOrConnectWithoutUserInput[]
+    upsert?: BusinessPlanUpsertWithWhereUniqueWithoutUserInput | BusinessPlanUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BusinessPlanCreateManyUserInputEnvelope
+    set?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    disconnect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    delete?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    update?: BusinessPlanUpdateWithWhereUniqueWithoutUserInput | BusinessPlanUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BusinessPlanUpdateManyWithWhereWithoutUserInput | BusinessPlanUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -54086,6 +58702,20 @@ export namespace Prisma {
     deleteMany?: EmailCampaignScalarWhereInput | EmailCampaignScalarWhereInput[]
   }
 
+  export type BusinessPlanUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput> | BusinessPlanCreateWithoutUserInput[] | BusinessPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutUserInput | BusinessPlanCreateOrConnectWithoutUserInput[]
+    upsert?: BusinessPlanUpsertWithWhereUniqueWithoutUserInput | BusinessPlanUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BusinessPlanCreateManyUserInputEnvelope
+    set?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    disconnect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    delete?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    update?: BusinessPlanUpdateWithWhereUniqueWithoutUserInput | BusinessPlanUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BusinessPlanUpdateManyWithWhereWithoutUserInput | BusinessPlanUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
+  }
+
   export type CampaignCreateNestedOneWithoutLeadsInput = {
     create?: XOR<CampaignCreateWithoutLeadsInput, CampaignUncheckedCreateWithoutLeadsInput>
     connectOrCreate?: CampaignCreateOrConnectWithoutLeadsInput
@@ -54200,6 +58830,13 @@ export namespace Prisma {
     connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
   }
 
+  export type BusinessPlanCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput> | BusinessPlanCreateWithoutCompanyInput[] | BusinessPlanUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutCompanyInput | BusinessPlanCreateOrConnectWithoutCompanyInput[]
+    createMany?: BusinessPlanCreateManyCompanyInputEnvelope
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -54282,6 +58919,13 @@ export namespace Prisma {
     connectOrCreate?: DocumentProcessingJobCreateOrConnectWithoutCompanyInput | DocumentProcessingJobCreateOrConnectWithoutCompanyInput[]
     createMany?: DocumentProcessingJobCreateManyCompanyInputEnvelope
     connect?: DocumentProcessingJobWhereUniqueInput | DocumentProcessingJobWhereUniqueInput[]
+  }
+
+  export type BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput> | BusinessPlanCreateWithoutCompanyInput[] | BusinessPlanUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutCompanyInput | BusinessPlanCreateOrConnectWithoutCompanyInput[]
+    createMany?: BusinessPlanCreateManyCompanyInputEnvelope
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -54456,6 +59100,20 @@ export namespace Prisma {
     deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
   }
 
+  export type BusinessPlanUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput> | BusinessPlanCreateWithoutCompanyInput[] | BusinessPlanUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutCompanyInput | BusinessPlanCreateOrConnectWithoutCompanyInput[]
+    upsert?: BusinessPlanUpsertWithWhereUniqueWithoutCompanyInput | BusinessPlanUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: BusinessPlanCreateManyCompanyInputEnvelope
+    set?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    disconnect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    delete?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    update?: BusinessPlanUpdateWithWhereUniqueWithoutCompanyInput | BusinessPlanUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: BusinessPlanUpdateManyWithWhereWithoutCompanyInput | BusinessPlanUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<UserCreateWithoutCompanyInput, UserUncheckedCreateWithoutCompanyInput> | UserCreateWithoutCompanyInput[] | UserUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCompanyInput | UserCreateOrConnectWithoutCompanyInput[]
@@ -54622,6 +59280,20 @@ export namespace Prisma {
     update?: DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput | DocumentProcessingJobUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput | DocumentProcessingJobUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: DocumentProcessingJobScalarWhereInput | DocumentProcessingJobScalarWhereInput[]
+  }
+
+  export type BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput> | BusinessPlanCreateWithoutCompanyInput[] | BusinessPlanUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutCompanyInput | BusinessPlanCreateOrConnectWithoutCompanyInput[]
+    upsert?: BusinessPlanUpsertWithWhereUniqueWithoutCompanyInput | BusinessPlanUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: BusinessPlanCreateManyCompanyInputEnvelope
+    set?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    disconnect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    delete?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    connect?: BusinessPlanWhereUniqueInput | BusinessPlanWhereUniqueInput[]
+    update?: BusinessPlanUpdateWithWhereUniqueWithoutCompanyInput | BusinessPlanUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: BusinessPlanUpdateManyWithWhereWithoutCompanyInput | BusinessPlanUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutContentItemsInput = {
@@ -55935,6 +60607,164 @@ export namespace Prisma {
     update?: XOR<XOR<EmailCampaignUpdateToOneWithWhereWithoutLeadsInput, EmailCampaignUpdateWithoutLeadsInput>, EmailCampaignUncheckedUpdateWithoutLeadsInput>
   }
 
+  export type CompanyCreateNestedOneWithoutBusinessPlansInput = {
+    create?: XOR<CompanyCreateWithoutBusinessPlansInput, CompanyUncheckedCreateWithoutBusinessPlansInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutBusinessPlansInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutBusinessPlansInput = {
+    create?: XOR<UserCreateWithoutBusinessPlansInput, UserUncheckedCreateWithoutBusinessPlansInput>
+    connectOrCreate?: UserCreateOrConnectWithoutBusinessPlansInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PlanMilestoneCreateNestedManyWithoutBusinessPlanInput = {
+    create?: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput> | PlanMilestoneCreateWithoutBusinessPlanInput[] | PlanMilestoneUncheckedCreateWithoutBusinessPlanInput[]
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutBusinessPlanInput | PlanMilestoneCreateOrConnectWithoutBusinessPlanInput[]
+    createMany?: PlanMilestoneCreateManyBusinessPlanInputEnvelope
+    connect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+  }
+
+  export type PlanMilestoneUncheckedCreateNestedManyWithoutBusinessPlanInput = {
+    create?: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput> | PlanMilestoneCreateWithoutBusinessPlanInput[] | PlanMilestoneUncheckedCreateWithoutBusinessPlanInput[]
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutBusinessPlanInput | PlanMilestoneCreateOrConnectWithoutBusinessPlanInput[]
+    createMany?: PlanMilestoneCreateManyBusinessPlanInputEnvelope
+    connect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+  }
+
+  export type CompanyUpdateOneRequiredWithoutBusinessPlansNestedInput = {
+    create?: XOR<CompanyCreateWithoutBusinessPlansInput, CompanyUncheckedCreateWithoutBusinessPlansInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutBusinessPlansInput
+    upsert?: CompanyUpsertWithoutBusinessPlansInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutBusinessPlansInput, CompanyUpdateWithoutBusinessPlansInput>, CompanyUncheckedUpdateWithoutBusinessPlansInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutBusinessPlansNestedInput = {
+    create?: XOR<UserCreateWithoutBusinessPlansInput, UserUncheckedCreateWithoutBusinessPlansInput>
+    connectOrCreate?: UserCreateOrConnectWithoutBusinessPlansInput
+    upsert?: UserUpsertWithoutBusinessPlansInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBusinessPlansInput, UserUpdateWithoutBusinessPlansInput>, UserUncheckedUpdateWithoutBusinessPlansInput>
+  }
+
+  export type PlanMilestoneUpdateManyWithoutBusinessPlanNestedInput = {
+    create?: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput> | PlanMilestoneCreateWithoutBusinessPlanInput[] | PlanMilestoneUncheckedCreateWithoutBusinessPlanInput[]
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutBusinessPlanInput | PlanMilestoneCreateOrConnectWithoutBusinessPlanInput[]
+    upsert?: PlanMilestoneUpsertWithWhereUniqueWithoutBusinessPlanInput | PlanMilestoneUpsertWithWhereUniqueWithoutBusinessPlanInput[]
+    createMany?: PlanMilestoneCreateManyBusinessPlanInputEnvelope
+    set?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    disconnect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    delete?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    connect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    update?: PlanMilestoneUpdateWithWhereUniqueWithoutBusinessPlanInput | PlanMilestoneUpdateWithWhereUniqueWithoutBusinessPlanInput[]
+    updateMany?: PlanMilestoneUpdateManyWithWhereWithoutBusinessPlanInput | PlanMilestoneUpdateManyWithWhereWithoutBusinessPlanInput[]
+    deleteMany?: PlanMilestoneScalarWhereInput | PlanMilestoneScalarWhereInput[]
+  }
+
+  export type PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanNestedInput = {
+    create?: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput> | PlanMilestoneCreateWithoutBusinessPlanInput[] | PlanMilestoneUncheckedCreateWithoutBusinessPlanInput[]
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutBusinessPlanInput | PlanMilestoneCreateOrConnectWithoutBusinessPlanInput[]
+    upsert?: PlanMilestoneUpsertWithWhereUniqueWithoutBusinessPlanInput | PlanMilestoneUpsertWithWhereUniqueWithoutBusinessPlanInput[]
+    createMany?: PlanMilestoneCreateManyBusinessPlanInputEnvelope
+    set?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    disconnect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    delete?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    connect?: PlanMilestoneWhereUniqueInput | PlanMilestoneWhereUniqueInput[]
+    update?: PlanMilestoneUpdateWithWhereUniqueWithoutBusinessPlanInput | PlanMilestoneUpdateWithWhereUniqueWithoutBusinessPlanInput[]
+    updateMany?: PlanMilestoneUpdateManyWithWhereWithoutBusinessPlanInput | PlanMilestoneUpdateManyWithWhereWithoutBusinessPlanInput[]
+    deleteMany?: PlanMilestoneScalarWhereInput | PlanMilestoneScalarWhereInput[]
+  }
+
+  export type PlanMilestoneCreateresourcesInput = {
+    set: string[]
+  }
+
+  export type PlanMilestoneCreatemetricsInput = {
+    set: string[]
+  }
+
+  export type BusinessPlanCreateNestedOneWithoutMilestonesInput = {
+    create?: XOR<BusinessPlanCreateWithoutMilestonesInput, BusinessPlanUncheckedCreateWithoutMilestonesInput>
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutMilestonesInput
+    connect?: BusinessPlanWhereUniqueInput
+  }
+
+  export type PlanTaskCreateNestedManyWithoutMilestoneInput = {
+    create?: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput> | PlanTaskCreateWithoutMilestoneInput[] | PlanTaskUncheckedCreateWithoutMilestoneInput[]
+    connectOrCreate?: PlanTaskCreateOrConnectWithoutMilestoneInput | PlanTaskCreateOrConnectWithoutMilestoneInput[]
+    createMany?: PlanTaskCreateManyMilestoneInputEnvelope
+    connect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+  }
+
+  export type PlanTaskUncheckedCreateNestedManyWithoutMilestoneInput = {
+    create?: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput> | PlanTaskCreateWithoutMilestoneInput[] | PlanTaskUncheckedCreateWithoutMilestoneInput[]
+    connectOrCreate?: PlanTaskCreateOrConnectWithoutMilestoneInput | PlanTaskCreateOrConnectWithoutMilestoneInput[]
+    createMany?: PlanTaskCreateManyMilestoneInputEnvelope
+    connect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+  }
+
+  export type PlanMilestoneUpdateresourcesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type PlanMilestoneUpdatemetricsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type BusinessPlanUpdateOneRequiredWithoutMilestonesNestedInput = {
+    create?: XOR<BusinessPlanCreateWithoutMilestonesInput, BusinessPlanUncheckedCreateWithoutMilestonesInput>
+    connectOrCreate?: BusinessPlanCreateOrConnectWithoutMilestonesInput
+    upsert?: BusinessPlanUpsertWithoutMilestonesInput
+    connect?: BusinessPlanWhereUniqueInput
+    update?: XOR<XOR<BusinessPlanUpdateToOneWithWhereWithoutMilestonesInput, BusinessPlanUpdateWithoutMilestonesInput>, BusinessPlanUncheckedUpdateWithoutMilestonesInput>
+  }
+
+  export type PlanTaskUpdateManyWithoutMilestoneNestedInput = {
+    create?: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput> | PlanTaskCreateWithoutMilestoneInput[] | PlanTaskUncheckedCreateWithoutMilestoneInput[]
+    connectOrCreate?: PlanTaskCreateOrConnectWithoutMilestoneInput | PlanTaskCreateOrConnectWithoutMilestoneInput[]
+    upsert?: PlanTaskUpsertWithWhereUniqueWithoutMilestoneInput | PlanTaskUpsertWithWhereUniqueWithoutMilestoneInput[]
+    createMany?: PlanTaskCreateManyMilestoneInputEnvelope
+    set?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    disconnect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    delete?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    connect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    update?: PlanTaskUpdateWithWhereUniqueWithoutMilestoneInput | PlanTaskUpdateWithWhereUniqueWithoutMilestoneInput[]
+    updateMany?: PlanTaskUpdateManyWithWhereWithoutMilestoneInput | PlanTaskUpdateManyWithWhereWithoutMilestoneInput[]
+    deleteMany?: PlanTaskScalarWhereInput | PlanTaskScalarWhereInput[]
+  }
+
+  export type PlanTaskUncheckedUpdateManyWithoutMilestoneNestedInput = {
+    create?: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput> | PlanTaskCreateWithoutMilestoneInput[] | PlanTaskUncheckedCreateWithoutMilestoneInput[]
+    connectOrCreate?: PlanTaskCreateOrConnectWithoutMilestoneInput | PlanTaskCreateOrConnectWithoutMilestoneInput[]
+    upsert?: PlanTaskUpsertWithWhereUniqueWithoutMilestoneInput | PlanTaskUpsertWithWhereUniqueWithoutMilestoneInput[]
+    createMany?: PlanTaskCreateManyMilestoneInputEnvelope
+    set?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    disconnect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    delete?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    connect?: PlanTaskWhereUniqueInput | PlanTaskWhereUniqueInput[]
+    update?: PlanTaskUpdateWithWhereUniqueWithoutMilestoneInput | PlanTaskUpdateWithWhereUniqueWithoutMilestoneInput[]
+    updateMany?: PlanTaskUpdateManyWithWhereWithoutMilestoneInput | PlanTaskUpdateManyWithWhereWithoutMilestoneInput[]
+    deleteMany?: PlanTaskScalarWhereInput | PlanTaskScalarWhereInput[]
+  }
+
+  export type PlanMilestoneCreateNestedOneWithoutTasksInput = {
+    create?: XOR<PlanMilestoneCreateWithoutTasksInput, PlanMilestoneUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutTasksInput
+    connect?: PlanMilestoneWhereUniqueInput
+  }
+
+  export type PlanMilestoneUpdateOneRequiredWithoutTasksNestedInput = {
+    create?: XOR<PlanMilestoneCreateWithoutTasksInput, PlanMilestoneUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: PlanMilestoneCreateOrConnectWithoutTasksInput
+    upsert?: PlanMilestoneUpsertWithoutTasksInput
+    connect?: PlanMilestoneWhereUniqueInput
+    update?: XOR<XOR<PlanMilestoneUpdateToOneWithWhereWithoutTasksInput, PlanMilestoneUpdateWithoutTasksInput>, PlanMilestoneUncheckedUpdateWithoutTasksInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -56293,6 +61123,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -56322,6 +61153,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -57049,6 +61881,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BusinessPlanCreateWithoutUserInput = {
+    id?: string
+    name: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutBusinessPlansInput
+    milestones?: PlanMilestoneCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    companyId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    milestones?: PlanMilestoneUncheckedCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanCreateOrConnectWithoutUserInput = {
+    where: BusinessPlanWhereUniqueInput
+    create: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput>
+  }
+
+  export type BusinessPlanCreateManyUserInputEnvelope = {
+    data: BusinessPlanCreateManyUserInput | BusinessPlanCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyUpsertWithoutUsersInput = {
     update: XOR<CompanyUpdateWithoutUsersInput, CompanyUncheckedUpdateWithoutUsersInput>
     create: XOR<CompanyCreateWithoutUsersInput, CompanyUncheckedCreateWithoutUsersInput>
@@ -57087,6 +61951,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -57116,6 +61981,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -57719,6 +62585,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"EmailCampaign"> | Date | string
   }
 
+  export type BusinessPlanUpsertWithWhereUniqueWithoutUserInput = {
+    where: BusinessPlanWhereUniqueInput
+    update: XOR<BusinessPlanUpdateWithoutUserInput, BusinessPlanUncheckedUpdateWithoutUserInput>
+    create: XOR<BusinessPlanCreateWithoutUserInput, BusinessPlanUncheckedCreateWithoutUserInput>
+  }
+
+  export type BusinessPlanUpdateWithWhereUniqueWithoutUserInput = {
+    where: BusinessPlanWhereUniqueInput
+    data: XOR<BusinessPlanUpdateWithoutUserInput, BusinessPlanUncheckedUpdateWithoutUserInput>
+  }
+
+  export type BusinessPlanUpdateManyWithWhereWithoutUserInput = {
+    where: BusinessPlanScalarWhereInput
+    data: XOR<BusinessPlanUpdateManyMutationInput, BusinessPlanUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type BusinessPlanScalarWhereInput = {
+    AND?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
+    OR?: BusinessPlanScalarWhereInput[]
+    NOT?: BusinessPlanScalarWhereInput | BusinessPlanScalarWhereInput[]
+    id?: StringFilter<"BusinessPlan"> | string
+    name?: StringFilter<"BusinessPlan"> | string
+    companyId?: StringFilter<"BusinessPlan"> | string
+    userId?: StringFilter<"BusinessPlan"> | string
+    planData?: JsonFilter<"BusinessPlan">
+    status?: StringFilter<"BusinessPlan"> | string
+    createdAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+    updatedAt?: DateTimeFilter<"BusinessPlan"> | Date | string
+  }
+
   export type CampaignCreateWithoutLeadsInput = {
     id?: string
     name: string
@@ -57890,6 +62786,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -57923,6 +62820,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -57972,6 +62870,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -58005,6 +62904,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCompanyInput = {
@@ -58038,6 +62938,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCompanyInput = {
@@ -58071,6 +62972,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCompanyInput = {
@@ -58441,6 +63343,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BusinessPlanCreateWithoutCompanyInput = {
+    id?: string
+    name: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutBusinessPlansInput
+    milestones?: PlanMilestoneCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    name: string
+    userId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    milestones?: PlanMilestoneUncheckedCreateNestedManyWithoutBusinessPlanInput
+  }
+
+  export type BusinessPlanCreateOrConnectWithoutCompanyInput = {
+    where: BusinessPlanWhereUniqueInput
+    create: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type BusinessPlanCreateManyCompanyInputEnvelope = {
+    data: BusinessPlanCreateManyCompanyInput | BusinessPlanCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithWhereUniqueWithoutCompanyInput = {
     where: UserWhereUniqueInput
     update: XOR<UserUpdateWithoutCompanyInput, UserUncheckedUpdateWithoutCompanyInput>
@@ -58725,6 +63659,22 @@ export namespace Prisma {
     data: XOR<DocumentProcessingJobUpdateManyMutationInput, DocumentProcessingJobUncheckedUpdateManyWithoutCompanyInput>
   }
 
+  export type BusinessPlanUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: BusinessPlanWhereUniqueInput
+    update: XOR<BusinessPlanUpdateWithoutCompanyInput, BusinessPlanUncheckedUpdateWithoutCompanyInput>
+    create: XOR<BusinessPlanCreateWithoutCompanyInput, BusinessPlanUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type BusinessPlanUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: BusinessPlanWhereUniqueInput
+    data: XOR<BusinessPlanUpdateWithoutCompanyInput, BusinessPlanUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type BusinessPlanUpdateManyWithWhereWithoutCompanyInput = {
+    where: BusinessPlanScalarWhereInput
+    data: XOR<BusinessPlanUpdateManyMutationInput, BusinessPlanUncheckedUpdateManyWithoutCompanyInput>
+  }
+
   export type CompanyCreateWithoutContentItemsInput = {
     id?: string
     name: string
@@ -58752,6 +63702,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutContentItemsInput = {
@@ -58781,6 +63732,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutContentItemsInput = {
@@ -58819,6 +63771,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutContentItemsInput = {
@@ -58852,6 +63805,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutContentItemsInput = {
@@ -58897,6 +63851,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutContentItemsInput = {
@@ -58926,6 +63881,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutContentItemsInput = {
@@ -58970,6 +63926,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutContentItemsInput = {
@@ -59003,6 +63960,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyCreateWithoutVoiceAgentsInput = {
@@ -59032,6 +63990,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVoiceAgentsInput = {
@@ -59061,6 +64020,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVoiceAgentsInput = {
@@ -59124,6 +64084,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVoiceAgentsInput = {
@@ -59157,6 +64118,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVoiceAgentsInput = {
@@ -59234,6 +64196,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -59263,6 +64226,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ScriptUpsertWithoutVoiceAgentsInput = {
@@ -59338,6 +64302,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -59371,6 +64336,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CallUpsertWithWhereUniqueWithoutAgentInput = {
@@ -59551,6 +64517,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutPhotographySessionsInput = {
@@ -59580,6 +64547,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutPhotographySessionsInput = {
@@ -59663,6 +64631,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutPhotographySessionsInput = {
@@ -59692,6 +64661,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ProductImageUpsertWithWhereUniqueWithoutSessionInput = {
@@ -59762,6 +64732,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProductImagesInput = {
@@ -59791,6 +64762,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProductImagesInput = {
@@ -59867,6 +64839,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProductImagesInput = {
@@ -59896,6 +64869,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutVideoSessionsInput = {
@@ -59925,6 +64899,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVideoSessionsInput = {
@@ -59954,6 +64929,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVideoSessionsInput = {
@@ -60026,6 +65002,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVideoSessionsInput = {
@@ -60055,6 +65032,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ProductVideoUpsertWithoutSessionInput = {
@@ -60140,6 +65118,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutVideosInput = {
@@ -60169,6 +65148,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutVideosInput = {
@@ -60243,6 +65223,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutVideosInput = {
@@ -60272,6 +65253,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutDocumentProcessingJobsInput = {
@@ -60301,6 +65283,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentProcessingJobsInput = {
@@ -60330,6 +65313,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentProcessingJobsInput = {
@@ -60368,6 +65352,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutDocumentProcessingJobsInput = {
@@ -60401,6 +65386,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutDocumentProcessingJobsInput = {
@@ -60446,6 +65432,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentProcessingJobsInput = {
@@ -60475,6 +65462,7 @@ export namespace Prisma {
     photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutDocumentProcessingJobsInput = {
@@ -60519,6 +65507,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDocumentProcessingJobsInput = {
@@ -60552,6 +65541,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type DocumentCreateWithoutChunksInput = {
@@ -60649,6 +65639,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -60678,6 +65669,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDocumentsInput = {
@@ -60749,6 +65741,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -60778,6 +65771,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type DocumentChunkUpsertWithWhereUniqueWithoutDocumentInput = {
@@ -60839,6 +65833,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutActivityLogsInput = {
@@ -60872,6 +65867,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -60906,6 +65902,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutActivityLogsInput = {
@@ -60935,6 +65932,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutActivityLogsInput = {
@@ -60984,6 +65982,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutActivityLogsInput = {
@@ -61017,6 +66016,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutActivityLogsInput = {
@@ -61057,6 +66057,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutActivityLogsInput = {
@@ -61086,6 +66087,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutAnalyticsEventsInput = {
@@ -61119,6 +66121,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -61152,6 +66155,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -61186,6 +66190,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -61215,6 +66220,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -61264,6 +66270,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -61297,6 +66304,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutAnalyticsEventsInput = {
@@ -61337,6 +66345,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -61366,6 +66375,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutChatConversationsInput = {
@@ -61399,6 +66409,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatConversationsInput = {
@@ -61432,6 +66443,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatConversationsInput = {
@@ -61466,6 +66478,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutChatConversationsInput = {
@@ -61495,6 +66508,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
     videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutChatConversationsInput = {
@@ -61570,6 +66584,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatConversationsInput = {
@@ -61603,6 +66618,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutChatConversationsInput = {
@@ -61643,6 +66659,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutChatConversationsInput = {
@@ -61672,6 +66689,7 @@ export namespace Prisma {
     videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
     videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
     documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type ChatMessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -61744,6 +66762,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutChatMessagesInput = {
@@ -61777,6 +66796,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -61855,6 +66875,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatMessagesInput = {
@@ -61888,6 +66909,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutSocialConnectionsInput = {
@@ -61921,6 +66943,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSocialConnectionsInput = {
@@ -61954,6 +66977,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSocialConnectionsInput = {
@@ -62003,6 +67027,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSocialConnectionsInput = {
@@ -62036,6 +67061,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAnalyticsDataInput = {
@@ -62069,6 +67095,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAnalyticsDataInput = {
@@ -62102,6 +67129,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAnalyticsDataInput = {
@@ -62151,6 +67179,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAnalyticsDataInput = {
@@ -62184,6 +67213,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountInput = {
@@ -62217,6 +67247,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountInput = {
@@ -62250,6 +67281,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountInput = {
@@ -62299,6 +67331,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountInput = {
@@ -62332,6 +67365,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAssistantsInput = {
@@ -62365,6 +67399,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssistantsInput = {
@@ -62398,6 +67433,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssistantsInput = {
@@ -62569,6 +67605,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssistantsInput = {
@@ -62602,6 +67639,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CampaignUpsertWithWhereUniqueWithoutVoiceAssistantInput = {
@@ -62706,6 +67744,7 @@ export namespace Prisma {
     contactLists?: contactListCreateNestedManyWithoutUserInput
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutIncomingCallConfigInput = {
@@ -62739,6 +67778,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedCreateNestedManyWithoutUserInput
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutIncomingCallConfigInput = {
@@ -62831,6 +67871,7 @@ export namespace Prisma {
     contactLists?: contactListUpdateManyWithoutUserNestedInput
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutIncomingCallConfigInput = {
@@ -62864,6 +67905,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedUpdateManyWithoutUserNestedInput
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AssistantUpsertWithoutIncomingCallConfigInput = {
@@ -62946,6 +67988,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPhoneNumbersInput = {
@@ -62979,6 +68022,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPhoneNumbersInput = {
@@ -63100,6 +68144,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPhoneNumbersInput = {
@@ -63133,6 +68178,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CampaignUpsertWithWhereUniqueWithoutNumberInput = {
@@ -63268,6 +68314,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutContactListsInput = {
@@ -63301,6 +68348,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutContactListsInput = {
@@ -63452,6 +68500,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutContactListsInput = {
@@ -63485,6 +68534,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CampaignUpsertWithWhereUniqueWithoutContactListInput = {
@@ -63604,6 +68654,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutVoiceCampaignsInput = {
@@ -63637,6 +68688,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutVoiceCampaignsInput = {
@@ -63736,6 +68788,7 @@ export namespace Prisma {
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCampaignsInput = {
@@ -63769,6 +68822,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCampaignsInput = {
@@ -63924,6 +68978,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVoiceCampaignsInput = {
@@ -63957,6 +69012,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type contactListUpsertWithoutCampaignInput = {
@@ -64237,6 +69293,7 @@ export namespace Prisma {
     contactLists?: contactListCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCallHistoryInput = {
@@ -64270,6 +69327,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
     emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCallHistoryInput = {
@@ -64319,6 +69377,7 @@ export namespace Prisma {
     contactLists?: contactListUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCallHistoryInput = {
@@ -64352,6 +69411,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AssistantCreateWithoutKnowledgeBaseInput = {
@@ -64477,6 +69537,7 @@ export namespace Prisma {
     contactLists?: contactListCreateNestedManyWithoutUserInput
     callHistory?: CallHistoryCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
+    businessPlans?: BusinessPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEmailCampaignInput = {
@@ -64510,6 +69571,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedCreateNestedManyWithoutUserInput
     callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
     incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
+    businessPlans?: BusinessPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEmailCampaignInput = {
@@ -64595,6 +69657,7 @@ export namespace Prisma {
     contactLists?: contactListUpdateManyWithoutUserNestedInput
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmailCampaignInput = {
@@ -64628,6 +69691,7 @@ export namespace Prisma {
     contactLists?: contactListUncheckedUpdateManyWithoutUserNestedInput
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmailLeadUpsertWithWhereUniqueWithoutEmailCampaignInput = {
@@ -64739,6 +69803,567 @@ export namespace Prisma {
     totalEmails?: IntFieldUpdateOperationsInput | number
     successful?: IntFieldUpdateOperationsInput | number
     failed?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyCreateWithoutBusinessPlansInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutCompanyInput
+    documents?: DocumentCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutBusinessPlansInput = {
+    id?: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    size?: string | null
+    fundingStage?: string | null
+    logo?: string | null
+    primaryColor?: string | null
+    missionStatement?: string | null
+    targetAudience?: string | null
+    description?: string | null
+    vectorStoreId?: string | null
+    onboardingCompleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutCompanyInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutCompanyInput
+    documents?: DocumentUncheckedCreateNestedManyWithoutCompanyInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutCompanyInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutCompanyInput
+    productImages?: ProductImageUncheckedCreateNestedManyWithoutCompanyInput
+    photographySessions?: ProductPhotographySessionUncheckedCreateNestedManyWithoutCompanyInput
+    videoSessions?: ProductVideoSessionUncheckedCreateNestedManyWithoutCompanyInput
+    videos?: ProductVideoUncheckedCreateNestedManyWithoutCompanyInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutBusinessPlansInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutBusinessPlansInput, CompanyUncheckedCreateWithoutBusinessPlansInput>
+  }
+
+  export type UserCreateWithoutBusinessPlansInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    credits?: number
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationCreateNestedManyWithoutUserInput
+    campaigns?: CampaignCreateNestedManyWithoutMarketingCampaignUsersInput
+    documentProcessingJobs?: DocumentProcessingJobCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataCreateNestedManyWithoutUserInput
+    Account?: AccountCreateNestedManyWithoutUserInput
+    assistants?: AssistantCreateNestedManyWithoutUserInput
+    phoneNumbers?: PhoneNumberCreateNestedManyWithoutUserInput
+    voiceCampaigns?: CampaignCreateNestedManyWithoutUserInput
+    contactLists?: contactListCreateNestedManyWithoutUserInput
+    callHistory?: CallHistoryCreateNestedManyWithoutUserInput
+    incomingCallConfig?: IncomingCallConfigCreateNestedOneWithoutUserInput
+    emailCampaign?: EmailCampaignCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutBusinessPlansInput = {
+    id?: string
+    name?: string | null
+    bio?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.UserRole
+    companyId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    credits?: number
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    contentItems?: ContentItemUncheckedCreateNestedManyWithoutUserInput
+    voiceAgents?: VoiceAgentUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutUserInput
+    analyticsEvents?: AnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+    activityLogs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    chatConversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutMarketingCampaignUsersInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedCreateNestedManyWithoutUserInput
+    socialConnections?: SocialConnectionUncheckedCreateNestedManyWithoutUserInput
+    analyticsData?: AnalyticsDataUncheckedCreateNestedManyWithoutUserInput
+    Account?: AccountUncheckedCreateNestedManyWithoutUserInput
+    assistants?: AssistantUncheckedCreateNestedManyWithoutUserInput
+    phoneNumbers?: PhoneNumberUncheckedCreateNestedManyWithoutUserInput
+    voiceCampaigns?: CampaignUncheckedCreateNestedManyWithoutUserInput
+    contactLists?: contactListUncheckedCreateNestedManyWithoutUserInput
+    callHistory?: CallHistoryUncheckedCreateNestedManyWithoutUserInput
+    incomingCallConfig?: IncomingCallConfigUncheckedCreateNestedOneWithoutUserInput
+    emailCampaign?: EmailCampaignUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutBusinessPlansInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutBusinessPlansInput, UserUncheckedCreateWithoutBusinessPlansInput>
+  }
+
+  export type PlanMilestoneCreateWithoutBusinessPlanInput = {
+    id?: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: PlanTaskCreateNestedManyWithoutMilestoneInput
+  }
+
+  export type PlanMilestoneUncheckedCreateWithoutBusinessPlanInput = {
+    id?: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: PlanTaskUncheckedCreateNestedManyWithoutMilestoneInput
+  }
+
+  export type PlanMilestoneCreateOrConnectWithoutBusinessPlanInput = {
+    where: PlanMilestoneWhereUniqueInput
+    create: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput>
+  }
+
+  export type PlanMilestoneCreateManyBusinessPlanInputEnvelope = {
+    data: PlanMilestoneCreateManyBusinessPlanInput | PlanMilestoneCreateManyBusinessPlanInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyUpsertWithoutBusinessPlansInput = {
+    update: XOR<CompanyUpdateWithoutBusinessPlansInput, CompanyUncheckedUpdateWithoutBusinessPlansInput>
+    create: XOR<CompanyCreateWithoutBusinessPlansInput, CompanyUncheckedCreateWithoutBusinessPlansInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutBusinessPlansInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutBusinessPlansInput, CompanyUncheckedUpdateWithoutBusinessPlansInput>
+  }
+
+  export type CompanyUpdateWithoutBusinessPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutBusinessPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    fundingStage?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    missionStatement?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAudience?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardingCompleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutCompanyNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutCompanyNestedInput
+    documents?: DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutCompanyNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    productImages?: ProductImageUncheckedUpdateManyWithoutCompanyNestedInput
+    photographySessions?: ProductPhotographySessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videoSessions?: ProductVideoSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    videos?: ProductVideoUncheckedUpdateManyWithoutCompanyNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type UserUpsertWithoutBusinessPlansInput = {
+    update: XOR<UserUpdateWithoutBusinessPlansInput, UserUncheckedUpdateWithoutBusinessPlansInput>
+    create: XOR<UserCreateWithoutBusinessPlansInput, UserUncheckedCreateWithoutBusinessPlansInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutBusinessPlansInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutBusinessPlansInput, UserUncheckedUpdateWithoutBusinessPlansInput>
+  }
+
+  export type UserUpdateWithoutBusinessPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    credits?: FloatFieldUpdateOperationsInput | number
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUpdateManyWithoutUserNestedInput
+    campaigns?: CampaignUpdateManyWithoutMarketingCampaignUsersNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUpdateManyWithoutUserNestedInput
+    Account?: AccountUpdateManyWithoutUserNestedInput
+    assistants?: AssistantUpdateManyWithoutUserNestedInput
+    phoneNumbers?: PhoneNumberUpdateManyWithoutUserNestedInput
+    voiceCampaigns?: CampaignUpdateManyWithoutUserNestedInput
+    contactLists?: contactListUpdateManyWithoutUserNestedInput
+    callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
+    incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
+    emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutBusinessPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    credits?: FloatFieldUpdateOperationsInput | number
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    contentItems?: ContentItemUncheckedUpdateManyWithoutUserNestedInput
+    voiceAgents?: VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutUserNestedInput
+    analyticsEvents?: AnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+    activityLogs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    chatConversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutMarketingCampaignUsersNestedInput
+    documentProcessingJobs?: DocumentProcessingJobUncheckedUpdateManyWithoutUserNestedInput
+    socialConnections?: SocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+    analyticsData?: AnalyticsDataUncheckedUpdateManyWithoutUserNestedInput
+    Account?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    assistants?: AssistantUncheckedUpdateManyWithoutUserNestedInput
+    phoneNumbers?: PhoneNumberUncheckedUpdateManyWithoutUserNestedInput
+    voiceCampaigns?: CampaignUncheckedUpdateManyWithoutUserNestedInput
+    contactLists?: contactListUncheckedUpdateManyWithoutUserNestedInput
+    callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
+    incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
+    emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type PlanMilestoneUpsertWithWhereUniqueWithoutBusinessPlanInput = {
+    where: PlanMilestoneWhereUniqueInput
+    update: XOR<PlanMilestoneUpdateWithoutBusinessPlanInput, PlanMilestoneUncheckedUpdateWithoutBusinessPlanInput>
+    create: XOR<PlanMilestoneCreateWithoutBusinessPlanInput, PlanMilestoneUncheckedCreateWithoutBusinessPlanInput>
+  }
+
+  export type PlanMilestoneUpdateWithWhereUniqueWithoutBusinessPlanInput = {
+    where: PlanMilestoneWhereUniqueInput
+    data: XOR<PlanMilestoneUpdateWithoutBusinessPlanInput, PlanMilestoneUncheckedUpdateWithoutBusinessPlanInput>
+  }
+
+  export type PlanMilestoneUpdateManyWithWhereWithoutBusinessPlanInput = {
+    where: PlanMilestoneScalarWhereInput
+    data: XOR<PlanMilestoneUpdateManyMutationInput, PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanInput>
+  }
+
+  export type PlanMilestoneScalarWhereInput = {
+    AND?: PlanMilestoneScalarWhereInput | PlanMilestoneScalarWhereInput[]
+    OR?: PlanMilestoneScalarWhereInput[]
+    NOT?: PlanMilestoneScalarWhereInput | PlanMilestoneScalarWhereInput[]
+    id?: StringFilter<"PlanMilestone"> | string
+    businessPlanId?: StringFilter<"PlanMilestone"> | string
+    title?: StringFilter<"PlanMilestone"> | string
+    description?: StringFilter<"PlanMilestone"> | string
+    timeframe?: StringFilter<"PlanMilestone"> | string
+    category?: StringFilter<"PlanMilestone"> | string
+    status?: StringFilter<"PlanMilestone"> | string
+    progress?: IntFilter<"PlanMilestone"> | number
+    resources?: StringNullableListFilter<"PlanMilestone">
+    metrics?: StringNullableListFilter<"PlanMilestone">
+    createdAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanMilestone"> | Date | string
+  }
+
+  export type BusinessPlanCreateWithoutMilestonesInput = {
+    id?: string
+    name: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutBusinessPlansInput
+    user: UserCreateNestedOneWithoutBusinessPlansInput
+  }
+
+  export type BusinessPlanUncheckedCreateWithoutMilestonesInput = {
+    id?: string
+    name: string
+    companyId: string
+    userId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BusinessPlanCreateOrConnectWithoutMilestonesInput = {
+    where: BusinessPlanWhereUniqueInput
+    create: XOR<BusinessPlanCreateWithoutMilestonesInput, BusinessPlanUncheckedCreateWithoutMilestonesInput>
+  }
+
+  export type PlanTaskCreateWithoutMilestoneInput = {
+    id?: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanTaskUncheckedCreateWithoutMilestoneInput = {
+    id?: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanTaskCreateOrConnectWithoutMilestoneInput = {
+    where: PlanTaskWhereUniqueInput
+    create: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput>
+  }
+
+  export type PlanTaskCreateManyMilestoneInputEnvelope = {
+    data: PlanTaskCreateManyMilestoneInput | PlanTaskCreateManyMilestoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BusinessPlanUpsertWithoutMilestonesInput = {
+    update: XOR<BusinessPlanUpdateWithoutMilestonesInput, BusinessPlanUncheckedUpdateWithoutMilestonesInput>
+    create: XOR<BusinessPlanCreateWithoutMilestonesInput, BusinessPlanUncheckedCreateWithoutMilestonesInput>
+    where?: BusinessPlanWhereInput
+  }
+
+  export type BusinessPlanUpdateToOneWithWhereWithoutMilestonesInput = {
+    where?: BusinessPlanWhereInput
+    data: XOR<BusinessPlanUpdateWithoutMilestonesInput, BusinessPlanUncheckedUpdateWithoutMilestonesInput>
+  }
+
+  export type BusinessPlanUpdateWithoutMilestonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutBusinessPlansNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessPlansNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateWithoutMilestonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskUpsertWithWhereUniqueWithoutMilestoneInput = {
+    where: PlanTaskWhereUniqueInput
+    update: XOR<PlanTaskUpdateWithoutMilestoneInput, PlanTaskUncheckedUpdateWithoutMilestoneInput>
+    create: XOR<PlanTaskCreateWithoutMilestoneInput, PlanTaskUncheckedCreateWithoutMilestoneInput>
+  }
+
+  export type PlanTaskUpdateWithWhereUniqueWithoutMilestoneInput = {
+    where: PlanTaskWhereUniqueInput
+    data: XOR<PlanTaskUpdateWithoutMilestoneInput, PlanTaskUncheckedUpdateWithoutMilestoneInput>
+  }
+
+  export type PlanTaskUpdateManyWithWhereWithoutMilestoneInput = {
+    where: PlanTaskScalarWhereInput
+    data: XOR<PlanTaskUpdateManyMutationInput, PlanTaskUncheckedUpdateManyWithoutMilestoneInput>
+  }
+
+  export type PlanTaskScalarWhereInput = {
+    AND?: PlanTaskScalarWhereInput | PlanTaskScalarWhereInput[]
+    OR?: PlanTaskScalarWhereInput[]
+    NOT?: PlanTaskScalarWhereInput | PlanTaskScalarWhereInput[]
+    id?: StringFilter<"PlanTask"> | string
+    milestoneId?: StringFilter<"PlanTask"> | string
+    description?: StringFilter<"PlanTask"> | string
+    status?: StringFilter<"PlanTask"> | string
+    dueDate?: DateTimeNullableFilter<"PlanTask"> | Date | string | null
+    assignedTo?: StringNullableFilter<"PlanTask"> | string | null
+    notes?: StringNullableFilter<"PlanTask"> | string | null
+    createdAt?: DateTimeFilter<"PlanTask"> | Date | string
+    updatedAt?: DateTimeFilter<"PlanTask"> | Date | string
+  }
+
+  export type PlanMilestoneCreateWithoutTasksInput = {
+    id?: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    businessPlan: BusinessPlanCreateNestedOneWithoutMilestonesInput
+  }
+
+  export type PlanMilestoneUncheckedCreateWithoutTasksInput = {
+    id?: string
+    businessPlanId: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanMilestoneCreateOrConnectWithoutTasksInput = {
+    where: PlanMilestoneWhereUniqueInput
+    create: XOR<PlanMilestoneCreateWithoutTasksInput, PlanMilestoneUncheckedCreateWithoutTasksInput>
+  }
+
+  export type PlanMilestoneUpsertWithoutTasksInput = {
+    update: XOR<PlanMilestoneUpdateWithoutTasksInput, PlanMilestoneUncheckedUpdateWithoutTasksInput>
+    create: XOR<PlanMilestoneCreateWithoutTasksInput, PlanMilestoneUncheckedCreateWithoutTasksInput>
+    where?: PlanMilestoneWhereInput
+  }
+
+  export type PlanMilestoneUpdateToOneWithWhereWithoutTasksInput = {
+    where?: PlanMilestoneWhereInput
+    data: XOR<PlanMilestoneUpdateWithoutTasksInput, PlanMilestoneUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type PlanMilestoneUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businessPlan?: BusinessPlanUpdateOneRequiredWithoutMilestonesNestedInput
+  }
+
+  export type PlanMilestoneUncheckedUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    businessPlanId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -64959,6 +70584,16 @@ export namespace Prisma {
     totalEmails?: number
     successful?: number
     failed?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BusinessPlanCreateManyUserInput = {
+    id?: string
+    name: string
+    companyId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -65738,6 +71373,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BusinessPlanUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutBusinessPlansNestedInput
+    milestones?: PlanMilestoneUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestones?: PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyCompanyInput = {
     id?: string
     name?: string | null
@@ -65871,6 +71538,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type BusinessPlanCreateManyCompanyInput = {
+    id?: string
+    name: string
+    userId: string
+    planData: JsonNullValueInput | InputJsonValue
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
@@ -65902,6 +71579,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompanyInput = {
@@ -65935,6 +71613,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCompanyInput = {
@@ -66314,6 +71993,38 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     error?: NullableStringFieldUpdateOperationsInput | string | null
     vectorStoreId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BusinessPlanUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutBusinessPlansNestedInput
+    milestones?: PlanMilestoneUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestones?: PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanNestedInput
+  }
+
+  export type BusinessPlanUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    planData?: JsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -67076,6 +72787,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCampaignsInput = {
@@ -67109,6 +72821,7 @@ export namespace Prisma {
     callHistory?: CallHistoryUncheckedUpdateManyWithoutUserNestedInput
     incomingCallConfig?: IncomingCallConfigUncheckedUpdateOneWithoutUserNestedInput
     emailCampaign?: EmailCampaignUncheckedUpdateManyWithoutUserNestedInput
+    businessPlans?: BusinessPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCampaignsInput = {
@@ -67195,6 +72908,108 @@ export namespace Prisma {
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailContent?: NullableStringFieldUpdateOperationsInput | string | null
     subject?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanMilestoneCreateManyBusinessPlanInput = {
+    id?: string
+    title: string
+    description: string
+    timeframe: string
+    category: string
+    status?: string
+    progress?: number
+    resources?: PlanMilestoneCreateresourcesInput | string[]
+    metrics?: PlanMilestoneCreatemetricsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanMilestoneUpdateWithoutBusinessPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: PlanTaskUpdateManyWithoutMilestoneNestedInput
+  }
+
+  export type PlanMilestoneUncheckedUpdateWithoutBusinessPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: PlanTaskUncheckedUpdateManyWithoutMilestoneNestedInput
+  }
+
+  export type PlanMilestoneUncheckedUpdateManyWithoutBusinessPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    resources?: PlanMilestoneUpdateresourcesInput | string[]
+    metrics?: PlanMilestoneUpdatemetricsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskCreateManyMilestoneInput = {
+    id?: string
+    description: string
+    status?: string
+    dueDate?: Date | string | null
+    assignedTo?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlanTaskUpdateWithoutMilestoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskUncheckedUpdateWithoutMilestoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlanTaskUncheckedUpdateManyWithoutMilestoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
