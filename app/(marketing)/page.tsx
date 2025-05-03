@@ -291,7 +291,7 @@ export default function HomePage() {
             >
               <div className="inline-block px-4 py-1 rounded-full bg-[#232323] text-[#bcee45] text-sm font-medium mb-6">
                 <span className="flex items-center">
-                  <Play className="h-4 w-4 mr-2" />
+                  {/* <Play className="h-4 w-4 mr-2" /> */}
                   See it in action
                 </span>
               </div>
@@ -349,7 +349,7 @@ export default function HomePage() {
           <div className="absolute inset-0 flex items-center justify-center">
             <button 
               onClick={handlePlayClick}
-              className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#bcee45] flex items-center justify-center text-[#161616] hover:bg-white transition-colors group">
+              >
               <Play className="h-6 w-6 md:h-8 md:w-8 group-hover:scale-110 transition-transform" fill="currentColor" />
             </button>
           </div>
