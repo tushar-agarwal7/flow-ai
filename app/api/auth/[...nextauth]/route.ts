@@ -1,4 +1,4 @@
-import { handler } from "@/auth";
+// app/api/auth/[...nextauth]/route.ts
+import { GET, POST } from "@/auth"
 
-export const GET = handler.GET;
-export const POST = handler.POST;
+export { GET, POST }
