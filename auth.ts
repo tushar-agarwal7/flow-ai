@@ -24,7 +24,7 @@ const authOptions = {
     async signIn({ user, account }: { user: User; account: Account | null }) {
       if (account?.provider === "google") {
         try {
-          const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000"
+          const baseUrl = process.env.NEXTAUTH_URL || "https://flow-ai-ruddy.vercel.app"
 
           // First try to login
           const loginResponse = await fetch(`${baseUrl}/api/auth/google-login`, {
