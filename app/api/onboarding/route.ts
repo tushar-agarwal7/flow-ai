@@ -1,7 +1,7 @@
 // app/api/onboarding/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/auth/auth";
+import { getSessionUser, setSessionCookie } from "@/lib/auth/auth";
 import { v2 as cloudinary } from 'cloudinary';
 
 // Configure Cloudinary (you might already have this in a separate config file)
@@ -76,13 +76,22 @@ export async function POST(request: Request) {
     });
     
     // Link user to company
-    await prisma.user.update({
+    const updatedUser = await prisma.user.update({
       where: {
         id: sessionUser.id,
       },
       data: {
         companyId: company.id,
       },
+    });
+    
+    // Refresh session cookie with updated companyId so dashboard APIs work immediately
+    await setSessionCookie({
+      id: updatedUser.id,
+      email: updatedUser.email,
+      name: updatedUser.name,
+      role: updatedUser.role,
+      companyId: company.id,
     });
     
     // Process and upload documents to Cloudinary

@@ -80,20 +80,7 @@ export function RegisterForm() {
   const handleGoogleSignup = async () => {
     try {
       setIsLoading(true);
-      const result = await signIn("google", {
-        callbackUrl: "/onboarding",
-        redirect: false,
-      });
-
-      if (result?.error) {
-        setError(result.error);
-        setIsLoading(false);
-        return;
-      }
-
-      if (result?.url) {
-        router.push(result.url);
-      }
+      await signIn("google", { callbackUrl: "/api/auth/google-complete" });
     } catch (error) {
       setError("An error occurred during Google signup");
       setIsLoading(false);

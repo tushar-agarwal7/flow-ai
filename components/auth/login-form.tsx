@@ -1,7 +1,7 @@
 // components/auth/login-form.tsx
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -30,6 +30,18 @@ export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  // Surface Google/NextAuth errors passed back via ?error=
+  useEffect(() => {
+    const authError = new URLSearchParams(window.location.search).get("error");
+    if (authError) {
+      setError(
+        authError === "OAuthAccountNotLinked"
+          ? "This email is already linked to another sign-in method."
+          : "Google sign-in failed. Please try again."
+      );
+    }
+  }, []);
+
   const {
     register,
     handleSubmit,
@@ -47,14 +59,16 @@ export function LoginForm() {
     setError(null);
 
     try {
-      const result = await signIn("credentials", {
-        email: data.email,
-        password: data.password,
-        redirect: false,
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.email, password: data.password }),
       });
 
-      if (result?.error) {
-        setError(result.error);
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        setError(responseData.message || "Invalid email or password");
         setIsLoading(false);
         return;
       }
@@ -170,7 +184,7 @@ export function LoginForm() {
                 variant="outline"
                 type="button"
                 className="flex items-center justify-center gap-2 py-5 font-normal border-[#323232] text-gray-300 bg-[#232323] hover:border-[#bcee45]/30"
-                onClick={() => signIn("google", { redirect: true, callbackUrl: "/dashboard" })}
+                onClick={() => signIn("google", { callbackUrl: "/api/auth/google-complete" })}
                 disabled={isLoading}
               >
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
