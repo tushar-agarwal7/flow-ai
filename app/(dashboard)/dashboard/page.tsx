@@ -156,33 +156,36 @@ export default function DashboardPage() {
   const fetchStats = async () => {
     setIsLoadingStats(true);
     try {
-      // Simulated stats data for the demo
+      // Simulated stats data for the demo (fallback)
       const simulatedStats = [
-        { title: "Content Created", value: "128", trend: 24 },
-        { title: "AI Conversations", value: "2,547", trend: 12 },
-        { title: "Images Generated", value: "357", trend: -8 },
-        { title: "Marketing Score", value: "92%", trend: 5 }
+        { title: "Content Created", value: "0", trend: 0 },
+        { title: "AI Conversations", value: "0", trend: 0 },
+        { title: "Images Generated", value: "0", trend: 0 },
+        { title: "Marketing Score", value: "0%", trend: 0 }
       ];
-      
-      // Add icons to stats
-    
-      
-      
-     
-      const response = await axios.get(`/api/dashboard/stats?timeRange=${timeRange}`);
-      
-      // Add icons to stats
-      const statsWithIcons = response.data.stats.map((stat: DashboardStat) => ({
+
+      try {
+        const response = await axios.get(`/api/dashboard/stats?timeRange=${timeRange}`);
+        if (response.status === 200 && response.data.stats) {
+          const statsWithIcons = response.data.stats.map((stat: DashboardStat) => ({
+            ...stat,
+            icon: statsIcons[stat.title as keyof typeof statsIcons],
+            iconBg: statsIconBgs[stat.title as keyof typeof statsIconBgs]
+          }));
+          setStats(statsWithIcons);
+          return;
+        }
+      } catch {
+        // Silently fall back to simulated data
+      }
+
+      // Fall back to simulated data with icons
+      const statsWithIcons = simulatedStats.map((stat) => ({
         ...stat,
         icon: statsIcons[stat.title as keyof typeof statsIcons],
         iconBg: statsIconBgs[stat.title as keyof typeof statsIconBgs]
       }));
-      
       setStats(statsWithIcons);
-      
-    } catch (error) {
-      console.error("Error fetching stats:", error);
-      toast.error("Failed to load dashboard statistics");
     } finally {
       setIsLoadingStats(false);
     }
@@ -191,26 +194,28 @@ export default function DashboardPage() {
   const fetchChartData = async () => {
     setIsLoadingChart(true);
     try {
-      // Simulated chart data for the demo
+      // Simulated chart data for the demo (fallback)
       const simulatedData = [
-        { name: "Mon", views: 5000, engagement: 3400, conversion: 2400 },
-        { name: "Tue", views: 4200, engagement: 3800, conversion: 2800 },
-        { name: "Wed", views: 6800, engagement: 4200, conversion: 3200 },
-        { name: "Thu", views: 5800, engagement: 3900, conversion: 2900 },
-        { name: "Fri", views: 7200, engagement: 4400, conversion: 3600 },
-        { name: "Sat", views: 8200, engagement: 5400, conversion: 3900 },
-        { name: "Sun", views: 9000, engagement: 5800, conversion: 4200 }
+        { name: "Mon", views: 0, engagement: 0, conversion: 0 },
+        { name: "Tue", views: 0, engagement: 0, conversion: 0 },
+        { name: "Wed", views: 0, engagement: 0, conversion: 0 },
+        { name: "Thu", views: 0, engagement: 0, conversion: 0 },
+        { name: "Fri", views: 0, engagement: 0, conversion: 0 },
+        { name: "Sat", views: 0, engagement: 0, conversion: 0 },
+        { name: "Sun", views: 0, engagement: 0, conversion: 0 }
       ];
-      
+
+      try {
+        const response = await axios.get(`/api/dashboard/chart?timeRange=${timeRange}&metric=${selectedMetric}`);
+        if (response.status === 200 && response.data.chartData) {
+          setChartData(response.data.chartData);
+          return;
+        }
+      } catch {
+        // Silently fall back to simulated data
+      }
+
       setChartData(simulatedData);
-      
-    
-      const response = await axios.get(`/api/dashboard/chart?timeRange=${timeRange}&metric=${selectedMetric}`);
-      setChartData(response.data.chartData);
-    
-    } catch (error) {
-      console.error("Error fetching chart data:", error);
-      toast.error("Failed to load chart data");
     } finally {
       setIsLoadingChart(false);
     }
@@ -219,23 +224,25 @@ export default function DashboardPage() {
   const fetchContentDistribution = async () => {
     setIsLoadingDistribution(true);
     try {
-      // Simulated distribution data for the demo
+      // Simulated distribution data for the demo (fallback)
       const simulatedData = [
-        { name: "Blog Posts", value: 35, color: "#bcee45" },
+        { name: "Blog Posts", value: 25, color: "#bcee45" },
         { name: "Social Media", value: 25, color: "#22d3ee" },
-        { name: "Email", value: 15, color: "#818cf8" },
+        { name: "Email", value: 25, color: "#818cf8" },
         { name: "Video", value: 25, color: "#f472b6" }
       ];
-      
+
+      try {
+        const response = await axios.get(`/api/dashboard/content-distribution?contentType=${contentType}`);
+        if (response.status === 200 && response.data.distributionData) {
+          setContentDistribution(response.data.distributionData);
+          return;
+        }
+      } catch {
+        // Silently fall back to simulated data
+      }
+
       setContentDistribution(simulatedData);
-      
-    
-      const response = await axios.get(`/api/dashboard/content-distribution?contentType=${contentType}`);
-      setContentDistribution(response.data.distributionData);
-      
-    } catch (error) {
-      console.error("Error fetching content distribution:", error);
-      toast.error("Failed to load content distribution data");
     } finally {
       setIsLoadingDistribution(false);
     }
@@ -244,51 +251,17 @@ export default function DashboardPage() {
   const fetchTopContent = async () => {
     setIsLoadingTopContent(true);
     try {
-      // Simulated top content data for the demo
-      const simulatedData = [
-        { 
-          id: "1", 
-          title: "10 AI Marketing Strategies for 2025", 
-          date: "May 1, 2025", 
-          comments: 24, 
-          engagement: 78, 
-          icon: "FileText", 
-          iconBg: "bg-[#bcee45]", 
-          type: "blog", 
-          author: "Emma Wilson" 
-        },
-        { 
-          id: "2", 
-          title: "Product Launch Campaign Analysis", 
-          date: "April 28, 2025", 
-          comments: 18, 
-          engagement: 65, 
-          icon: "MessageSquare", 
-          iconBg: "bg-[#22d3ee]", 
-          type: "report", 
-          author: "Alex Johnson" 
-        },
-        { 
-          id: "3", 
-          title: "Summer Collection Email Campaign", 
-          date: "April 25, 2025", 
-          comments: 32, 
-          engagement: 81, 
-          icon: "Mail", 
-          iconBg: "bg-[#f472b6]", 
-          type: "email", 
-          author: "Michael Chen" 
+      try {
+        const response = await axios.get('/api/dashboard/top-content');
+        if (response.status === 200 && response.data.topContent) {
+          setTopContent(response.data.topContent);
+          return;
         }
-      ];
-      
-      setTopContent(simulatedData);
-  
-      const response = await axios.get('/api/dashboard/top-content');
-      setTopContent(response.data.topContent);
-      
-    } catch (error) {
-      console.error("Error fetching top content:", error);
-      toast.error("Failed to load top performing content");
+      } catch {
+        // Silently fall back to empty state
+      }
+
+      setTopContent([]);
     } finally {
       setIsLoadingTopContent(false);
     }
@@ -297,37 +270,39 @@ export default function DashboardPage() {
   const fetchRecommendations = async () => {
     setIsLoadingRecommendations(true);
     try {
-      // Simulated recommendations data for the demo
+      // Simulated recommendations data for the demo (fallback)
       const simulatedData = [
         { 
-          title: "Increase social media engagement", 
-          description: "Schedule posts during peak hours based on audience data", 
+          title: "Complete your company profile", 
+          description: "Fill out your brand details to unlock personalized AI recommendations", 
           bgColor: "#bcee45", 
           borderColor: "#9bc42c" 
         },
         { 
-          title: "Optimize email subject lines", 
-          description: "Use AI to test variations and improve open rates", 
+          title: "Generate your first content", 
+          description: "Use the AI content generator to create marketing materials", 
           bgColor: "#22d3ee", 
           borderColor: "#0ea5e9" 
         },
         { 
-          title: "Create more video content", 
-          description: "Video engagement is 40% higher than other content types", 
+          title: "Set up AI voice agents", 
+          description: "Let AI handle customer calls and qualify leads 24/7", 
           bgColor: "#f472b6", 
           borderColor: "#ec4899" 
         }
       ];
-      
+
+      try {
+        const response = await axios.get('/api/dashboard/recommendations');
+        if (response.status === 200 && response.data.recommendations) {
+          setRecommendations(response.data.recommendations);
+          return;
+        }
+      } catch {
+        // Silently fall back to simulated data
+      }
+
       setRecommendations(simulatedData);
-      
-     
-      const response = await axios.get('/api/dashboard/recommendations');
-      setRecommendations(response.data.recommendations);
-      
-    } catch (error) {
-      console.error("Error fetching recommendations:", error);
-      toast.error("Failed to load AI recommendations");
     } finally {
       setIsLoadingRecommendations(false);
     }
